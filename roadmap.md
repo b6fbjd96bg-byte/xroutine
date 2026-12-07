@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Fix Cloudflare dependency installation and static deployment configuration; npm/Bun installation checks, 9 tests, browser routes, and Wrangler configuration dry-run pass. Actual Cloudflare deployment awaits the user's retry.
+- [x] Address supplied Wrangler log: bypass automatic Vite rewriting, match existing `xroutine` Worker, and build assets before the deploy-only command; custom-build hook dry-run passes with a temporary fixture.
+
 - [x] Align dashboard habit ticks and graph across browser sizes; verify real signed-in flow.
 - [ ] Send Razorpay USD recurring request — blocked until an email sending account is connected.
 - [ ] Verify monthly/yearly renewal after charge — requires Razorpay USD recurring approval and real renewal events.
