@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { TRIAL_DAYS } from "@/lib/plans";
 import LiveDashboardDemo from "./LiveDashboardDemo";
 import { Magnetic, SplitText, useScrollProgress, useTilt } from "./motion";
+import { dayKey, streakOf, useDream } from "./dreamStore";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -36,6 +37,9 @@ const Chip = ({ className, speed, delay, children }: { className: string; speed:
 const Hero = () => {
   const section = useScrollProgress<HTMLElement>("through");
   const tilt = useTilt<HTMLDivElement>(6);
+  const { state } = useDream();
+  const streak = streakOf(state);
+  const tickedToday = (state?.days[dayKey()]?.length ?? 0) > 0;
 
   const glow = (e: ReactPointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -65,13 +69,29 @@ const Hero = () => {
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <div className="relative z-10">
-          <p
-            className="rise-load inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-card/80 py-1 pl-1 pr-3 text-[13px] font-medium shadow-sm backdrop-blur"
-            style={v({ "--d": "80ms" })}
-          >
-            <span className="rounded-full bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">{TRIAL_DAYS} days free</span>
-            Every feature, no card needed
-          </p>
+          {state ? (
+            // Returning visitor: greet them with their practice streak
+            <a
+              href="#start"
+              className="rise-load group inline-flex max-w-full items-center gap-2 rounded-full border border-streak/30 bg-card/80 py-1 pl-1 pr-3 text-[13px] font-medium shadow-sm backdrop-blur transition-colors hover:border-streak/60"
+              style={v({ "--d": "80ms" })}
+            >
+              <span className="flex shrink-0 items-center gap-1 rounded-full bg-streak px-2 py-0.5 text-[12px] font-semibold text-white">
+                <Flame className="flicker h-3 w-3" />
+                {streak} {streak === 1 ? "day" : "days"}
+              </span>
+              <span className="truncate">{tickedToday ? "Welcome back. Today is ticked" : "Welcome back. Tick today to keep your streak"}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </a>
+          ) : (
+            <p
+              className="rise-load inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-card/80 py-1 pl-1 pr-3 text-[13px] font-medium shadow-sm backdrop-blur"
+              style={v({ "--d": "80ms" })}
+            >
+              <span className="rounded-full bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">{TRIAL_DAYS} days free</span>
+              Every feature, no card needed
+            </p>
+          )}
 
           <SplitText
             onLoad

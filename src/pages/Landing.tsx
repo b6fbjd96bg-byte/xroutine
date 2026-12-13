@@ -8,7 +8,9 @@ import Footer from "@/components/landing/Footer";
 import Pricing from "@/components/landing/Pricing";
 import HabitMarquee from "@/components/landing/HabitMarquee";
 import ScrollStatement from "@/components/landing/ScrollStatement";
-import { Reveal } from "@/components/landing/motion";
+import Journey from "@/components/landing/Journey";
+import DreamBuilder from "@/components/landing/DreamBuilder";
+import { CursorFollower, Reveal } from "@/components/landing/motion";
 import { Link } from "react-router-dom";
 import Seo, { softwareAppLd } from "@/seo/Seo";
 
@@ -21,11 +23,14 @@ const Landing = () => {
         path="/"
         jsonLd={[softwareAppLd]}
       />
+      <CursorFollower />
       <Navbar />
       <main>
         <Hero />
         <HabitMarquee />
         <ScrollStatement />
+        <Journey />
+        <DreamBuilder />
         <Features />
         <HowItWorks />
         <Pricing />

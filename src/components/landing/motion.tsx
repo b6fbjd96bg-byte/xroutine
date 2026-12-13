@@ -285,6 +285,48 @@ export function SmoothScroll() {
 
 /* ---------- Pointer effects ---------- */
 
+/** A soft ring that trails the mouse and grows over things you can click. Desktop only. */
+export function CursorFollower() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReduced() || !finePointer()) return;
+    let x = 0, y = 0, s = 1, tx = 0, ty = 0, ts = 1;
+    let raf = 0;
+    let shown = false;
+    const loop = () => {
+      x += (tx - x) * 0.22;
+      y += (ty - y) * 0.22;
+      s += (ts - s) * 0.18;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${s})`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(ts - s) > 0.1 ? requestAnimationFrame(loop) : 0;
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!shown) { shown = true; x = tx; y = ty; el.style.opacity = "1"; }
+      ts = (e.target as Element | null)?.closest?.("a, button, input, label, [data-cursor]") ? 1.9 : 1;
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const hide = () => { shown = false; el.style.opacity = "0"; };
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", hide);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", hide);
+    };
+  }, []);
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-[100] hidden h-8 w-8 rounded-full border-2 border-white opacity-0 mix-blend-difference transition-opacity duration-300 md:block"
+    />
+  );
+}
+
 /** Pulls its child a few pixels toward the pointer. */
 export function Magnetic({ children, strength = 0.3, className }: { children: ReactNode; strength?: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);

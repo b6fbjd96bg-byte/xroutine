@@ -15,7 +15,7 @@ const ScrollStatement = () => {
   // "*AI coach*" spans two words: track whether we are inside stars
   let inside = false;
   return (
-    <section ref={ref} aria-label="What Superoutine does" className="relative h-[200vh] sm:h-[220vh]" style={{ "--n": words.length } as CSSProperties}>
+    <section ref={ref} aria-label="What Superoutine does" className="relative h-[170vh] sm:h-[180vh]" style={{ "--n": words.length } as CSSProperties}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden px-5 sm:px-8">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="aurora-blob left-1/4 top-1/4 h-[420px] w-[420px] bg-chart-yellow/20" style={{ "--dur": "24s" } as CSSProperties} />
