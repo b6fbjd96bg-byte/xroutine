@@ -53,11 +53,6 @@ const XPSystem = ({ totalXP, dailyCompleted, weeklyCompleted }: XPSystemProps) =
       animate={{ opacity: 1, y: 0 }}
       className="glass-card p-4 relative overflow-hidden"
     >
-      {/* Animated background glow */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-0 left-1/4 w-32 h-32 bg-primary/30 rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-0 right-1/4 w-24 h-24 bg-chart-yellow/20 rounded-full blur-2xl animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-      </div>
 
       <div className="relative z-10">
         {/* Level Header */}
@@ -100,7 +95,7 @@ const XPSystem = ({ totalXP, dailyCompleted, weeklyCompleted }: XPSystemProps) =
           <motion.div
             className="absolute inset-y-0 left-0 rounded-full"
             style={{
-              background: "linear-gradient(90deg, hsl(160, 84%, 39%), hsl(180, 70%, 50%), hsl(265, 70%, 60%))",
+              background: "hsl(var(--primary))",
             }}
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}

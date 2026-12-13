@@ -143,7 +143,7 @@ const AnalyticsPanel = ({ habits, daysInMonth, currentDay }: AnalyticsPanelProps
     };
   }, [dailyData, habits, currentDay]);
 
-  const barColors = ["hsl(160, 84%, 39%)", "hsl(180, 70%, 50%)", "hsl(262, 83%, 68%)", "hsl(330, 81%, 60%)", "hsl(46, 97%, 64%)"];
+  const barColors = ["hsl(var(--primary))", "hsl(var(--chart-cyan))", "hsl(var(--chart-purple))", "hsl(var(--chart-pink))", "hsl(var(--chart-yellow))"];
 
   return (
     <motion.div
@@ -166,7 +166,7 @@ const AnalyticsPanel = ({ habits, daysInMonth, currentDay }: AnalyticsPanelProps
               size="sm"
               onClick={() => setViewMode(mode)}
               className={cn(
-                "h-8 px-3 text-xs capitalize transition-all",
+                "h-8 px-3 text-xs capitalize transition-colors",
                 viewMode === mode && "bg-primary text-primary-foreground shadow-sm"
               )}
             >
@@ -180,10 +180,10 @@ const AnalyticsPanel = ({ habits, daysInMonth, currentDay }: AnalyticsPanelProps
       <div className="h-[200px] w-full mb-6">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(230, 40%, 18%)" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
             <XAxis 
               dataKey="label" 
-              stroke="hsl(215, 20%, 55%)"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={10}
               tickLine={false}
               axisLine={false}
@@ -193,7 +193,7 @@ const AnalyticsPanel = ({ habits, daysInMonth, currentDay }: AnalyticsPanelProps
               height={viewMode === "daily" ? 50 : 30}
             />
             <YAxis 
-              stroke="hsl(215, 20%, 55%)"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={11}
               tickLine={false}
               axisLine={false}
@@ -202,12 +202,12 @@ const AnalyticsPanel = ({ habits, daysInMonth, currentDay }: AnalyticsPanelProps
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(230, 60%, 8%)",
-                border: "1px solid hsl(230, 40%, 18%)",
+                backgroundColor: "hsl(var(--card))",
+                border: "1px solid hsl(var(--border))",
                 borderRadius: "12px",
-                boxShadow: "0 8px 32px hsl(228, 84%, 3%, 0.6)",
+                boxShadow: "0 8px 24px -8px hsl(33 30% 20% / 0.18)",
               }}
-              labelStyle={{ color: "hsl(210, 40%, 98%)" }}
+              labelStyle={{ color: "hsl(var(--foreground))" }}
               formatter={(value: number, name: string) => [`${value}%`, "Completion Rate"]}
             />
             <Bar dataKey="percentage" radius={[6, 6, 0, 0]}>

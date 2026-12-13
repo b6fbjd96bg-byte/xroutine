@@ -158,7 +158,7 @@ const CalendarView = ({
                       whileTap={{ scale: 0.95 }}
                       onClick={() => onSelectDate(new Date(year, currentMonth.getMonth(), day))}
                       className={cn(
-                        "aspect-square rounded-xl flex flex-col items-center justify-center relative transition-all duration-300",
+                        "aspect-square rounded-xl flex flex-col items-center justify-center relative transition-colors duration-300",
                         getDayColor(completionRate),
                         isToday && "ring-2 ring-primary ring-offset-2 ring-offset-background",
                         isSelected && "ring-2 ring-chart-cyan ring-offset-2 ring-offset-background",

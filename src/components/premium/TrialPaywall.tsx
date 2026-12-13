@@ -33,7 +33,7 @@ const TrialPaywall = () => {
 
         {stats.length > 0 && (
           <div className="rounded-2xl border border-border/60 bg-secondary/30 p-4">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3"><Lock className="w-3.5 h-3.5" />Saved and waiting for you</p>
+            <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground mb-3"><Lock className="w-3.5 h-3.5" />Saved and waiting for you</p>
             <div className="grid grid-cols-4 gap-2 text-center">
               {stats.map((s) => (
                 <div key={s.l}><div className="text-xl font-bold font-display text-primary">{s.v}</div><div className="text-[11px] text-muted-foreground">{s.l}</div></div>

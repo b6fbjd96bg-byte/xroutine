@@ -37,24 +37,23 @@ const Learn = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-10">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
         <div className="max-w-4xl mx-auto space-y-6">
           {open ? (
             <article className="glass-card p-5 sm:p-8">
               <Button variant="ghost" size="sm" className="mb-4 -ml-2" onClick={() => setOpen(null)}><ArrowLeft className="w-4 h-4 mr-1" />All guides</Button>
               <div className="text-xs text-primary font-semibold mb-1">{open.category}</div>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display mb-4">{open.title}</h1>
+              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px] mb-4">{open.title}</h1>
               <div className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-foreground/90">{open.body}</div>
             </article>
           ) : (
             <>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold font-display">Learn</h1>
+                <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Learn</h1>
                 <p className="text-sm text-muted-foreground">A fresh AI lesson every day, plus guides on building habits that last.</p>
               </div>
 
               <div className="glass-card p-5 sm:p-6 relative overflow-hidden">
-                <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
                 <div className="relative">
                   <div className="flex items-center justify-between mb-2">
                     <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary"><Sparkles className="w-4 h-4" />Today's lesson for you</div>

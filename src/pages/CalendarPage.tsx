@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
-  Calendar as CalendarIcon,
   Check,
   X,
   Target,
@@ -140,16 +139,13 @@ const CalendarPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-8">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-8">
         <motion.div className="max-w-[1200px] mx-auto space-y-4 sm:space-y-6" variants={containerVariants} initial="hidden" animate="visible">
           {/* Header */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display flex items-center gap-3">
-                <CalendarIcon className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-                <span className="text-gradient">Calendar</span>
-              </h1>
-              <p className="text-sm text-muted-foreground">View your habit completion history</p>
+              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Calendar</h1>
+              <p className="mt-1 text-[15px] text-muted-foreground">Your habit history, day by day</p>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
               <Button variant="ghost" size="icon" onClick={handlePrevMonth} className="h-8 w-8 sm:h-9 sm:w-9">
@@ -241,7 +237,7 @@ const CalendarPage = () => {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setSelectedDate(new Date(year, currentMonth.getMonth(), day))}
                     className={cn(
-                      "aspect-square rounded-lg sm:rounded-2xl flex flex-col items-center justify-center relative transition-all duration-300",
+                      "aspect-square rounded-lg sm:rounded-2xl flex flex-col items-center justify-center relative transition-colors duration-300",
                       getDayColor(completionRate),
                       isToday && "ring-2 ring-primary ring-offset-1 sm:ring-offset-2 ring-offset-background",
                       isSelected && "ring-2 ring-chart-cyan ring-offset-1 sm:ring-offset-2 ring-offset-background",
@@ -336,7 +332,7 @@ const CalendarPage = () => {
                           {habit.name}
                         </div>
                       ))}
-                      {getIncompleteHabits(selectedDayNumber).length === 0 && <p className="text-xs sm:text-sm text-muted-foreground">All habits completed!</p>}
+                      {getIncompleteHabits(selectedDayNumber).length === 0 && <p className="text-xs sm:text-sm text-muted-foreground">All habits ticked</p>}
                     </div>
                   </div>
                 </div>
@@ -369,7 +365,7 @@ const CalendarPage = () => {
                       </div>
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-secondary/50 overflow-hidden">
-                      <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${completionRate}%` }} />
+                      <div className="h-full rounded-full bg-primary" style={{ width: `${completionRate}%` }} />
                     </div>
                     <div className="flex justify-between mt-1">
                       <span className="text-[10px] text-muted-foreground">{habit.completedDays.length} days done</span>

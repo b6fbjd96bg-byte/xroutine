@@ -43,7 +43,7 @@ const ReferEarn = () => {
   const message = `Let's build better habits together! Join me on Superoutine — we can keep each other on track every day. ${link}`;
   const available = Math.max(0, (wallet?.unlocked || 0) - (wallet?.withdrawn || 0));
 
-  const copy = async (t: string) => { await navigator.clipboard.writeText(t); toast.success("Copied!"); };
+  const copy = async (t: string) => { await navigator.clipboard.writeText(t); toast.success("Copied"); };
   const share = async () => {
     if (navigator.share) { try { await navigator.share({ title: "Join me on Superoutine", text: message, url: link }); } catch { /* cancelled */ } }
     else copy(message);
@@ -63,13 +63,12 @@ const ReferEarn = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-10">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
         <div className="max-w-5xl mx-auto space-y-6">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-6 sm:p-10 relative overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
             <div className="relative">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4"><HeartHandshake className="w-4 h-4" /> Grow together</div>
-              <h1 className="text-3xl sm:text-5xl font-bold font-display mb-3">Bring your partner or friend.<br /><span className="text-gradient">Build habits side by side.</span></h1>
+              <h1 className="text-3xl sm:text-5xl font-bold font-display mb-3">Bring your partner or friend.<br />Build habits side by side</h1>
               <p className="text-muted-foreground max-w-xl mb-6">People who track habits with a friend stick with them longer. Invite someone you care about, and earn <b className="text-foreground">10% of every payment</b> they make on Pro. When they invite friends too, you earn <b className="text-foreground">2%</b> from those, and <b className="text-foreground">0.5%</b> one level further.</p>
               <div className="flex flex-col sm:flex-row gap-2 max-w-2xl">
                 <Input readOnly value={link || "Loading your link…"} className="bg-secondary/50 font-mono text-sm" />

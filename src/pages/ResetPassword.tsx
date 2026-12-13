@@ -7,6 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CheckCircle, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { Logo } from "@/components/brand/Logo";
 
 const ResetPassword = () => {
   const [password, setPassword] = useState("");
@@ -58,14 +59,14 @@ const ResetPassword = () => {
       return;
     }
 
-    toast({ title: "Password updated!", description: "You can now sign in with your new password." });
+    toast({ title: "Password updated", description: "You can now sign in with your new password." });
     navigate("/dashboard");
   };
 
   if (checking) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-primary font-display text-xl">Loading...</div>
+        <div className="flex items-center gap-3 text-muted-foreground"><span className="h-5 w-5 rounded-full border-2 border-primary border-t-transparent animate-spin" />Checking your link</div>
       </div>
     );
   }
@@ -86,10 +87,6 @@ const ResetPassword = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 bg-chart-purple/10 rounded-full blur-3xl" />
-      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -103,10 +100,7 @@ const ResetPassword = () => {
         </Link>
 
         <div className="glass-card p-8">
-          <div className="flex items-center gap-3 mb-8">
-            <img src="/logo.png" alt="Superoutine" className="w-10 h-10 rounded-xl" />
-            <span className="text-2xl font-bold font-display">Superoutine</span>
-          </div>
+          <Logo className="mb-8" />
 
           <h1 className="text-2xl font-bold font-display mb-2">Set new password</h1>
           <p className="text-muted-foreground mb-8">Enter your new password below.</p>

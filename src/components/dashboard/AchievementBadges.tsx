@@ -113,7 +113,7 @@ const AchievementBadges = ({ habits, currentDay, totalXP, maxStreak }: Achieveme
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.08 }}
             className={cn(
-              "relative flex flex-col items-center text-center p-3 rounded-xl border transition-all",
+              "relative flex flex-col items-center text-center p-3 rounded-xl border transition-colors",
               badge.earned
                 ? "border-primary/30 bg-primary/5"
                 : "border-border/30 bg-secondary/20 opacity-60"

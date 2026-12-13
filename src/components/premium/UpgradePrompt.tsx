@@ -35,7 +35,7 @@ export const PlanPicker = ({ onPaid }: { onPaid?: () => void }) => {
       const res = await payForPro(selected, autoRenew);
       if (res === "paid") {
         setPaid(true);
-        toast({ title: "Welcome to Pro!", description: `Your ${PLANS[selected].label.toLowerCase()} Pro plan is active.` });
+        toast({ title: "Welcome to Pro", description: `Your ${PLANS[selected].label.toLowerCase()} Pro plan is active.` });
         onPaid?.();
         setTimeout(() => window.location.reload(), 1200);
       }
@@ -94,7 +94,7 @@ export const PlanPicker = ({ onPaid }: { onPaid?: () => void }) => {
         )}
         <Button variant="hero" size="lg" className="w-full gap-2" onClick={handlePay} disabled={loading || paid || (selected === "lifetime" && soldOut)}>
           {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : paid ? <Check className="w-5 h-5" /> : <Crown className="w-5 h-5" />}
-          {paid ? "You're Pro!" : `Pay $${p.price} — ${p.label}`}
+          {paid ? "You're on Pro" : `Pay $${p.price} — ${p.label}`}
         </Button>
         <p className="text-xs text-center text-muted-foreground">Secure payment by Razorpay in US dollars. {selected === "lifetime" ? "One payment, Pro forever." : autoRenew ? "Renews automatically. Turn it off anytime in Settings." : "One-time payment. Pay again when you want more time."}</p>
       </div>

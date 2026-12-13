@@ -32,7 +32,7 @@ const GoogleButton = ({ label = "Continue with Google" }: { label?: string }) =>
 export const OrDivider = () => (
   <div className="flex items-center gap-3 my-6">
     <div className="flex-1 h-px bg-border" />
-    <span className="text-xs uppercase tracking-wider text-muted-foreground">or</span>
+    <span className="text-[13px] text-muted-foreground">or</span>
     <div className="flex-1 h-px bg-border" />
   </div>
 );

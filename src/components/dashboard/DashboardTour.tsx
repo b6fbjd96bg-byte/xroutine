@@ -60,7 +60,7 @@ const DashboardTour = ({ userId, createdAt }: { userId?: string; createdAt?: str
           <p className="text-sm text-muted-foreground mb-4">{s.text}</p>
           <div className="flex justify-between">
             <Button variant="ghost" size="sm" onClick={finish}>Skip</Button>
-            <Button size="sm" onClick={next}>{step === STEPS.length - 1 ? "Let's go!" : "Next"}</Button>
+            <Button size="sm" onClick={next}>{step === STEPS.length - 1 ? "Let's go" : "Next"}</Button>
           </div>
         </motion.div>
       </div>

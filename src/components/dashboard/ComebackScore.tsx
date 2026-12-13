@@ -11,7 +11,7 @@ interface ComebackScoreProps {
 const ComebackScore = ({ habits, currentDay }: ComebackScoreProps) => {
   const { score, comebacks, message, emoji } = useMemo(() => {
     if (habits.length === 0 || currentDay < 3) {
-      return { score: 0, comebacks: 0, message: "Start building — every day is a new chance!", emoji: "✨" };
+      return { score: 0, comebacks: 0, message: "Every day is a new chance to start", emoji: "✨" };
     }
 
     let gapDays = 0;
@@ -39,13 +39,13 @@ const ComebackScore = ({ habits, currentDay }: ComebackScoreProps) => {
       ? Math.min(Math.round((recoveryDays / gapDays) * 100), 100)
       : currentDay > 1 ? 100 : 0;
 
-    let msg = "You bounce back like a champion!";
+    let msg = "You bounce back quickly after a missed day";
     let em = "💪";
     if (s >= 80) { msg = "Incredible resilience! You never stay down long."; em = "🏆"; }
     else if (s >= 50) { msg = "Great comeback energy! Gaps are just pauses, not stops."; em = "🔄"; }
     else if (s >= 20) { msg = "You're learning to bounce back — that takes real courage."; em = "🌱"; }
-    else if (gapDays === 0) { msg = "No gaps at all — you're unstoppable!"; em = "⚡"; }
-    else { msg = "Every return is a victory. Keep showing up!"; em = "💫"; }
+    else if (gapDays === 0) { msg = "No gaps at all this month"; em = "⚡"; }
+    else { msg = "Every return counts. Keep showing up"; em = "💫"; }
 
     return { score: s, comebacks: comebackCount, message: msg, emoji: em };
   }, [habits, currentDay]);
@@ -58,7 +58,6 @@ const ComebackScore = ({ habits, currentDay }: ComebackScoreProps) => {
       animate={{ opacity: 1, scale: 1 }}
       className="glass-card p-5 relative overflow-hidden"
     >
-      <div className="absolute bottom-0 left-0 w-20 h-20 bg-chart-cyan/10 rounded-full blur-2xl" />
       
       <div className="relative z-10">
         <div className="flex items-center gap-2 mb-4">

@@ -20,27 +20,27 @@ const motivationalMessages = {
   ],
   lowProgress: [
     "Hey, I noticed you're a bit behind today. No worries! Start with just one small habit.",
-    "Every expert was once a beginner. Pick one habit and crush it!",
-    "Remember: progress, not perfection. Let's get one win today!",
+    "Every expert was once a beginner. Pick one habit and start there",
+    "Progress, not perfection. One tick today is a win",
   ],
   midProgress: [
-    "You're making great progress! Keep that momentum going!",
-    "Halfway there! You've got this. Finish strong today!",
-    "Your consistency is inspiring. Let's complete a few more!",
+    "You're making real progress. Keep the momentum going",
+    "Halfway there. A few more ticks and today is done",
+    "Your consistency is showing. Let's tick a few more",
   ],
   highProgress: [
-    "WOW! You're on fire today! Almost at 100%!",
-    "Incredible work! You're building unstoppable momentum!",
-    "You're crushing it! This is what champions look like!",
+    "Nearly everything is ticked today. One more for a perfect day",
+    "Strong day. This is how momentum builds",
+    "Almost a perfect day. Finish it off",
   ],
   complete: [
-    "AMAZING! You've completed all habits today! You're unstoppable!",
+    "Every habit ticked today. That's a perfect day",
     "100% completion! You're a habit-building machine!",
-    "Perfect day! Your future self is going to thank you!",
+    "Perfect day. Your future self will thank you",
   ],
   streak: [
-    "Your {streak}-day streak is incredible! Keep it going!",
-    "Consistency is your superpower! {streak} days strong!",
+    "A {streak}-day streak. Keep it going tomorrow",
+    "{streak} days in a row. Consistency is doing its work",
     "{streak} days of dedication. You're rewriting your story!",
   ],
 };
@@ -135,30 +135,17 @@ const AIMotivationAgent = ({
       {/* Floating AI Button */}
       <motion.div
         className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 scale-75 sm:scale-100 origin-bottom-right"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 1, type: "spring", stiffness: 200 }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
+        <button
           onClick={handleOpen}
-          className="relative w-16 h-16 rounded-full bg-gradient-to-br from-primary via-chart-cyan to-chart-purple shadow-xl shadow-primary/30 flex items-center justify-center group"
+          aria-label="Open Routine AI"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[inset_0_-2px_0_hsl(0_0%_0%/0.14),0_10px_24px_-10px_hsl(33_30%_20%/0.45)] transition-[background-color,transform] duration-150 hover:bg-primary/90 active:scale-95"
         >
-          <motion.div
-            animate={{ rotate: [0, 10, -10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-          >
-            <Bot className="w-8 h-8 text-primary-foreground" />
-          </motion.div>
-          
-          {/* Pulse effect */}
-          <motion.div
-            className="absolute inset-0 rounded-full bg-primary/30"
-            animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-          
+          <Bot className="h-6 w-6" strokeWidth={1.75} />
+
           {/* Notification badge */}
           <AnimatePresence>
             {showNotification && (
@@ -166,13 +153,12 @@ const AIMotivationAgent = ({
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 exit={{ scale: 0 }}
-                className="absolute -top-1 -right-1 w-5 h-5 bg-chart-pink rounded-full flex items-center justify-center"
-              >
-                <Sparkles className="w-3 h-3 text-background" />
-              </motion.div>
+                className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-streak ring-2 ring-background"
+                aria-label="New message"
+              />
             )}
           </AnimatePresence>
-        </motion.button>
+        </button>
       </motion.div>
 
       {/* AI Chat Panel */}
@@ -197,13 +183,13 @@ const AIMotivationAgent = ({
               className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 sm:w-[380px] max-h-[70vh] sm:max-h-[500px] z-50 glass-card overflow-hidden"
             >
               {/* Header */}
-              <div className="p-4 border-b border-border/30 flex items-center justify-between bg-gradient-to-r from-primary/10 to-chart-cyan/10">
+              <div className="p-4 border-b border-border flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-chart-cyan flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                     <Bot className="w-5 h-5 text-primary-foreground" />
                   </div>
                   <div>
-                    <h3 className="font-bold font-display">Routine AI</h3>
+                    <h3 className="font-semibold font-display">Routine AI</h3>
                     <p className="text-xs text-muted-foreground">Your motivation coach</p>
                   </div>
                 </div>
@@ -221,7 +207,7 @@ const AIMotivationAgent = ({
               <div className="p-4 space-y-4 max-h-[350px] overflow-y-auto">
                 {/* Greeting */}
                 <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-chart-cyan flex-shrink-0 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
                     <Bot className="w-4 h-4 text-primary-foreground" />
                   </div>
                   <div className="flex-1">
@@ -235,7 +221,7 @@ const AIMotivationAgent = ({
 
                 {/* Main message */}
                 <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-chart-cyan flex-shrink-0 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
                     <MessageCircle className="w-4 h-4 text-primary-foreground" />
                   </div>
                   <div className="flex-1">
@@ -263,18 +249,18 @@ const AIMotivationAgent = ({
                   className="grid grid-cols-3 gap-2"
                 >
                   <div className="glass-card p-3 text-center">
-                    <div className="text-lg font-bold text-primary">{completedToday}/{totalHabits}</div>
+                    <div className="text-lg font-semibold text-primary tabular-nums">{completedToday}/{totalHabits}</div>
                     <div className="text-xs text-muted-foreground">Today</div>
                   </div>
                   <div className="glass-card p-3 text-center">
-                    <div className="text-lg font-bold text-chart-yellow flex items-center justify-center gap-1">
+                    <div className="text-lg font-semibold text-streak flex items-center justify-center gap-1 tabular-nums">
                       <Flame className="w-4 h-4" />
                       {currentStreak}
                     </div>
                     <div className="text-xs text-muted-foreground">Streak</div>
                   </div>
                   <div className="glass-card p-3 text-center">
-                    <div className="text-lg font-bold text-chart-cyan">{weeklyProgress}%</div>
+                    <div className="text-lg font-semibold text-foreground tabular-nums">{weeklyProgress}%</div>
                     <div className="text-xs text-muted-foreground">Weekly</div>
                   </div>
                 </motion.div>

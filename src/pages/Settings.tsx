@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  Settings as SettingsIcon,
   User,
   Bell,
   Palette,
@@ -65,7 +64,7 @@ const Settings = () => {
   const [weeklyEmailEnabled, setWeeklyEmailEnabled] = useState(true);
   const [emailPrefLoaded, setEmailPrefLoaded] = useState(false);
   const [theme, setThemeState] = useState(getTheme());
-  const setTheme = (t: string) => { setThemeState(t as "dark" | "light"); applyTheme(t as "dark" | "light"); toast({ title: `${t === "dark" ? "Dark" : "Light"} theme on` }); };
+  const setTheme = (t: string) => { setThemeState(t as "dark" | "light"); applyTheme(t as "dark" | "light", true); toast({ title: `${t === "dark" ? "Dark" : "Light"} theme on` }); };
 
   const exportData = async () => {
     if (!user) return;
@@ -90,7 +89,7 @@ const Settings = () => {
     for (const t of tables) await supabase.from(t).delete().eq("user_id", user.id);
     await supabase.from("user_gamification").update({ total_xp: 0 }).eq("user_id", user.id);
     setBusy(false);
-    toast({ title: "All your data was deleted", description: "Fresh start — let's build new habits!" });
+    toast({ title: "All your data was deleted", description: "Fresh start. Add the habits you want to build" });
     navigate("/dashboard");
   };
 
@@ -193,15 +192,12 @@ const Settings = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-8">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-8">
         <motion.div className="max-w-[800px] mx-auto space-y-4 sm:space-y-6" variants={containerVariants} initial="hidden" animate="visible">
           {/* Header */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display flex items-center gap-3">
-              <SettingsIcon className="w-6 h-6 sm:w-8 sm:h-8 text-muted-foreground" />
-              <span className="text-gradient">Settings</span>
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1">Customize your experience</p>
+            <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Settings</h1>
+            <p className="mt-1 text-[15px] text-muted-foreground">Theme, reminders, account and data</p>
           </motion.div>
 
           {/* Profile */}
@@ -336,7 +332,7 @@ const Settings = () => {
                     key={opt.value}
                     onClick={() => setTheme(opt.value)}
                     className={cn(
-                      "flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border-2 transition-all text-sm",
+                      "flex items-center gap-2 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border-2 transition-colors text-sm",
                       theme === opt.value ? "border-primary bg-primary/10" : "border-border/50 hover:border-border"
                     )}
                   >

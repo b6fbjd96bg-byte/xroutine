@@ -40,7 +40,7 @@ const MomentumMeter = ({ habits, currentDay }: MomentumMeterProps) => {
     const diff = recent - prev;
     let label = "Steady Progress";
     let em = "💪";
-    if (recent >= 80) { label = "On Fire!"; em = "🔥"; }
+    if (recent >= 80) { label = "On fire"; em = "🔥"; }
     else if (recent >= 60) { label = "Building Momentum"; em = "🚀"; }
     else if (diff > 10) { label = "Picking Up Speed"; em = "⚡"; }
     else if (diff < -10 && recent > 0) { label = "Room to Grow"; em = "🌱"; }
@@ -59,7 +59,6 @@ const MomentumMeter = ({ habits, currentDay }: MomentumMeterProps) => {
       animate={{ opacity: 1, scale: 1 }}
       className="glass-card p-5 relative overflow-hidden"
     >
-      <div className="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-2xl" />
       
       <div className="relative z-10">
         <div className="flex items-center justify-between mb-4">

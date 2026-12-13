@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Logo } from "@/components/brand/Logo";
 
 const cols: { title: string; links: [string, string][] }[] = [
   { title: "Product", links: [["/features", "Features"], ["/pricing", "Pricing"], ["/ai-coach", "AI Coach"], ["/faq", "FAQ"], ["/signup", "Start free trial"]] },
@@ -7,31 +8,40 @@ const cols: { title: string; links: [string, string][] }[] = [
   { title: "Company", links: [["/about", "About"], ["/contact", "Contact"], ["/earn", "Refer & Earn"], ["/privacy", "Privacy Policy"], ["/terms", "Terms"], ["/refunds", "Cancellation & Refunds"], ["/shipping", "Shipping Policy"]] },
 ];
 
+const share = async () => {
+  const text = "I'm building my routine with Superoutine, a habit tracker with streaks, XP and an AI coach";
+  const url = "https://superoutine.in/";
+  try {
+    if (navigator.share) await navigator.share({ title: "Superoutine", text, url });
+    else await navigator.clipboard.writeText(`${text} ${url}`);
+  } catch { /* dismissed */ }
+};
+
 const Footer = () => (
-  <footer className="py-16 px-4 border-t border-border/50">
-    <div className="max-w-6xl mx-auto">
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
+  <footer className="border-t border-border bg-secondary/40 px-5 pb-10 pt-16 sm:px-8">
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-14 grid grid-cols-2 gap-10 md:grid-cols-6">
         <div className="col-span-2">
-          <div className="flex items-center gap-2 mb-4">
-            <img src="/logo.png" alt="Superoutine logo" width={32} height={32} loading="lazy" className="w-8 h-8 rounded-lg" />
-            <span className="text-xl font-bold font-display">Superoutine</span>
-          </div>
-          <p className="text-muted-foreground text-sm max-w-xs leading-relaxed">
-            Superoutine is an AI habit tracker and routine planner with XP, streaks and an AI coach. From $4.99/month after a free trial.
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Superoutine is an AI habit tracker and routine planner with XP, streaks and an AI coach. From $4.99 a month after a free trial.
           </p>
+          <button type="button" onClick={share} className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            Share Superoutine
+          </button>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
-            <h2 className="font-display font-semibold mb-4 text-sm">{c.title}</h2>
-            <ul className="space-y-2">
+            <h2 className="mb-4 font-sans text-sm font-semibold">{c.title}</h2>
+            <ul className="space-y-2.5">
               {c.links.map(([to, label]) => (
-                <li key={to}><Link to={to} className="text-sm text-muted-foreground hover:text-foreground transition-colors">{label}</Link></li>
+                <li key={to}><Link to={to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</Link></li>
               ))}
             </ul>
           </nav>
         ))}
       </div>
-      <div className="border-t border-border/30 pt-8 text-center">
+      <div className="border-t border-border pt-8">
         <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Superoutine. All rights reserved.</p>
       </div>
     </div>

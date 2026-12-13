@@ -60,7 +60,7 @@ const MoodCheckin = ({ completedToday, totalHabits }: MoodCheckinProps) => {
         const updated = prev.filter(m => m.date !== today);
         return [{ mood, date: today }, ...updated].slice(0, 7);
       });
-      toast({ title: "Mood logged!", description: "Keep tracking — patterns reveal insights!" });
+      toast({ title: "Mood logged", description: "Keep logging and patterns will show up" });
     }
     setSaving(false);
   };
@@ -71,7 +71,7 @@ const MoodCheckin = ({ completedToday, totalHabits }: MoodCheckinProps) => {
 
   const habitCorrelation = completedToday > 0 && totalHabits > 0
     ? `You've done ${completedToday}/${totalHabits} habits — ${completedToday >= totalHabits ? "that usually means a great mood day!" : "every bit counts toward feeling better!"}`
-    : "Complete a habit and see how it affects your mood!";
+    : "Tick a habit and see how it affects your mood";
 
   return (
     <motion.div
@@ -99,7 +99,7 @@ const MoodCheckin = ({ completedToday, totalHabits }: MoodCheckinProps) => {
             whileHover={{ scale: 1.15 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => handleMoodSelect(m.value)}
-            className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all flex-1 ${
+            className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-colors flex-1 ${
               todayMood === m.value
                 ? "bg-primary/15 border border-primary/30 shadow-sm"
                 : "hover:bg-secondary/50"

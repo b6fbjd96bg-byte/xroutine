@@ -15,7 +15,7 @@ const ProgressChart = ({ completed, total }: ProgressChartProps) => {
     { name: "Remaining", value: remaining > 0 ? remaining : 0 },
   ];
 
-  const COLORS = ["hsl(160, 84%, 39%)", "hsl(230, 40%, 14%)"];
+  const COLORS = ["hsl(var(--primary))", "hsl(var(--secondary))"];
 
   return (
     <motion.div

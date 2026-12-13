@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=Figtree:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..600&family=Figtree:wght@400;500;600&display=swap" />
+    <script>
+      // Apply a saved dark theme before first paint; the warm light theme is the default.
+      (function () { try { if (localStorage.getItem("superoutine_theme_v2") === "dark") document.documentElement.classList.add("dark"); } catch (e) {} })();
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
@@ -29,9 +33,9 @@
     <meta name="twitter:image" content="https://superoutine.in/og-image.png" />
     <meta name="twitter:description" content="Build better habits with an AI coach, XP levels, streaks and analytics. 15-day free trial." />
 
-    <meta name="theme-color" content="#0b0f1a" />
+    <meta name="theme-color" content="#f7f5f0" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Superoutine" />
     <script type="application/ld+json">
     {

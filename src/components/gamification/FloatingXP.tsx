@@ -40,8 +40,8 @@ const FloatingXP = ({ notifications, onComplete }: FloatingXPProps) => {
             onAnimationComplete={() => onComplete(notification.id)}
             className="absolute flex items-center gap-1 px-3 py-1.5 rounded-full font-bold text-sm"
             style={{
-              background: "linear-gradient(135deg, hsl(160, 84%, 39%), hsl(180, 70%, 50%))",
-              boxShadow: "0 0 20px hsl(160, 84%, 39%, 0.5)",
+              background: "hsl(var(--primary))",
+              boxShadow: "0 8px 20px -8px hsl(33 30% 20% / 0.35)",
             }}
           >
             <Zap className="w-4 h-4 text-primary-foreground" />

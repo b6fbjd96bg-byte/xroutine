@@ -145,7 +145,7 @@ const DailyPlanner = ({ onStatsChange, onTaskCompleted }: DailyPlannerProps) => 
           ))}
         </AnimatePresence>
         {!loading && todos.length === 0 && (
-          <p className="text-xs text-muted-foreground text-center py-3">No tasks yet. Add one above!</p>
+          <p className="text-xs text-muted-foreground text-center py-3">No tasks yet. Add one above</p>
         )}
       </div>
     </div>

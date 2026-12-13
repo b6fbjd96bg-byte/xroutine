@@ -7,6 +7,7 @@ import { CheckCircle, ArrowRight, Sparkles, Target, Zap, Trophy, Crown, Rocket, 
 import { useToast } from "@/hooks/use-toast";
 import UpgradePrompt from "@/components/premium/UpgradePrompt";
 import { PLANS, PRO_FEATURES, TRIAL_DAYS } from "@/lib/plans";
+import { LogoMark } from "@/components/brand/Logo";
 
 interface OnboardingWizardProps {
   onComplete: (habits: { name: string; goal: number }[]) => void;
@@ -32,11 +33,11 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
   const { toast } = useToast();
 
   const steps = [
-    { icon: Sparkles, title: "Welcome to Superoutine!", subtitle: "Let's set up your habit tracker in 30 seconds" },
+    { icon: Sparkles, title: "Welcome to Superoutine", subtitle: "Let's set up your habit tracker in 30 seconds" },
     { icon: Target, title: "Pick Your Habits", subtitle: "Choose habits you want to build (you can always add more later)" },
     { icon: Crown, title: "Choose Your Path", subtitle: "Try everything free, or go Pro now" },
     { icon: Zap, title: "How It Works", subtitle: "Quick tour of your superpowers" },
-    { icon: Trophy, title: "You're All Set!", subtitle: "Let's start your journey" },
+    { icon: Trophy, title: "You're all set", subtitle: "Let's start your journey" },
   ];
 
   const toggleHabit = (index: number) => {
@@ -68,11 +69,6 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
 
   return (
     <div className="fixed inset-0 z-50 bg-background overflow-y-auto overscroll-contain">
-      {/* Background effects */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-chart-purple/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      </div>
 
       <div className="relative z-10 w-full max-w-lg mx-auto min-h-full flex flex-col justify-center px-4 py-8">
 
@@ -81,7 +77,7 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
           {steps.map((_, i) => (
             <div
               key={i}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              className={`h-2 rounded-full transition-colors duration-300 ${
                 i === step ? "w-8 bg-primary" : i < step ? "w-2 bg-primary/50" : "w-2 bg-secondary"
               }`}
             />
@@ -99,19 +95,14 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
             {/* Step 0: Welcome */}
             {step === 0 && (
               <div className="glass-card p-6 sm:p-8 text-center">
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                  className="inline-flex items-center justify-center mb-6"
-                >
-                  <img src="/logo.png" alt="Superoutine" className="w-20 h-20 rounded-2xl" />
-                </motion.div>
+                <div className="inline-flex items-center justify-center mb-6">
+                  <LogoMark className="h-14 w-14" />
+                </div>
                 <h1 className="text-3xl font-bold font-display mb-3">
-                  Welcome to <span className="text-gradient">Superoutine</span>
+                  Welcome to Superoutine
                 </h1>
                 <p className="text-muted-foreground mb-8">
-                  You're about to join thousands of people building better habits with gamification, streaks, and smart analytics.
+                  Pick a few habits to start with. Ticks earn XP, streaks keep you going and analytics show what works.
                 </p>
                 <div className="space-y-3 text-left mb-8">
                   {[
@@ -145,7 +136,7 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
                       key={i}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => toggleHabit(i)}
-                      className={`p-3 rounded-xl text-left transition-all duration-200 border ${
+                      className={`p-3 rounded-xl text-left transition-colors duration-200 border ${
                         selectedHabits.has(i)
                           ? "bg-primary/10 border-primary/40 ring-1 ring-primary/30"
                           : "bg-secondary/30 border-border/30 hover:border-border/60"
@@ -242,7 +233,7 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
                 </div>
                 <div className="space-y-4 mb-8">
                   {[
-                    { icon: Zap, tone: "text-chart-yellow bg-chart-yellow/15", title: "XP & Levels", desc: "Every habit completed earns XP. Daily = +10 XP, Weekly = +50 XP. Level up as you grow!" },
+                    { icon: Zap, tone: "text-chart-yellow bg-chart-yellow/15", title: "XP & Levels", desc: "Every habit completed earns XP. Daily = +10 XP, Weekly = +50 XP. Level up as you grow" },
                     { icon: ShieldCheck, tone: "text-chart-blue bg-chart-blue/15", title: "Life Happens Pass", desc: "Emergency skips protect your streak. Because everyone has bad days." },
                     { icon: Flame, tone: "text-chart-pink bg-chart-pink/15", title: "Streak Fire", desc: "Build consecutive day streaks. Watch your flame grow and never want to break it." },
                     { icon: Timer, tone: "text-primary bg-primary/15", title: "Focus Timer", desc: "Built-in deep work timer for habits like meditation and reading." },
@@ -284,7 +275,7 @@ const OnboardingWizard = ({ onComplete }: OnboardingWizardProps) => {
                 >
                   <Trophy className="w-10 h-10 text-chart-yellow" />
                 </motion.div>
-                <h2 className="text-3xl font-bold font-display mb-3">You're Ready!</h2>
+                <h2 className="text-3xl font-bold font-display mb-3">You're ready</h2>
                 <p className="text-muted-foreground mb-4">
                   {selectedHabits.size > 0
                     ? `${selectedHabits.size} habit${selectedHabits.size > 1 ? "s" : ""} selected. Your tracker starts at Level 1 with 0 XP.`

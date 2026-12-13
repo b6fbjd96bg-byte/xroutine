@@ -2,120 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
-
+/*
+  Superoutine theme: a paper habit journal on a sunny morning desk.
+  Warm paper surfaces, ink text, one brand green for ticks and the main action,
+  an ember tone for streaks, and a small set of habit colors for the grid.
+  The light theme is the default; .dark is the evening version of the same desk.
+*/
 @layer base {
   :root {
-    --background: 220 40% 5%;
-    --foreground: 220 20% 90%;
+    --background: 43 30% 95.5%;     /* #f7f5f0 paper */
+    --foreground: 33 17% 10%;       /* #1f1b16 ink */
 
-    --card: 218 34% 8%;
-    --card-foreground: 220 20% 90%;
-
-    --popover: 218 34% 8%;
-    --popover-foreground: 220 20% 90%;
-
-    --primary: 158 45% 50%;
-    --primary-foreground: 220 40% 5%;
-
-    --secondary: 216 28% 12%;
-    --secondary-foreground: 220 20% 88%;
-
-    --muted: 216 26% 12%;
-    --muted-foreground: 220 12% 50%;
-
-    --accent: 158 40% 48%;
-    --accent-foreground: 220 40% 5%;
-
-    --destructive: 0 55% 55%;
-    --destructive-foreground: 220 20% 95%;
-
-    --border: 215 26% 15%;
-    --input: 216 30% 10%;
-    --ring: 158 45% 50%;
-
-    --radius: 0.75rem;
-
-    /* Muted chart colors */
-    --chart-pink: 340 50% 58%;
-    --chart-purple: 265 40% 58%;
-    --chart-blue: 200 55% 52%;
-    --chart-yellow: 42 60% 55%;
-    --chart-green: 158 45% 50%;
-    --chart-cyan: 180 40% 48%;
-
-    /* Softer gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(158, 45%, 50%), hsl(180, 40%, 48%));
-    --gradient-card: linear-gradient(145deg, hsl(218, 34%, 10%), hsl(220, 40%, 6%));
-    --gradient-glow: radial-gradient(ellipse at center, hsl(158, 45%, 50%, 0.06), transparent 70%);
-    --gradient-mesh: radial-gradient(at 40% 20%, hsl(158, 45%, 50%, 0.03) 0px, transparent 50%),
-                     radial-gradient(at 80% 0%, hsl(265, 40%, 58%, 0.02) 0px, transparent 50%),
-                     radial-gradient(at 0% 50%, hsl(200, 55%, 52%, 0.02) 0px, transparent 50%);
-
-    /* Deeper shadows */
-    --shadow-glow: 0 0 60px hsl(158, 45%, 50%, 0.06);
-    --shadow-card: 0 4px 20px hsl(222, 45%, 2%, 0.5);
-    --shadow-hover: 0 8px 30px hsl(222, 45%, 2%, 0.6);
-
-    --sidebar-background: 219 38% 6%;
-    --sidebar-foreground: 220 20% 90%;
-    --sidebar-primary: 158 45% 50%;
-    --sidebar-primary-foreground: 220 40% 5%;
-    --sidebar-accent: 216 28% 12%;
-    --sidebar-accent-foreground: 220 20% 88%;
-    --sidebar-border: 215 26% 15%;
-    --sidebar-ring: 158 45% 50%;
-  }
-
-
-  html.light {
-    --background: 210 30% 97%;
-    --foreground: 225 30% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 225 30% 12%;
+    --card-foreground: 33 17% 10%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 225 30% 12%;
-    --secondary: 210 25% 92%;
-    --secondary-foreground: 225 30% 15%;
-    --muted: 210 25% 92%;
-    --muted-foreground: 220 12% 40%;
-    --accent: 210 25% 90%;
-    --accent-foreground: 225 30% 12%;
-    --border: 214 20% 85%;
-    --input: 214 20% 85%;
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 30% 96%));
-    --shadow-card: 0 4px 20px hsl(220 30% 20% / 0.08);
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 225 30% 12%;
-    --sidebar-border: 214 20% 85%;
+    --popover-foreground: 33 17% 10%;
+
+    --primary: 152 64% 30%;         /* #1c7d50 brand green, 5:1 with white */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 27% 91%;        /* #efebe3 raised paper */
+    --secondary-foreground: 33 17% 10%;
+
+    --muted: 40 27% 91%;
+    --muted-foreground: 35 10% 38%; /* #6b6358 */
+
+    --accent: 40 27% 91%;
+    --accent-foreground: 33 17% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 22% 87%;           /* ink at about 8% */
+    --input: 40 22% 85%;
+    --ring: 152 64% 30%;
+
+    --radius: 0.625rem;
+
+    /* Streak ember, used for flames and streak counts only */
+    --streak: 22 85% 50%;
+
+    /* Habit colors: each habit row gets one, so they only ever mean "this habit" */
+    --chart-pink: 10 68% 56%;       /* coral */
+    --chart-purple: 268 36% 56%;    /* plum */
+    --chart-blue: 206 62% 47%;      /* sky */
+    --chart-yellow: 38 86% 48%;     /* marigold */
+    --chart-green: 152 50% 38%;     /* leaf */
+    --chart-cyan: 180 45% 36%;      /* teal */
+
+    --gradient-primary: hsl(152 64% 30%);
+    --gradient-card: hsl(0 0% 100%);
+    --gradient-glow: none;
+    --gradient-mesh: none;
+
+    --shadow-glow: none;
+    --shadow-card: 0 1px 2px hsl(33 30% 20% / 0.05), 0 6px 16px -10px hsl(33 30% 20% / 0.12);
+    --shadow-hover: 0 1px 2px hsl(33 30% 20% / 0.06), 0 10px 24px -12px hsl(33 30% 20% / 0.16);
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 43 30% 97%;
+    --sidebar-foreground: 33 17% 10%;
+    --sidebar-primary: 152 64% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 27% 91%;
+    --sidebar-accent-foreground: 33 17% 10%;
+    --sidebar-border: 40 22% 87%;
+    --sidebar-ring: 152 64% 30%;
   }
+
   .dark {
-    --background: 220 40% 5%;
-    --foreground: 220 20% 90%;
+    --background: 40 7% 8%;         /* #161513 */
+    --foreground: 39 35% 90%;       /* #efe9de */
 
-    --card: 218 34% 8%;
-    --card-foreground: 220 20% 90%;
+    --card: 30 8% 10.5%;            /* #1c1a18 */
+    --card-foreground: 39 35% 90%;
 
-    --popover: 218 34% 8%;
-    --popover-foreground: 220 20% 90%;
+    --popover: 30 8% 10.5%;
+    --popover-foreground: 39 35% 90%;
 
-    --primary: 158 45% 50%;
-    --primary-foreground: 220 40% 5%;
+    --primary: 152 52% 48%;
+    --primary-foreground: 40 7% 8%;
 
-    --secondary: 216 28% 12%;
-    --secondary-foreground: 220 20% 88%;
+    --secondary: 36 7% 14%;         /* #262421 */
+    --secondary-foreground: 39 35% 90%;
 
-    --muted: 216 26% 12%;
-    --muted-foreground: 220 12% 50%;
+    --muted: 36 7% 14%;
+    --muted-foreground: 37 10% 63%; /* #aaa398 */
 
-    --accent: 158 40% 48%;
-    --accent-foreground: 220 40% 5%;
+    --accent: 36 7% 15%;
+    --accent-foreground: 39 35% 90%;
 
-    --destructive: 0 55% 45%;
-    --destructive-foreground: 220 20% 95%;
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 39 35% 96%;
 
-    --border: 215 26% 15%;
-    --input: 216 30% 10%;
-    --ring: 158 45% 50%;
+    --border: 38 8% 17%;
+    --input: 38 8% 19%;
+    --ring: 152 52% 48%;
+
+    --streak: 24 88% 58%;
+
+    --chart-pink: 10 72% 64%;
+    --chart-purple: 268 45% 68%;
+    --chart-blue: 206 70% 60%;
+    --chart-yellow: 40 85% 58%;
+    --chart-green: 152 48% 50%;
+    --chart-cyan: 178 45% 48%;
+
+    --gradient-primary: hsl(152 52% 48%);
+    --gradient-card: hsl(30 8% 10.5%);
+    --shadow-card: none;
+    --shadow-hover: none;
+
+    --sidebar-background: 40 8% 7%;
+    --sidebar-foreground: 39 35% 90%;
+    --sidebar-primary: 152 52% 48%;
+    --sidebar-primary-foreground: 40 7% 8%;
+    --sidebar-accent: 36 7% 14%;
+    --sidebar-accent-foreground: 39 35% 90%;
+    --sidebar-border: 38 8% 17%;
+    --sidebar-ring: 152 52% 48%;
   }
 }
 
@@ -124,10 +131,15 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
-    background-image: var(--gradient-mesh);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -137,161 +149,97 @@
   img, video, canvas { max-width: 100%; }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+    @apply font-display;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 
 @layer components {
+  /* A plain raised paper card with a hairline. The name stays because 100+ screens use it. */
   .glass-card {
     @apply rounded-2xl relative;
-    background:
-      radial-gradient(120% 80% at 0% 0%, hsl(var(--primary) / 0.07), transparent 55%),
-      linear-gradient(160deg, hsl(var(--card) / 0.95), hsl(var(--background) / 0.9));
-    border: 1px solid hsl(var(--foreground) / 0.07);
-    box-shadow:
-      inset 0 1px 0 hsl(var(--foreground) / 0.06),
-      0 20px 40px -20px hsl(var(--background) / 0.9),
-      var(--shadow-card);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    box-shadow: var(--shadow-card);
   }
 
-  .glass-card:hover {
-    border-color: hsl(var(--primary) / 0.25);
-    box-shadow:
-      inset 0 1px 0 hsl(var(--foreground) / 0.08),
-      0 24px 48px -20px hsl(var(--primary) / 0.25),
-      var(--shadow-hover);
-  }
-
+  /* Former effect helpers, kept as calm no-ops so older markup still renders cleanly */
   .glow-effect {
     position: relative;
   }
 
-  /* Gentle transitions for interactive elements */
-  button, a, .btn {
-    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .glow-effect::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--chart-purple)));
-    border-radius: inherit;
-    z-index: -1;
-    opacity: 0;
-    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    filter: blur(16px);
-  }
-
-  .glow-effect:hover::before {
-    opacity: 0.4;
-  }
-
   .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--chart-cyan)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: hsl(var(--primary));
   }
 
   .text-gradient-warm {
-    background: linear-gradient(135deg, hsl(var(--chart-yellow)), hsl(var(--chart-pink)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .animate-float {
-    animation: float 8s ease-in-out infinite;
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-  }
-
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--secondary)) 0%,
-      hsl(var(--border)) 50%,
-      hsl(var(--secondary)) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 2s infinite;
+    color: hsl(var(--streak));
   }
 
   .gradient-border {
-    position: relative;
     background: hsl(var(--card));
+    border: 1px solid hsl(var(--foreground) / 0.08);
     border-radius: var(--radius);
   }
 
-  .gradient-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.5), hsl(var(--chart-purple) / 0.5));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+  .animate-float,
+  .animate-pulse-glow {
+    animation: none;
   }
-}
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+  .shimmer {
+    background: linear-gradient(90deg, hsl(var(--secondary)) 0%, hsl(var(--border)) 50%, hsl(var(--secondary)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
   }
-  33% {
-    transform: translateY(-15px) rotate(1deg);
-  }
-  66% {
-    transform: translateY(-8px) rotate(-1deg);
-  }
-}
 
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  /* The signature tick cell: a small rounded square with a check */
+  .tick-cell {
+    @apply inline-flex shrink-0 items-center justify-center rounded-[5px] bg-primary text-primary-foreground;
+    width: 1rem;
+    height: 1rem;
   }
-  50% {
-    box-shadow: 0 0 50px hsl(var(--primary) / 0.4);
+
+  button, a, .btn {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease);
   }
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Custom scrollbar */
+/* Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--secondary));
-  border-radius: 4px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 4px;
-  transition: background 0.3s;
+  background: hsl(var(--foreground) / 0.14);
+  border: 2px solid hsl(var(--background));
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
+  background: hsl(var(--foreground) / 0.24);
 }

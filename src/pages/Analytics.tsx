@@ -3,7 +3,6 @@ import MonthSelector from "@/components/dashboard/MonthSelector";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  BarChart3,
   TrendingUp,
   TrendingDown,
   Target,
@@ -20,6 +19,7 @@ import {
   Activity,
   Clock,
   CalendarDays,
+  Lightbulb,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -131,12 +131,12 @@ const Analytics = () => {
           percentage: Math.min(percentage, 100),
           fill:
             percentage >= 100
-              ? "hsl(160, 84%, 39%)"
+              ? "hsl(var(--primary))"
               : percentage >= 75
-              ? "hsl(180, 70%, 50%)"
+              ? "hsl(var(--chart-cyan))"
               : percentage >= 50
-              ? "hsl(46, 97%, 64%)"
-              : "hsl(340, 85%, 60%)",
+              ? "hsl(var(--chart-yellow))"
+              : "hsl(var(--chart-pink))",
         };
       })
       .sort((a, b) => b.percentage - a.percentage);
@@ -169,7 +169,7 @@ const Analytics = () => {
 
   // Radial chart data
   const radialData = useMemo(() => {
-    const colors = ["hsl(160, 84%, 39%)", "hsl(180, 70%, 50%)", "hsl(262, 83%, 68%)", "hsl(330, 81%, 60%)", "hsl(46, 97%, 64%)"];
+    const colors = ["hsl(var(--primary))", "hsl(var(--chart-cyan))", "hsl(var(--chart-purple))", "hsl(var(--chart-pink))", "hsl(var(--chart-yellow))"];
     return habitStats.slice(0, 5).map((habit, index) => ({
       name: habit.name,
       value: habit.percentage,
@@ -180,8 +180,8 @@ const Analytics = () => {
   // Consistency pie data
   const consistencyPieData = useMemo(() => {
     return [
-      { name: "Completed", value: insights.consistencyScore, fill: "hsl(160, 84%, 39%)" },
-      { name: "Missed", value: 100 - insights.consistencyScore, fill: "hsl(230, 40%, 18%)" },
+      { name: "Completed", value: insights.consistencyScore, fill: "hsl(var(--primary))" },
+      { name: "Missed", value: 100 - insights.consistencyScore, fill: "hsl(var(--secondary))" },
     ];
   }, [insights.consistencyScore]);
 
@@ -196,7 +196,7 @@ const Analytics = () => {
   }, [insights, habitStats]);
 
   const chartData = viewMode === "daily" ? dailyData.slice(-14) : weeklyData;
-  const barColors = ["hsl(160, 84%, 39%)", "hsl(180, 70%, 50%)", "hsl(262, 83%, 68%)", "hsl(330, 81%, 60%)", "hsl(46, 97%, 64%)"];
+  const barColors = ["hsl(var(--primary))", "hsl(var(--chart-cyan))", "hsl(var(--chart-purple))", "hsl(var(--chart-pink))", "hsl(var(--chart-yellow))"];
 
   // Export
   const handleExport = (format: ExportFormat) => {
@@ -229,7 +229,7 @@ const Analytics = () => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    toast({ title: "Export Successful!", description: `Your analytics data has been downloaded as ${format.toUpperCase()}.` });
+    toast({ title: "Export ready", description: `Your analytics data has been downloaded as ${format.toUpperCase()}.` });
   };
 
   const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.08 } } };
@@ -238,18 +238,13 @@ const Analytics = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-8">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-8">
         <motion.div className="max-w-[1400px] mx-auto space-y-4 sm:space-y-6" variants={containerVariants} initial="hidden" animate="visible">
           {/* Header */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display flex items-center gap-3">
-                <motion.div animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}>
-                  <BarChart3 className="w-6 h-6 sm:w-8 sm:h-8 text-chart-purple" />
-                </motion.div>
-                <span className="text-gradient">Analytics</span>
-              </h1>
-              <p className="text-sm text-muted-foreground">Deep insights into your habit performance</p>
+              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Analytics</h1>
+              <p className="mt-1 text-[15px] text-muted-foreground">Patterns, best days and how your habits are trending</p>
             </div>
             <MonthSelector currentMonth={month} onChange={setMonth} onPrevMonth={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))} onNextMonth={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))} />
             <DropdownMenu>
@@ -297,18 +292,16 @@ const Analytics = () => {
           {/* Key Metrics */}
           <motion.div variants={itemVariants} className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             {[
-              { label: "Avg Completion", value: `${insights.avgDaily}%`, icon: Target, color: "text-primary" },
-              { label: "7-Day Trend", value: `${insights.trend > 0 ? "+" : ""}${insights.trend}%`, icon: insights.trend >= 0 ? TrendingUp : TrendingDown, color: insights.trend >= 0 ? "text-primary" : "text-chart-pink" },
-              { label: "Perfect Days", value: `${insights.perfectDays}`, icon: Award, color: "text-chart-yellow" },
-              { label: "Best Day", value: insights.bestDay ? `Day ${insights.bestDay.day}` : "-", icon: Flame, color: "text-chart-cyan" },
-              { label: "Consistency", value: `${insights.consistencyScore}%`, icon: Activity, color: "text-chart-purple" },
+              { label: "Average completion", value: `${insights.avgDaily}%`, sub: "average per day", color: "text-primary" },
+              { label: "Last 7 days", value: `${insights.trend > 0 ? "+" : ""}${insights.trend}%`, sub: "vs the 7 days before", color: insights.trend >= 0 ? "text-foreground" : "text-destructive" },
+              { label: "Perfect days", value: `${insights.perfectDays}`, sub: "every habit ticked" },
+              { label: "Best day", value: insights.bestDay ? `Day ${insights.bestDay.day}` : "None yet", sub: "most habits ticked" },
+              { label: "Consistency", value: `${insights.consistencyScore}%`, sub: "of possible ticks so far" },
             ].map((metric) => (
-              <motion.div key={metric.label} variants={itemVariants} whileHover={{ scale: 1.02, y: -2 }} className="glass-card p-3 sm:p-5 cursor-pointer">
-                <div className="flex items-center gap-2 mb-1">
-                  <metric.icon className={cn("w-4 h-4", metric.color)} />
-                  <span className="text-[10px] sm:text-xs text-muted-foreground">{metric.label}</span>
-                </div>
-                <div className={cn("text-xl sm:text-2xl lg:text-3xl font-bold font-display", metric.color)}>{metric.value}</div>
+              <motion.div key={metric.label} variants={itemVariants} className="glass-card p-4 sm:p-5">
+                <p className="text-[13px] text-muted-foreground">{metric.label}</p>
+                <p className={cn("mt-1.5 font-display text-[26px] font-semibold leading-none tabular-nums sm:text-[28px]", metric.color ?? "text-foreground")}>{metric.value}</p>
+                <p className="mt-2 text-[13px] text-muted-foreground">{metric.sub}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -332,15 +325,15 @@ const Analytics = () => {
                   <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="hsl(160, 84%, 39%)" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="hsl(160, 84%, 39%)" stopOpacity={0} />
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(230, 40%, 18%)" vertical={false} />
-                    <XAxis dataKey="label" stroke="hsl(215, 20%, 55%)" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis stroke="hsl(215, 20%, 55%)" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}%`} domain={[0, 100]} />
-                    <Tooltip contentStyle={{ backgroundColor: "hsl(230, 60%, 8%)", border: "1px solid hsl(230, 40%, 18%)", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Completion"]} />
-                    <Area type="monotone" dataKey="percentage" stroke="hsl(160, 84%, 39%)" strokeWidth={2} fill="url(#colorArea)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                    <XAxis dataKey="label" stroke="hsl(var(--muted-foreground))" fontSize={10} tickLine={false} axisLine={false} />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v) => `${v}%`} domain={[0, 100]} />
+                    <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Completion"]} />
+                    <Area type="monotone" dataKey="percentage" stroke="hsl(var(--primary))" strokeWidth={2} fill="url(#colorArea)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -352,10 +345,10 @@ const Analytics = () => {
               <div className="h-[200px] sm:h-[280px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={habitStats} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(230, 40%, 18%)" horizontal={false} />
-                    <XAxis type="number" domain={[0, 100]} stroke="hsl(215, 20%, 55%)" fontSize={10} tickFormatter={(v) => `${v}%`} />
-                    <YAxis dataKey="name" type="category" stroke="hsl(215, 20%, 55%)" fontSize={10} width={80} tick={{ fontSize: 9 }} />
-                    <Tooltip contentStyle={{ backgroundColor: "hsl(230, 60%, 8%)", border: "1px solid hsl(230, 40%, 18%)", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Progress"]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" horizontal={false} />
+                    <XAxis type="number" domain={[0, 100]} stroke="hsl(var(--muted-foreground))" fontSize={10} tickFormatter={(v) => `${v}%`} />
+                    <YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={10} width={80} tick={{ fontSize: 9 }} />
+                    <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Progress"]} />
                     <Bar dataKey="percentage" radius={[0, 6, 6, 0]}>
                       {habitStats.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -396,7 +389,7 @@ const Analytics = () => {
                 <ResponsiveContainer width="100%" height="100%">
                   <RadialBarChart cx="50%" cy="50%" innerRadius="20%" outerRadius="90%" data={radialData} startAngle={180} endAngle={0}>
                     <RadialBar background dataKey="value" cornerRadius={10} />
-                    <Tooltip contentStyle={{ backgroundColor: "hsl(230, 60%, 8%)", border: "1px solid hsl(230, 40%, 18%)", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Progress"]} />
+                    <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Progress"]} />
                   </RadialBarChart>
                 </ResponsiveContainer>
               </div>
@@ -421,7 +414,7 @@ const Analytics = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.3 + i * 0.05 }}
                     className={cn(
-                      "p-3 rounded-xl bg-secondary/30 border border-border/20 cursor-pointer transition-all",
+                      "p-3 rounded-xl bg-secondary/30 border border-border/20 cursor-pointer transition-colors",
                       selectedHabitIndex === i && "border-primary/50 bg-primary/5"
                     )}
                     onClick={() => setSelectedHabitIndex(selectedHabitIndex === i ? null : i)}
@@ -464,10 +457,10 @@ const Analytics = () => {
             <div className="h-[160px] sm:h-[200px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dailyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(230, 40%, 18%)" vertical={false} />
-                  <XAxis dataKey="day" stroke="hsl(215, 20%, 55%)" fontSize={9} tickLine={false} />
-                  <YAxis stroke="hsl(215, 20%, 55%)" fontSize={10} tickLine={false} tickFormatter={(v) => `${v}%`} domain={[0, 100]} />
-                  <Tooltip contentStyle={{ backgroundColor: "hsl(230, 60%, 8%)", border: "1px solid hsl(230, 40%, 18%)", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Completion"]} labelFormatter={(label) => `Day ${label}`} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                  <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={9} tickLine={false} />
+                  <YAxis stroke="hsl(var(--muted-foreground))" fontSize={10} tickLine={false} tickFormatter={(v) => `${v}%`} domain={[0, 100]} />
+                  <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "12px" }} formatter={(value: number) => [`${value}%`, "Completion"]} labelFormatter={(label) => `Day ${label}`} />
                   <Bar dataKey="percentage" radius={[4, 4, 0, 0]}>
                     {dailyData.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={barColors[index % barColors.length]} fillOpacity={0.8} />
@@ -479,19 +472,19 @@ const Analytics = () => {
           </motion.div>
 
           {/* Pro Insight */}
-          <motion.div variants={itemVariants} className="glass-card p-4 sm:p-6 border-l-4 border-primary">
+          <motion.div variants={itemVariants} className="glass-card p-4 sm:p-6">
             <div className="flex items-start gap-3 sm:gap-4">
-              <motion.div animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}>
-                <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-primary shrink-0" />
-              </motion.div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Lightbulb className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              </span>
               <div>
-                <h3 className="font-bold font-display text-sm sm:text-lg mb-1 sm:mb-2">Pro Insight</h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <h3 className="font-semibold font-display text-base sm:text-lg mb-1">Insight</h3>
+                <p className="text-sm text-muted-foreground">
                   {insights.trend > 0
-                    ? `Great momentum! Your completion rate is up ${insights.trend}% compared to last week. Keep pushing!`
+                    ? `Good momentum. Your completion rate is up ${insights.trend}% compared to last week. Keep it up`
                     : insights.avgDaily >= 70
-                    ? `Solid performance at ${insights.avgDaily}% average! Try focusing on your lowest-performing habit to boost overall results.`
-                    : `Room for growth! Start with just 2-3 habits daily to build consistency, then gradually add more.`}
+                    ? `Solid performance at a ${insights.avgDaily}% average. Focus on your lowest-performing habit to lift the rest.`
+                    : `Room to grow. Start with two or three daily habits to build consistency, then add more.`}
                 </p>
               </div>
             </div>

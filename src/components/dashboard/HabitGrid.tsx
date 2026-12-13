@@ -1,7 +1,6 @@
-import { EmojiIcon } from "@/components/ui/emoji-icon";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Plus, ChevronUp, Play, Link2 } from "lucide-react";
+import { Check, Plus, ChevronUp, Play, Link2, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -53,14 +52,6 @@ interface HabitGridProps {
   onDeleteHabit: (id: string) => void;
 }
 
-const weekColors = [
-  "bg-chart-pink",
-  "bg-chart-purple", 
-  "bg-chart-blue",
-  "bg-chart-yellow",
-  "bg-primary",
-];
-
 const habitPalette = [
   { text: "text-chart-pink", bg: "bg-chart-pink", dot: "bg-chart-pink" },
   { text: "text-chart-purple", bg: "bg-chart-purple", dot: "bg-chart-purple" },
@@ -88,7 +79,8 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
   const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   const getWeekNumber = (day: number) => Math.ceil(day / 7) - 1;
-  const getWeekColor = (day: number) => weekColors[getWeekNumber(day) % weekColors.length];
+  // Week bars are quiet separators; only the week you are in is marked
+  const getWeekColor = (day: number) => (currentDay > 0 && getWeekNumber(day) === getWeekNumber(currentDay) ? "bg-primary/70" : "bg-foreground/10");
 
   const canHaveFocusTimer = (name: string) => {
     return focusTimerHabits.some(h => name.toLowerCase().includes(h));
@@ -117,9 +109,9 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-4 min-w-0">
-          <h2 className="text-lg sm:text-xl font-bold font-display whitespace-nowrap">Daily Habits</h2>
-          <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
-            {habits.length} habits tracked
+          <h2 className="text-lg sm:text-xl font-semibold font-display whitespace-nowrap">Daily habits</h2>
+          <span className="text-[13px] text-muted-foreground whitespace-nowrap tabular-nums">
+            {habits.length} {habits.length === 1 ? "habit" : "habits"}
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
@@ -133,20 +125,20 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
             }}>
               <Button variant="default" size="sm">
                 <Plus className="w-4 h-4" />
-                Add Habit
-                {atLimit && <EmojiIcon e="👑" className="ml-1 h-3 w-3" />}
+                Add habit
+                {atLimit && <Crown className="ml-0.5 h-3.5 w-3.5" />}
               </Button>
             </DialogTrigger>
             <DialogContent className="bg-card border-border">
               <DialogHeader>
-                <DialogTitle className="font-display">Add New Habit</DialogTitle>
+                <DialogTitle className="font-display">Add a habit</DialogTitle>
               </DialogHeader>
               <div className="space-y-4 pt-4">
                 <div className="space-y-2">
-                  <Label htmlFor="habitName">Habit Name</Label>
+                  <Label htmlFor="habitName">Habit name</Label>
                   <Input
                     id="habitName"
-                    placeholder="e.g., Meditation"
+                    placeholder="Meditation"
                     value={newHabitName}
                     onChange={(e) => setNewHabitName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleAddHabit()}
@@ -155,7 +147,7 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                   />
                 </div>
                 <Button onClick={handleAddHabit} className="w-full">
-                  Add Habit
+                  Add habit
                 </Button>
               </div>
             </DialogContent>
@@ -188,16 +180,16 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                   <div
                     key={day}
                     className={cn(
-                      "text-xs font-medium text-center flex flex-col items-center justify-center",
-                      day === currentDay && "text-primary"
+                      "text-xs text-center flex flex-col items-center justify-center tabular-nums",
+                      day === currentDay ? "text-foreground" : "text-muted-foreground"
                     )}
                   >
-                    <span className="text-muted-foreground text-[10px]">
+                    <span className="text-[11px] text-muted-foreground">
                       {dayNames[(day - 1) % 7]}
                     </span>
                     <span className={cn(
-                      "w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300",
-                      day === currentDay && "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
+                      "w-6 h-6 rounded-full flex items-center justify-center",
+                      day === currentDay && "bg-foreground font-medium text-background"
                     )}>
                       {day}
                     </span>
@@ -211,7 +203,7 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                 <div></div>
                 {days.map((day) => (
                   <div key={day} className="flex justify-center">
-                    <div className={cn("w-full h-1.5 rounded-full", getWeekColor(day))} />
+                    <div className={cn("w-full h-1 rounded-full", getWeekColor(day))} />
                   </div>
                 ))}
               </div>
@@ -226,18 +218,15 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                 const color = habitPalette[index % habitPalette.length];
 
                 return (
-                <motion.div
+                <div
                   key={habit.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.03, duration: 0.3 }}
-                  className="grid grid-cols-[150px_60px_repeat(31,32px)] gap-1 py-2 border-t border-border/30 group select-none [-webkit-tap-highlight-color:transparent]"
+                  className="grid grid-cols-[150px_60px_repeat(31,32px)] gap-1 py-1.5 border-t border-border/70 group select-none [-webkit-tap-highlight-color:transparent]"
                 >
-                  <div className="text-sm font-medium truncate flex items-center gap-1 sticky left-0 z-20 bg-card -ml-6 pl-6 -my-2 py-2 shadow-[6px_0_8px_-6px_hsl(var(--background))]">
+                  <div className="text-sm truncate flex items-center gap-1 sticky left-0 z-20 bg-card -ml-6 pl-6 -my-1.5 py-1.5 shadow-[1px_0_0_hsl(var(--border))]">
                     <div className="flex flex-col flex-1 min-w-0">
                       <div className="flex items-center gap-1">
-                        <span className={cn("w-2.5 h-2.5 rounded-full shrink-0", color.dot)} />
-                        <span className={cn("truncate font-semibold", color.text)}>{habit.name}</span>
+                        <span className={cn("w-2 h-2 rounded-full shrink-0 mr-1", color.dot)} />
+                        <span className="truncate font-medium text-foreground">{habit.name}</span>
                         {showFocusButton && (
                           <Tooltip>
                             <TooltipTrigger asChild>
@@ -258,7 +247,7 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                         )}
                       </div>
                       {linkedHabitName && (
-                        <span className="text-[10px] text-primary/70 flex items-center gap-1">
+                        <span className="text-[11px] text-muted-foreground flex items-center gap-1 pl-3">
                           <Link2 className="w-2.5 h-2.5" />
                           After: {linkedHabitName}
                         </span>
@@ -272,7 +261,7 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                       onDelete={onDeleteHabit}
                     />
                   </div>
-                  <div className="text-sm text-muted-foreground text-center flex items-center justify-center">
+                  <div className="text-sm text-muted-foreground text-center flex items-center justify-center tabular-nums">
                     {habit.goal}
                   </div>
                   {days.map((day) => {
@@ -290,58 +279,46 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                         onClick={(e) => !isFuture && onToggleDay(habit.id, day, e)}
                         disabled={isFuture}
                         className={cn(
-                          "w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-150 touch-manipulation select-none active:scale-90 [-webkit-tap-highlight-color:transparent]",
-                          isCompleted && cn(color.bg, "text-background shadow-md"),
-                          !isCompleted && (isPast || day > currentDay) && "bg-secondary/50 hover:bg-secondary border border-border/50",
-                          !isCompleted && isToday && "bg-secondary ring-2 ring-primary/50 hover:bg-primary/20",
+                          "w-7 h-7 rounded-[7px] flex items-center justify-center transition-[background-color,box-shadow,transform] duration-150 ease-out touch-manipulation select-none active:scale-90 [-webkit-tap-highlight-color:transparent]",
+                          isCompleted && cn(color.bg, "text-white dark:text-background"),
+                          !isCompleted && (isPast || day > currentDay) && "bg-secondary shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.06)] hover:bg-foreground/10",
+                          !isCompleted && isToday && "bg-secondary shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.3)] hover:bg-primary/15",
                           isFuture && "bg-secondary/20 cursor-not-allowed opacity-40"
                         )}
                       >
                         {isCompleted && (
-                          <motion.div
-                            initial={{ scale: 0, rotate: -180 }}
-                            animate={{ scale: 1, rotate: 0 }}
-                            transition={{ type: "spring", stiffness: 500, damping: 25 }}
-                          >
-                            <Check className="w-4 h-4" />
-                          </motion.div>
+                          <Check className="w-4 h-4 animate-scale-in" strokeWidth={2.5} />
                         )}
                       </button>
                     );
                   })}
-                </motion.div>
+                </div>
               );
               })}
               </TooltipProvider>
 
               {habits.length === 0 && (
-                <div className="text-center py-8 text-muted-foreground border-t border-border/30">
-                  <p>No habits yet. Add your first habit to get started!</p>
+                <div className="text-center py-8 text-muted-foreground border-t border-border/70">
+                  <p>No habits yet. Add one to start your first streak</p>
                 </div>
               )}
             </div>
             </div>
 
               {habits.length > 0 && (
-                <div id="tour-trend" className="p-3 sm:p-4 border-t border-border/30 min-w-0" data-testid="habit-trend">
+                <div id="tour-trend" className="px-4 pb-4 pt-4 sm:px-6 border-t border-border/70 min-w-0" data-testid="habit-trend">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-sm font-semibold text-foreground">Completion trend</span>
-                    <span className="text-xs text-muted-foreground">Live — updates as you tick</span>
+                    <span className="text-[15px] font-medium text-foreground">Completion trend</span>
+                    <span className="text-[13px] text-muted-foreground">Updates as you tick</span>
                   </div>
                   <div className="h-40 sm:h-44 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={Array.from({ length: daysInMonth }, (_, i) => ({ day: i + 1, pct: Math.round((habits.filter((h) => h.completedDays.includes(i + 1)).length / habits.length) * 100) }))} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
-                        <defs>
-                          <linearGradient id="liveTrendFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.45} />
-                            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
-                          </linearGradient>
-                        </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
+                      <AreaChart data={Array.from({ length: daysInMonth }, (_, i) => ({ day: i + 1, pct: i + 1 > currentDay ? null : Math.round((habits.filter((h) => h.completedDays.includes(i + 1)).length / habits.length) * 100) }))} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
+                        <CartesianGrid stroke="hsl(var(--foreground) / 0.06)" vertical={false} />
                         <XAxis dataKey="day" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickLine={false} axisLine={false} interval={daysInMonth > 20 ? 1 : 0} />
                         <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v: number) => `${v}%`} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickLine={false} axisLine={false} />
-                        <RTooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }} labelFormatter={(d) => `Day ${d}`} formatter={(v: number) => [`${v}%`, "Completed"]} />
-                        <Area type="linear" dataKey="pct" stroke="hsl(var(--primary))" strokeWidth={3} fill="url(#liveTrendFill)" dot={false} activeDot={{ r: 5 }} isAnimationActive={false} />
+                        <RTooltip cursor={{ stroke: "hsl(var(--foreground) / 0.15)" }} contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 10, fontSize: 13 }} labelFormatter={(d) => `Day ${d}`} formatter={(v: number) => [`${v}%`, "Completed"]} />
+                        <Area type="monotone" dataKey="pct" stroke="hsl(var(--primary))" strokeWidth={2} fill="hsl(var(--primary))" fillOpacity={0.08} dot={false} activeDot={{ r: 4, strokeWidth: 0, fill: "hsl(var(--primary))" }} isAnimationActive={false} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

@@ -1,101 +1,150 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { Check, Trophy, Flame, TrendingUp } from "lucide-react";
+import { Check, Flame } from "lucide-react";
+import { cn } from "@/lib/utils";
 
+/*
+  Hero preview: the habit grid as it looks in the app, two weeks into a month.
+  Days 1 to 13 are filled in; today's column starts open and ticks itself once,
+  so the page shows the one thing Superoutine does: a tick a day, a streak that grows.
+*/
 const HABITS = [
-  { name: "Morning Run", color: "bg-chart-pink", text: "text-chart-pink" },
-  { name: "Read 20 min", color: "bg-chart-blue", text: "text-chart-blue" },
-  { name: "Meditate", color: "bg-chart-purple", text: "text-chart-purple" },
-  { name: "Drink Water", color: "bg-chart-cyan", text: "text-chart-cyan" },
-  { name: "No Sugar", color: "bg-chart-yellow", text: "text-chart-yellow" },
+  { name: "Morning walk", color: "bg-chart-pink" },
+  { name: "Read 20 pages", color: "bg-chart-blue" },
+  { name: "Meditate", color: "bg-chart-purple" },
+  { name: "Drink 2L water", color: "bg-chart-cyan" },
+  { name: "No sugar", color: "bg-chart-yellow" },
+  { name: "Journal", color: "bg-chart-green" },
 ];
 const DAYS = 14;
-// Pre-defined "story" of which cells get ticked (day-major order)
-const RATES = [0.4, 0.6, 0.5, 0.8, 0.6, 0.9, 0.7, 1, 0.8, 0.6, 1, 0.9, 1, 1];
-const pattern = (h: number, d: number) => ((h * 37 + d * 11) % 10) / 10 < RATES[d];
+const TODAY = DAYS - 1; // zero-based column index
+// How often each habit was done on each earlier day: a realistic, slightly uneven start that gets steadier
+const RATES = [0.5, 0.67, 0.5, 0.83, 0.67, 0.5, 0.83, 0.83, 0.67, 1, 0.83, 1, 0.83];
+const doneBefore = (h: number, d: number) => ((h * 5 + d * 3) % 6) / 6 < RATES[d];
+
+/** Smooth line through points (Catmull-Rom to cubic Bezier). */
+const smoothPath = (pts: [number, number][]) =>
+  pts.reduce((acc, [x, y], i, a) => {
+    if (i === 0) return `M${x},${y}`;
+    const [x0, y0] = a[i - 2] ?? a[i - 1];
+    const [x1, y1] = a[i - 1];
+    const [x3, y3] = a[i + 1] ?? [x, y];
+    return `${acc} C${x1 + (x - x0) / 6},${y1 + (y - y0) / 6} ${x - (x3 - x1) / 6},${y - (y3 - y1) / 6} ${x},${y}`;
+  }, "");
 
 const LiveDashboardDemo = () => {
-  const order = useMemo(() => {
-    const o: [number, number][] = [];
-    for (let d = 0; d < DAYS; d++) for (let h = 0; h < HABITS.length; h++) if (pattern(h, d)) o.push([h, d]);
-    return o;
-  }, []);
-  const [step, setStep] = useState(0);
-  const [toast, setToast] = useState(false);
+  const [ticked, setTicked] = useState(0); // how many habits are ticked today
 
   useEffect(() => {
-    const t = setInterval(() => setStep((s) => (s >= order.length + 12 ? 0 : s + 1)), 140);
-    return () => clearInterval(t);
-  }, [order.length]);
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { setTicked(HABITS.length); return; }
+    let n = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const step = () => {
+      n += 1;
+      setTicked(n);
+      if (n < HABITS.length) timer = setTimeout(step, 420);
+    };
+    timer = setTimeout(step, 1100);
+    return () => clearTimeout(timer);
+  }, []);
 
-  const done = useMemo(() => new Set(order.slice(0, step).map(([h, d]) => `${h}-${d}`)), [order, step]);
-  useEffect(() => { if (step === order.length) { setToast(true); setTimeout(() => setToast(false), 1600); } }, [step, order.length]);
+  const isDone = (h: number, d: number) => (d === TODAY ? h < ticked : doneBefore(h, d));
 
-  const perDay = Array.from({ length: DAYS }, (_, d) => HABITS.filter((_, h) => done.has(`${h}-${d}`)).length / HABITS.length);
-  const activeDays = Math.max(1, Math.min(DAYS, order.slice(0, step).reduce((m, [, d]) => Math.max(m, d + 1), 0)));
-  const pts = perDay.slice(0, activeDays).map((v, i) => `${(i / (DAYS - 1)) * 300},${90 - v * 80}`).join(" ");
-  const pct = Math.round((perDay.slice(0, activeDays).reduce((a, b) => a + b, 0) / activeDays) * 100);
-  const streak = perDay.slice(0, activeDays).filter((v) => v >= 0.6).length;
-  const xp = Math.min(100, Math.round((step / order.length) * 100));
+  const perDay = useMemo(
+    () => Array.from({ length: DAYS }, (_, d) => HABITS.filter((_, h) => isDone(h, d)).length / HABITS.length),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ticked]
+  );
+  const W = 320, H = 72;
+  const pts: [number, number][] = perDay.map((v, i) => [(i / (DAYS - 1)) * W, H - 6 - v * (H - 16)]);
+  const line = smoothPath(pts);
+  const perfect = ticked === HABITS.length;
+  const streak = 12 + (ticked > 0 ? 1 : 0);
 
   return (
-    <div className="relative bg-card rounded-xl p-4 sm:p-6 border border-border/50 text-left">
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-chart-pink" /><span className="w-2.5 h-2.5 rounded-full bg-chart-yellow" /><span className="w-2.5 h-2.5 rounded-full bg-chart-green" />
+    <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-card text-left shadow-[0_1px_2px_hsl(33_30%_20%/0.06),0_24px_48px_-24px_hsl(33_30%_20%/0.25)]">
+      {/* Header */}
+      <div className="flex items-start justify-between gap-4 border-b border-border px-5 pb-4 pt-5">
+        <div>
+          <p className="font-display text-lg font-semibold leading-tight">Daily habits</p>
+          <p className="mt-1 text-[13px] text-muted-foreground">Day 14 of the month</p>
         </div>
-        <span className="flex items-center gap-1.5 text-xs text-muted-foreground"><span className="w-2 h-2 rounded-full bg-primary animate-pulse" />Live</span>
+        <div className="flex items-center gap-5 text-right">
+          <div>
+            <p className="text-[12px] text-muted-foreground">Today</p>
+            <p className="font-display text-lg font-semibold tabular-nums leading-tight">{ticked}/{HABITS.length}</p>
+          </div>
+          <div>
+            <p className="text-[12px] text-muted-foreground">Streak</p>
+            <p className="flex items-center justify-end gap-1 font-display text-lg font-semibold tabular-nums leading-tight">
+              <Flame className="h-4 w-4 text-streak" strokeWidth={2} />
+              {streak} days
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
-        <div className="bg-secondary/50 rounded-lg p-2 sm:p-3"><div className="text-[10px] sm:text-xs text-muted-foreground">Completion</div><div className="text-lg sm:text-2xl font-bold text-primary tabular-nums">{pct}%</div></div>
-        <div className="bg-secondary/50 rounded-lg p-2 sm:p-3"><div className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-1"><Flame className="w-3 h-3" />Streak</div><div className="text-lg sm:text-2xl font-bold text-chart-pink tabular-nums">{streak}d</div></div>
-        <div className="bg-secondary/50 rounded-lg p-2 sm:p-3"><div className="text-[10px] sm:text-xs text-muted-foreground">Level XP</div>
-          <div className="mt-2 h-2 bg-secondary rounded-full overflow-hidden"><motion.div className="h-full bg-gradient-to-r from-primary to-chart-cyan" animate={{ width: `${xp}%` }} transition={{ duration: 0.2 }} /></div>
-        </div>
-      </div>
-
-      <div className="flex flex-col lg:flex-row gap-4">
-        {/* Habit grid */}
-        <div className="space-y-1.5 shrink-0 overflow-x-auto">
+      {/* Grid: two weeks on wider screens, the last week on phones */}
+      <div className="px-4 pt-4 sm:px-5">
+        <div>
+          <div className="grid grid-cols-[104px_repeat(7,1fr)] items-end gap-1 pb-2 text-center text-[11px] tabular-nums text-muted-foreground sm:grid-cols-[112px_repeat(14,1fr)]">
+            <span />
+            {Array.from({ length: DAYS }, (_, d) => (
+              <span key={d} className={cn("mx-auto flex h-5 w-5 items-center justify-center rounded-full", d < DAYS - 7 && "hidden sm:flex", d === TODAY && "bg-foreground font-medium text-background")}>
+                {d + 1}
+              </span>
+            ))}
+          </div>
           {HABITS.map((h, hi) => (
-            <div key={h.name} className="flex items-center gap-2">
-              <span className={`w-20 sm:w-24 shrink-0 text-[11px] sm:text-xs font-medium truncate ${h.text}`}>{h.name}</span>
-              <div className="flex gap-1">
-                {Array.from({ length: DAYS }).map((_, d) => {
-                  const on = done.has(`${hi}-${d}`);
-                  return (
-                    <motion.div key={d} animate={on ? { scale: [0.6, 1.15, 1] } : { scale: 1 }} transition={{ duration: 0.3 }}
-                      className={`w-4 h-4 sm:w-5 sm:h-5 rounded flex items-center justify-center border border-border ${on ? h.color : "bg-muted"}`}>
-                      {on && <Check className="w-2 h-2 text-background" strokeWidth={4} />}
-                    </motion.div>
-                  );
-                })}
-              </div>
+            <div key={h.name} className="grid grid-cols-[104px_repeat(7,1fr)] items-center gap-1 py-[3px] sm:grid-cols-[112px_repeat(14,1fr)]">
+              <span className="flex min-w-0 items-center gap-2 text-[13px] text-foreground">
+                <span className={cn("h-2 w-2 shrink-0 rounded-full", h.color)} />
+                <span className="truncate">{h.name}</span>
+              </span>
+              {Array.from({ length: DAYS }, (_, d) => {
+                const on = isDone(hi, d);
+                return (
+                  <span
+                    key={d}
+                    className={cn(
+                      "mx-auto flex aspect-square w-full max-w-[24px] items-center justify-center rounded-[6px] transition-[background-color,box-shadow,transform] duration-300 ease-out sm:max-w-[22px]",
+                      d < DAYS - 7 && "hidden sm:flex",
+                      on ? cn(h.color, "text-white") : "bg-secondary shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.06)]",
+                      d === TODAY && !on && "shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.28)]",
+                      d === TODAY && on && "scale-100 animate-scale-in"
+                    )}
+                  >
+                    {on && <Check className="h-3 w-3" strokeWidth={3} />}
+                  </span>
+                );
+              })}
             </div>
           ))}
         </div>
-
-        {/* Trend */}
-        <div className="flex-1 bg-secondary/40 rounded-lg p-3">
-          <div className="flex items-center justify-between mb-1 text-xs"><span className="text-muted-foreground">Completion trend</span><TrendingUp className="w-3.5 h-3.5 text-chart-green" /></div>
-          <svg viewBox="0 0 300 100" className="w-full h-24 lg:h-36" preserveAspectRatio="none">
-            <defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.4" /><stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" /></linearGradient></defs>
-            {activeDays > 1 && <polygon points={`0,100 ${pts} ${((activeDays - 1) / (DAYS - 1)) * 300},100`} fill="url(#trendFill)" />}
-            <polyline points={pts} fill="none" stroke="hsl(var(--primary))" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-          </svg>
-        </div>
       </div>
 
-      <AnimatePresence>
-        {toast && (
-          <motion.div initial={{ opacity: 0, y: 10, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }}
-            className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-xs sm:text-sm font-semibold shadow-lg">
-            <Trophy className="w-4 h-4" /> Goal achieved! +50 XP
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Completion line */}
+      <div className="mt-3 border-t border-border px-5 pb-5 pt-4">
+        <div className="mb-2 flex items-baseline justify-between text-[12px] text-muted-foreground">
+          <span>Completion, last 14 days</span>
+          {perfect ? (
+            <span aria-live="polite" className="flex animate-fade-in items-center gap-1.5 font-medium text-foreground">
+              <span className="tick-cell h-3.5 w-3.5"><Check className="h-2.5 w-2.5" strokeWidth={3} /></span>
+              Perfect day, +50 XP
+            </span>
+          ) : (
+            <span className="tabular-nums">{Math.round(perDay[TODAY] * 100)}% today</span>
+          )}
+        </div>
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-16 w-full overflow-visible" preserveAspectRatio="none" aria-hidden="true">
+          {[0.25, 0.5, 0.75].map((g) => (
+            <line key={g} x1="0" x2={W} y1={H * g} y2={H * g} stroke="hsl(var(--foreground))" strokeOpacity="0.06" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          ))}
+          <path d={`${line} L${W},${H} L0,${H} Z`} fill="hsl(var(--primary))" fillOpacity="0.08" />
+          <path d={line} fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </div>
+
     </div>
   );
 };

@@ -31,7 +31,7 @@ const PushNotificationPrompt = ({ canPrompt, onAccept, onDismiss }: PushNotifica
             <Bell className="w-5 h-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-display font-bold text-sm mb-0.5">Never miss a streak!</h3>
+            <h3 className="font-display font-bold text-sm mb-0.5">Never miss a streak</h3>
             <p className="text-xs text-muted-foreground">
               Get gentle reminders to protect your habits.
             </p>

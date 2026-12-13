@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PLANS, PlanKey, LIFETIME_CAP, PRO_FEATURES, TRIAL_DAYS } from "@/lib/plans";
 import { getLifetimeSpotsLeft } from "@/lib/razorpay";
 import { useAuth } from "@/contexts/AuthContext";
 import UpgradePrompt from "@/components/premium/UpgradePrompt";
+import { TickBullet } from "@/components/brand/Logo";
+import { cn } from "@/lib/utils";
 
 const ORDER: PlanKey[] = ["monthly", "yearly", "lifetime"];
 const PERKS = PRO_FEATURES;
@@ -17,37 +18,55 @@ const Pricing = () => {
   useEffect(() => { getLifetimeSpotsLeft().then(setSpots).catch(() => {}); }, []);
 
   return (
-    <section id="pricing" className="py-20 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold font-display">How much does Superoutine cost?</h2>
-          <p className="text-muted-foreground mt-3">Try everything free for {TRIAL_DAYS} days. After that, keep going with Pro from just ${PLANS.monthly.price}/month.</p>
+    <section id="pricing" aria-label="Pricing" className="border-t border-border px-5 py-24 sm:px-8 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-[32px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[44px]">How much does Superoutine cost?</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Try everything free for {TRIAL_DAYS} days. After that, keep going with Pro from ${PLANS.monthly.price} a month.
+          </p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto gap-4">
+
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ORDER.map((k) => {
             const p = PLANS[k];
             const best = k === "yearly";
             return (
-              <div key={k} className={`glass-card p-6 flex flex-col relative ${best ? "border-primary/60 ring-1 ring-primary/40" : ""}`}>
-                {best && <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-semibold bg-primary text-primary-foreground px-3 py-1 rounded-full">Best value</span>}
-                <div className="flex items-center gap-2 text-sm font-semibold text-primary"><Crown className="w-4 h-4" />{p.label}</div>
-                <div className="mt-3"><span className="text-4xl font-bold font-display">${p.price}</span><span className="text-muted-foreground text-sm">{p.per}</span></div>
-                <p className="text-xs text-muted-foreground mt-2 min-h-[2rem]">
+              <div
+                key={k}
+                className={cn(
+                  "flex flex-col rounded-2xl border bg-card p-6 sm:p-7",
+                  best ? "border-primary/60 shadow-[0_0_0_1px_hsl(var(--primary)/0.6),var(--shadow-card)]" : "border-foreground/10 shadow-[var(--shadow-card)]"
+                )}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-base font-semibold">{p.label}</h3>
+                  {best && <span className="rounded-md bg-primary/10 px-2 py-1 text-[12px] font-medium text-primary">Best value</span>}
+                </div>
+                <p className="mt-4 flex items-baseline gap-1">
+                  <span className="font-display text-[40px] font-semibold leading-none tabular-nums tracking-[-0.02em]">${p.price}</span>
+                  <span className="text-[15px] text-muted-foreground">{p.per.trim()}</span>
+                </p>
+                <p className="mt-3 min-h-[2.5rem] text-sm text-muted-foreground">
                   {k === "lifetime" && spots !== null ? `${spots} of ${LIFETIME_CAP} spots left` : p.note}
                 </p>
-                <ul className="mt-4 space-y-2 text-sm flex-1">
-                  {PERKS.map((x) => <li key={x} className="flex gap-2"><Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />{x}</li>)}
+                <ul className="mt-5 flex-1 space-y-3 border-t border-border pt-5 text-[15px]">
+                  {PERKS.map((x) => (
+                    <li key={x} className="flex gap-3"><TickBullet />{x}</li>
+                  ))}
                 </ul>
                 {user ? (
-                  <Button className="mt-6 w-full" variant={best ? "default" : "outline"} onClick={() => setOpen(true)}>Get {p.label}</Button>
+                  <Button className="mt-7 w-full" size="lg" variant={best ? "default" : "outline"} onClick={() => setOpen(true)}>Get {p.label}</Button>
                 ) : (
-                  <Link to="/signup" className="mt-6"><Button className="w-full" variant={best ? "default" : "outline"}>Start free trial</Button></Link>
+                  <Button asChild className="mt-7 w-full" size="lg" variant={best ? "default" : "outline"}>
+                    <Link to="/signup">Start free trial</Link>
+                  </Button>
                 )}
               </div>
             );
           })}
         </div>
-        <p className="text-center text-xs text-muted-foreground mt-6">Secure payment by Razorpay in USD. Monthly and yearly plans can be cancelled anytime in Settings.</p>
+        <p className="mt-6 text-sm text-muted-foreground">Secure payment by Razorpay in USD. Monthly and yearly plans can be cancelled anytime in Settings.</p>
       </div>
       <UpgradePrompt open={open} onOpenChange={setOpen} />
     </section>

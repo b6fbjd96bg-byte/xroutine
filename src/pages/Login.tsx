@@ -8,6 +8,7 @@ import { CheckCircle, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import GoogleButton, { OrDivider } from "@/components/auth/GoogleButton";
+import { Logo } from "@/components/brand/Logo";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -41,17 +42,12 @@ const Login = () => {
       return;
     }
 
-    toast({ title: "Welcome back!", description: "Loading your dashboard..." });
+    toast({ title: "Signed in", description: "Loading your dashboard..." });
     navigate("/dashboard");
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
-      {/* Background Effects */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 bg-chart-purple/10 rounded-full blur-3xl" />
-      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -65,10 +61,7 @@ const Login = () => {
         </Link>
 
         <div className="glass-card p-8">
-          <div className="flex items-center gap-3 mb-8">
-            <img src="/logo.png" alt="Superoutine" className="w-10 h-10 rounded-xl" />
-            <span className="text-2xl font-bold font-display">Superoutine</span>
-          </div>
+          <Logo className="mb-8" />
 
           <h1 className="text-2xl font-bold font-display mb-2">Welcome back</h1>
           <p className="text-muted-foreground mb-8">Sign in to continue tracking your habits</p>
@@ -90,7 +83,7 @@ const Login = () => {
               </div>
             </div>
             <Button type="submit" variant="hero" className="w-full" size="lg" disabled={isLoading}>
-              {isLoading ? "Signing in..." : "Sign In"}
+              {isLoading ? "Signing in" : "Sign in"}
             </Button>
           </form>
 

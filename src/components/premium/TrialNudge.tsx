@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Crown, Flame, Clock } from "lucide-react";
+import { Flame, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useProgressInvestment } from "@/hooks/useProgressInvestment";
@@ -29,26 +29,26 @@ const TrialNudge = () => {
 
   return (
     <>
-      <div className={`glass-card rounded-2xl p-4 sm:p-5 border ${urgent ? "border-chart-orange/40" : "border-primary/30"}`}>
+      <div className={`glass-card rounded-2xl p-4 sm:p-5 ${urgent ? "!border-streak/50" : ""}`}>
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="flex-1 space-y-2">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              <Clock className="w-3.5 h-3.5" />Free trial · {trialDaysLeft} of {TRIAL_DAYS} days left
+            <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
+              <Clock className="w-3.5 h-3.5" />Free trial, {trialDaysLeft} of {TRIAL_DAYS} days left
             </p>
-            <p className="font-semibold font-display text-base sm:text-lg">{headline}</p>
+            <p className="font-medium text-base sm:text-[17px] leading-snug">{headline}</p>
             {built && (
               <p className="text-sm text-muted-foreground flex items-center gap-1.5">
-                <Flame className="w-4 h-4 text-chart-orange shrink-0" />
+                <Flame className="w-4 h-4 text-streak shrink-0" />
                 In {inv!.days} days you built {inv!.habits} habits, {inv!.checkIns} check-ins{inv!.tasksDone ? `, ${inv!.tasksDone} finished task${inv!.tasksDone === 1 ? "" : "s"}` : ""} and {inv!.xp} XP. Pro keeps all of it going.
               </p>
             )}
             <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
-              <div className={`h-full ${urgent ? "bg-chart-orange" : "bg-primary"}`} style={{ width: `${pct}%` }} />
+              <div className={`h-full rounded-full ${urgent ? "bg-streak" : "bg-primary"}`} style={{ width: `${pct}%` }} />
             </div>
           </div>
           <div className="flex md:flex-col gap-2 md:items-end shrink-0">
-            <Button variant="hero" className="gap-2 flex-1 md:flex-none" onClick={() => setOpen(true)}>
-              <Crown className="w-4 h-4" />Keep my progress, $0.11/day
+            <Button className="flex-1 md:flex-none" onClick={() => setOpen(true)}>
+              Keep my progress, $0.11 a day
             </Button>
             {!urgent && (
               <button className="text-xs text-muted-foreground hover:text-foreground px-2" onClick={() => { localStorage.setItem(DISMISS_KEY, today); setHidden(true); }}>

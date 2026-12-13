@@ -58,7 +58,7 @@ const DailyQuote = () => {
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-chart-yellow" />
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            <span className="text-[13px] font-medium text-muted-foreground">
               Daily Motivation
             </span>
           </div>

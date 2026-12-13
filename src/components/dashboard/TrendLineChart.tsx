@@ -56,7 +56,6 @@ const TrendLineChart = ({ data }: TrendLineChartProps) => {
        className="glass-card p-6 relative overflow-hidden"
     >
        {/* Decorative gradient */}
-       <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl" />
       
        <div className="relative z-10">
          {/* Header with stats */}
@@ -104,14 +103,14 @@ const TrendLineChart = ({ data }: TrendLineChartProps) => {
           <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1">
-                   <stop offset="5%" stopColor="hsl(160, 84%, 39%)" stopOpacity={0.5} />
-                   <stop offset="50%" stopColor="hsl(180, 70%, 50%)" stopOpacity={0.2} />
-                <stop offset="95%" stopColor="hsl(160, 84%, 39%)" stopOpacity={0} />
+                   <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.5} />
+                   <stop offset="50%" stopColor="hsl(var(--chart-cyan))" stopOpacity={0.2} />
+                <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="hsl(160, 84%, 39%)" />
-                   <stop offset="50%" stopColor="hsl(180, 70%, 50%)" />
-                <stop offset="100%" stopColor="hsl(180, 70%, 50%)" />
+                <stop offset="0%" stopColor="hsl(var(--primary))" />
+                   <stop offset="50%" stopColor="hsl(var(--chart-cyan))" />
+                <stop offset="100%" stopColor="hsl(var(--chart-cyan))" />
               </linearGradient>
                  <filter id="glow">
                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -123,20 +122,20 @@ const TrendLineChart = ({ data }: TrendLineChartProps) => {
             </defs>
             <CartesianGrid 
               strokeDasharray="3 3" 
-              stroke="hsl(230, 40%, 18%)" 
+              stroke="hsl(var(--border))" 
               vertical={false}
                  opacity={0.5}
             />
             <XAxis 
               dataKey="day" 
-              stroke="hsl(215, 20%, 55%)"
+              stroke="hsl(var(--muted-foreground))"
                  fontSize={10}
               tickLine={false}
               axisLine={false}
                  interval={data.length > 20 ? 2 : 0}
             />
             <YAxis 
-              stroke="hsl(215, 20%, 55%)"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={11}
               tickLine={false}
               axisLine={false}
@@ -144,23 +143,23 @@ const TrendLineChart = ({ data }: TrendLineChartProps) => {
             />
                <ReferenceLine 
                  y={avgCompletion} 
-                 stroke="hsl(180, 70%, 50%)" 
+                 stroke="hsl(var(--chart-cyan))" 
                  strokeDasharray="5 5" 
                  strokeOpacity={0.5}
                />
             <Tooltip
               contentStyle={{
-                backgroundColor: "hsl(230, 60%, 8%)",
-                border: "1px solid hsl(230, 40%, 18%)",
+                backgroundColor: "hsl(var(--card))",
+                border: "1px solid hsl(var(--border))",
                 borderRadius: "12px",
-                boxShadow: "0 8px 32px hsl(228, 84%, 3%, 0.6)",
+                boxShadow: "0 8px 24px -8px hsl(33 30% 20% / 0.18)",
                    padding: "12px 16px",
               }}
-              labelStyle={{ color: "hsl(210, 40%, 98%)" }}
-              itemStyle={{ color: "hsl(160, 84%, 39%)" }}
+              labelStyle={{ color: "hsl(var(--foreground))" }}
+              itemStyle={{ color: "hsl(var(--primary))" }}
               formatter={(value: number) => [`${value} habits`, "Completed"]}
               labelFormatter={(label) => `Day ${label}`}
-                 cursor={{ stroke: "hsl(160, 84%, 39%)", strokeWidth: 1, strokeDasharray: "5 5" }}
+                 cursor={{ stroke: "hsl(var(--primary))", strokeWidth: 1, strokeDasharray: "5 5" }}
             />
             <Area
                  type="natural"
@@ -171,8 +170,8 @@ const TrendLineChart = ({ data }: TrendLineChartProps) => {
               dot={false}
               activeDot={{
                    r: 7,
-                fill: "hsl(160, 84%, 39%)",
-                stroke: "hsl(228, 84%, 5%)",
+                fill: "hsl(var(--primary))",
+                stroke: "hsl(var(--card))",
                    strokeWidth: 3,
                    filter: "url(#glow)",
               }}

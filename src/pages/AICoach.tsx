@@ -47,7 +47,7 @@ const AICoach = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-10"><div className="max-w-3xl mx-auto flex flex-col">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10"><div className="max-w-3xl mx-auto flex flex-col">
         <div className="flex items-center gap-3 mb-4">
           <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16 }} className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15">
             <span className="absolute inset-0 rounded-xl bg-primary/25 animate-ping motion-reduce:hidden" style={{ animationDuration: "2.5s" }} />

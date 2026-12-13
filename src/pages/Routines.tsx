@@ -9,11 +9,11 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 const PACK_STYLES: Record<string, { icon: LucideIcon; card: string; glow: string; badge: string; text: string; chip: string }> = {
-  morning: { icon: Sunrise, card: "border-chart-yellow/40 bg-gradient-to-br from-chart-yellow/15 to-transparent", glow: "bg-chart-yellow", badge: "bg-chart-yellow", text: "text-chart-yellow", chip: "border-chart-yellow/40 text-chart-yellow" },
-  evening: { icon: Moon, card: "border-chart-purple/40 bg-gradient-to-br from-chart-purple/15 to-transparent", glow: "bg-chart-purple", badge: "bg-chart-purple", text: "text-chart-purple", chip: "border-chart-purple/40 text-chart-purple" },
-  fitness: { icon: Dumbbell, card: "border-chart-pink/40 bg-gradient-to-br from-chart-pink/15 to-transparent", glow: "bg-chart-pink", badge: "bg-chart-pink", text: "text-chart-pink", chip: "border-chart-pink/40 text-chart-pink" },
-  study: { icon: BookOpen, card: "border-chart-blue/40 bg-gradient-to-br from-chart-blue/15 to-transparent", glow: "bg-chart-blue", badge: "bg-chart-blue", text: "text-chart-blue", chip: "border-chart-blue/40 text-chart-blue" },
-  mind: { icon: Brain, card: "border-chart-cyan/40 bg-gradient-to-br from-chart-cyan/15 to-transparent", glow: "bg-chart-cyan", badge: "bg-chart-cyan", text: "text-chart-cyan", chip: "border-chart-cyan/40 text-chart-cyan" },
+  morning: { icon: Sunrise, card: "border-foreground/10 bg-card", glow: "", badge: "bg-chart-yellow", text: "text-muted-foreground", chip: "border-border text-muted-foreground" },
+  evening: { icon: Moon, card: "border-foreground/10 bg-card", glow: "", badge: "bg-chart-purple", text: "text-muted-foreground", chip: "border-border text-muted-foreground" },
+  fitness: { icon: Dumbbell, card: "border-foreground/10 bg-card", glow: "", badge: "bg-chart-pink", text: "text-muted-foreground", chip: "border-border text-muted-foreground" },
+  study: { icon: BookOpen, card: "border-foreground/10 bg-card", glow: "", badge: "bg-chart-blue", text: "text-muted-foreground", chip: "border-border text-muted-foreground" },
+  mind: { icon: Brain, card: "border-foreground/10 bg-card", glow: "", badge: "bg-chart-cyan", text: "text-muted-foreground", chip: "border-border text-muted-foreground" },
 };
 
 import { TEMPLATES, newStep, type RoutineStep, type Template } from "@/lib/routineTemplates";
@@ -84,10 +84,10 @@ const Routines = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-10">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
         <div className="max-w-5xl mx-auto space-y-6">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display">Routines</h1>
+            <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Routines</h1>
             <p className="text-sm text-muted-foreground">Step-by-step routines you tick off each day, plus ready-made packs.</p>
           </div>
 
@@ -98,31 +98,30 @@ const Routines = () => {
                 const st = PACK_STYLES[t.key] || PACK_STYLES.morning;
                 const Icon = st.icon;
                 return (
-                <div key={t.key} className={cn("relative overflow-hidden rounded-2xl border p-4 flex flex-col transition-transform duration-200 hover:-translate-y-1", st.card)}>
-                  <div className={cn("absolute -right-8 -top-8 w-28 h-28 rounded-full blur-2xl opacity-40", st.glow)} />
+                <div key={t.key} className={cn("relative overflow-hidden rounded-2xl border p-5 flex flex-col shadow-[var(--shadow-card)]", st.card)}>
                   <div className="relative flex items-center gap-3 mb-3">
-                    <div className={cn("w-11 h-11 rounded-xl flex items-center justify-center shadow-lg", st.badge)}><Icon className="w-5 h-5 text-background" /></div>
+                    <div className={cn("w-10 h-10 rounded-[10px] flex items-center justify-center", st.badge)}><Icon className="w-5 h-5 text-white dark:text-background" strokeWidth={1.75} /></div>
                     <div>
-                      <div className="font-display font-bold">{t.name}</div>
-                      <div className={cn("text-xs font-semibold", st.text)}>{t.steps.length} steps · {t.time}</div>
+                      <div className="font-display font-semibold">{t.name}</div>
+                      <div className={cn("text-[13px] capitalize", st.text)}>{t.steps.length} steps, {t.time}</div>
                     </div>
                   </div>
                   <ul className="relative space-y-1 mb-3">
-                    {t.steps.map((s) => <li key={s} className="text-xs text-muted-foreground flex items-center gap-2"><span className={cn("w-1.5 h-1.5 rounded-full shrink-0", st.badge)} />{s}</li>)}
+                    {t.steps.map((s) => <li key={s} className="text-[13px] text-muted-foreground flex items-center gap-2"><span className="w-1 h-1 rounded-full shrink-0 bg-foreground/30" />{s}</li>)}
                   </ul>
                   <div className="relative flex flex-wrap gap-1 mb-3">
-                    {t.habits.map((h) => <span key={h} className={cn("text-[10px] px-2 py-0.5 rounded-full border", st.chip)}>{h}</span>)}
+                    {t.habits.map((h) => <span key={h} className={cn("text-[12px] px-2 py-0.5 rounded-md border", st.chip)}>{h}</span>)}
                   </div>
-                  <Button size="sm" className={cn("relative mt-auto border-0 text-background hover:opacity-90", st.badge)} onClick={() => addPack(t)}><Plus className="w-4 h-4 mr-1" />Add pack</Button>
+                  <Button size="sm" variant="outline" className="relative mt-auto" onClick={() => addPack(t)}><Plus className="w-4 h-4" />Add pack</Button>
                 </div>
               );})}
             </div>
           </div>
 
           <div className="glass-card p-4 sm:p-6">
-            <h2 className="font-display font-bold mb-3">New routine</h2>
+            <h2 className="font-display font-semibold mb-3">New routine</h2>
             <div className="flex flex-col sm:flex-row gap-2">
-              <Input placeholder="e.g. Morning routine" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && create(name, time)} maxLength={80} />
+              <Input placeholder="Morning routine" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && create(name, time)} maxLength={80} />
               <div className="flex gap-1">
                 {["morning", "evening", "anytime"].map((t) => {
                   const I = TIME_ICON[t];
@@ -146,7 +145,7 @@ const Routines = () => {
                     <div className="flex items-center gap-2 font-display font-bold"><I className="w-4 h-4 text-primary" />{r.name}</div>
                     <button onClick={() => setToDelete(r)} className="text-muted-foreground hover:text-destructive" aria-label="Delete routine"><Trash2 className="w-4 h-4" /></button>
                   </div>
-                  <div className="h-1.5 rounded-full bg-secondary mb-3 overflow-hidden"><div className="h-full bg-primary transition-all" style={{ width: `${pct}%` }} /></div>
+                  <div className="h-1.5 rounded-full bg-secondary mb-3 overflow-hidden"><div className="h-full bg-primary" style={{ width: `${pct}%` }} /></div>
                   <ul className="space-y-1.5 mb-3">
                     {r.steps.map((s) => (
                       <li key={s.id} className="flex items-center gap-2 group">

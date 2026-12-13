@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { Logo } from "@/components/brand/Logo";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
@@ -37,10 +38,6 @@ const ForgotPassword = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 right-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 bg-chart-purple/10 rounded-full blur-3xl" />
-      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -54,10 +51,7 @@ const ForgotPassword = () => {
         </Link>
 
         <div className="glass-card p-8">
-          <div className="flex items-center gap-3 mb-8">
-            <img src="/logo.png" alt="Superoutine" className="w-10 h-10 rounded-xl" />
-            <span className="text-2xl font-bold font-display">Superoutine</span>
-          </div>
+          <Logo className="mb-8" />
 
           {sent ? (
             <div className="text-center space-y-4">

@@ -49,7 +49,7 @@ const CommitmentCard = () => {
 
     setCommitment(draft.trim());
     setEditing(false);
-    toast({ title: "Commitment saved!", description: "You've made a promise to yourself." });
+    toast({ title: "Commitment saved", description: "You've made a promise to yourself." });
   };
 
   const handleShare = async () => {
@@ -58,7 +58,7 @@ const CommitmentCard = () => {
       try { await navigator.share({ text }); } catch {}
     } else {
       await navigator.clipboard.writeText(text);
-      toast({ title: "Copied!", description: "Share your commitment with others!" });
+      toast({ title: "Copied", description: "Share your commitment with others" });
     }
   };
 

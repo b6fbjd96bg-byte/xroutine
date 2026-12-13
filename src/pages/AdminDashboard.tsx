@@ -58,6 +58,7 @@ import AdminLogin from "@/components/admin/AdminLogin";
 import AdminRevenue from "@/components/admin/AdminRevenue";
 import { AdminContent, AdminNotifications } from "@/components/admin/AdminContent";
 import AdminOverview from "@/components/admin/AdminOverview";
+import { Logo } from "@/components/brand/Logo";
 import {
   AreaChart,
   Area,
@@ -195,8 +196,7 @@ const AdminDashboard = () => {
     <div className="min-h-screen bg-background flex">
       <aside className="hidden lg:flex w-60 shrink-0 flex-col border-r border-border/60 bg-card/40 p-4 sticky top-0 h-screen">
         <div className="flex items-center gap-2 px-2 mb-8">
-          <img src="/logo.png" alt="Superoutine" className="w-8 h-8 rounded-lg" />
-          <span className="font-bold font-display text-lg">Superoutine</span>
+          <Logo />
         </div>
         <nav className="space-y-1 flex-1">
           {NAV.map(n => (
@@ -218,7 +218,7 @@ const AdminDashboard = () => {
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="px-4 sm:px-6 py-3 flex items-center gap-3">
           <span className="hidden sm:inline-flex text-xs font-semibold px-2.5 py-1 rounded-md bg-primary/15 text-primary border border-primary/30">Admin Panel</span>
-          <span className="flex items-center gap-1 text-[10px] font-semibold text-primary"><span className="w-2 h-2 rounded-full bg-primary animate-pulse" />LIVE</span>
+          <span className="flex items-center gap-1 text-[10px] font-semibold text-primary"><span className="w-2 h-2 rounded-full bg-primary animate-pulse" />Live</span>
           <div className="relative flex-1 max-w-xl mx-auto">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input value={search} onChange={(e) => { setSearch(e.target.value); if (e.target.value) setActiveTab("users"); }} placeholder="Search users or emails..." className="pl-9 bg-card/60" />
@@ -456,20 +456,20 @@ const AdminDashboard = () => {
                     <AreaChart data={traffic?.viewsByDay || []}>
                       <defs>
                         <linearGradient id="viewsGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="hsl(200, 55%, 52%)" stopOpacity={0.3} />
-                          <stop offset="95%" stopColor="hsl(200, 55%, 52%)" stopOpacity={0} />
+                          <stop offset="5%" stopColor="hsl(var(--chart-blue))" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="hsl(var(--chart-blue))" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="uniqueGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="hsl(265, 40%, 58%)" stopOpacity={0.3} />
-                          <stop offset="95%" stopColor="hsl(265, 40%, 58%)" stopOpacity={0} />
+                          <stop offset="5%" stopColor="hsl(var(--chart-purple))" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="hsl(var(--chart-purple))" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(225, 15%, 22%)" />
-                      <XAxis dataKey="date" tick={{ fill: "hsl(220, 12%, 55%)", fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
-                      <YAxis tick={{ fill: "hsl(220, 12%, 55%)", fontSize: 11 }} />
-                      <Tooltip contentStyle={{ background: "hsl(225, 20%, 15%)", border: "1px solid hsl(225, 15%, 22%)", borderRadius: "8px", color: "hsl(220, 20%, 90%)" }} />
-                      <Area type="monotone" dataKey="views" name="Views" stroke="hsl(200, 55%, 52%)" fill="url(#viewsGradient)" strokeWidth={2} />
-                      <Area type="monotone" dataKey="unique" name="Unique" stroke="hsl(265, 40%, 58%)" fill="url(#uniqueGradient)" strokeWidth={2} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis dataKey="date" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
+                      <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
+                      <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px", color: "hsl(var(--foreground))" }} />
+                      <Area type="monotone" dataKey="views" name="Views" stroke="hsl(var(--chart-blue))" fill="url(#viewsGradient)" strokeWidth={2} />
+                      <Area type="monotone" dataKey="unique" name="Unique" stroke="hsl(var(--chart-purple))" fill="url(#uniqueGradient)" strokeWidth={2} />
                     </AreaChart>
                   </ResponsiveContainer>
                 )}

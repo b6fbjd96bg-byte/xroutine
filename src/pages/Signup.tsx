@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import GoogleButton, { OrDivider } from "@/components/auth/GoogleButton";
 import { supabase } from "@/integrations/supabase/client";
+import { Logo } from "@/components/brand/Logo";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -48,10 +49,6 @@ const Signup = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 right-1/4 w-64 h-64 bg-chart-blue/10 rounded-full blur-3xl" />
-      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -65,10 +62,7 @@ const Signup = () => {
         </Link>
 
         <div className="glass-card p-8">
-          <div className="flex items-center gap-3 mb-8">
-            <img src="/logo.png" alt="Superoutine" className="w-10 h-10 rounded-xl" />
-            <span className="text-2xl font-bold font-display">Superoutine</span>
-          </div>
+          <Logo className="mb-8" />
 
           <h1 className="text-2xl font-bold font-display mb-2">Create your account</h1>
           <p className="text-muted-foreground mb-8">Start building better habits today — it's free</p>
@@ -82,7 +76,7 @@ const Signup = () => {
                 const { error } = await supabase.auth.resend({ type: "signup", email: sentTo, options: { emailRedirectTo: `${window.location.origin}/login` } });
                 toast(error ? { title: "Couldn't resend", description: error.message, variant: "destructive" } : { title: "Email sent again", description: "Check your inbox and spam folder." });
               }}>Resend email</Button>
-              <Button variant="hero" className="w-full" onClick={() => navigate("/login")}>Go to Sign In</Button>
+              <Button variant="hero" className="w-full" onClick={() => navigate("/login")}>Go to sign in</Button>
             </div>
           ) : (<>
           <GoogleButton label="Sign up with Google" />

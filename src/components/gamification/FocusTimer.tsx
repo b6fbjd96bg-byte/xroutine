@@ -95,7 +95,7 @@ const FocusTimer = ({ habitName, defaultMinutes = 25, isOpen, onClose, onComplet
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center"
           style={{
-            background: "linear-gradient(135deg, hsl(228, 84%, 5%), hsl(230, 60%, 8%))",
+            background: "hsl(var(--background))",
           }}
         >
           {/* Animated background particles */}
@@ -182,9 +182,9 @@ const FocusTimer = ({ habitName, defaultMinutes = 25, isOpen, onClose, onComplet
                 />
                 <defs>
                   <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="hsl(160, 84%, 39%)" />
-                    <stop offset="50%" stopColor="hsl(180, 70%, 50%)" />
-                    <stop offset="100%" stopColor="hsl(265, 70%, 60%)" />
+                    <stop offset="0%" stopColor="hsl(var(--primary))" />
+                    <stop offset="50%" stopColor="hsl(var(--chart-cyan))" />
+                    <stop offset="100%" stopColor="hsl(var(--primary))" />
                   </linearGradient>
                 </defs>
               </svg>
@@ -199,7 +199,7 @@ const FocusTimer = ({ habitName, defaultMinutes = 25, isOpen, onClose, onComplet
                     className="text-center"
                   >
                     <Check className="w-16 h-16 text-primary mx-auto mb-2" />
-                    <p className="text-xl font-display font-bold text-primary">Complete!</p>
+                    <p className="text-xl font-display font-bold text-primary">Session complete</p>
                   </motion.div>
                 ) : (
                   <>

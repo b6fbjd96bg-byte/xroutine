@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Circle, Target, Flame, Trophy, Play } from "lucide-react";
+import { Check, Circle, Flame, Trophy, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import FocusTimer from "@/components/gamification/FocusTimer";
@@ -38,18 +38,11 @@ const TodaysFocus = ({ habits, currentDay, onToggleDay, tasksCompleted = 0, task
     focusTimerHabits.some(h => name.toLowerCase().includes(h));
 
   const getMotivationalMessage = () => {
-    if (completionPercentage === 100) return "Perfect day!";
-    if (completionPercentage >= 75) return "Almost there!";
-    if (completionPercentage >= 50) return "Halfway done!";
-    if (completionPercentage >= 25) return "Good start!";
-    return "Let's go!";
-  };
-
-  const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return "Good morning";
-    if (hour < 17) return "Good afternoon";
-    return "Good evening";
+    if (completionPercentage === 100) return "Perfect day";
+    if (completionPercentage >= 75) return "Almost there";
+    if (completionPercentage >= 50) return "Halfway done";
+    if (completionPercentage >= 25) return "Good start";
+    return "Ready when you are";
   };
 
   return (
@@ -59,11 +52,6 @@ const TodaysFocus = ({ habits, currentDay, onToggleDay, tasksCompleted = 0, task
       transition={{ duration: 0.4 }}
       className="glass-card p-5 relative overflow-hidden"
     >
-      {/* Subtle background */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none">
-        <div className="absolute top-0 right-0 w-40 h-40 bg-primary/20 rounded-full blur-3xl" />
-      </div>
-
       <div className="relative z-10">
         {/* Compact header with inline progress */}
         <div className="flex items-center gap-4 mb-4">
@@ -84,21 +72,18 @@ const TodaysFocus = ({ habits, currentDay, onToggleDay, tasksCompleted = 0, task
               {completionPercentage === 100 ? (
                 <Trophy className="w-5 h-5 text-chart-yellow" />
               ) : (
-                <span className="text-xs font-bold">{completionPercentage}%</span>
+                <span className="text-xs font-medium tabular-nums">{completionPercentage}%</span>
               )}
             </div>
           </div>
 
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-muted-foreground">{getGreeting()}</p>
-            <h2 className="text-lg font-bold font-display flex items-center gap-2">
-              <Target className="w-4 h-4 text-primary" />
-              Today's Focus
-            </h2>
+            <h2 className="font-display text-lg font-semibold leading-tight">Today's focus</h2>
+            <p className="text-xs text-muted-foreground">Habits left to tick today</p>
           </div>
 
           <div className="text-right shrink-0">
-            <span className="text-sm font-medium text-muted-foreground">
+            <span className="text-sm font-medium tabular-nums text-foreground">
               {doneItems}/{totalItems}
             </span>
             <p className="text-xs text-muted-foreground">{getMotivationalMessage()}</p>
@@ -113,7 +98,7 @@ const TodaysFocus = ({ habits, currentDay, onToggleDay, tasksCompleted = 0, task
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.03 }}
-              className="flex items-center gap-2.5 p-2.5 rounded-lg bg-secondary/30 hover:bg-secondary/50 border border-border/20 hover:border-primary/30 transition-all group cursor-pointer"
+              className="flex items-center gap-2.5 p-2.5 rounded-lg bg-secondary/30 hover:bg-secondary/50 border border-border/20 hover:border-primary/30 transition-colors group cursor-pointer"
               onClick={(e) => onToggleDay(habit.id, currentDay, e)}
             >
               <div className="w-5 h-5 rounded-full border-2 border-muted-foreground/30 group-hover:border-primary transition-colors flex items-center justify-center shrink-0">
@@ -142,7 +127,7 @@ const TodaysFocus = ({ habits, currentDay, onToggleDay, tasksCompleted = 0, task
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.03 }}
-              className="flex items-center gap-2.5 p-2.5 rounded-lg bg-primary/5 border border-primary/10 transition-all cursor-pointer hover:bg-primary/10"
+              className="flex items-center gap-2.5 p-2.5 rounded-lg bg-primary/5 border border-primary/10 transition-colors cursor-pointer hover:bg-primary/10"
               onClick={(e) => onToggleDay(habit.id, currentDay, e)}
             >
               <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center shrink-0">
@@ -154,7 +139,7 @@ const TodaysFocus = ({ habits, currentDay, onToggleDay, tasksCompleted = 0, task
         </div>
 
         {habits.length === 0 && (
-          <p className="text-center text-sm text-muted-foreground py-4">No habits yet. Add one to get started!</p>
+          <p className="text-center text-sm text-muted-foreground py-4">No habits yet. Add one to get started</p>
         )}
       </div>
 

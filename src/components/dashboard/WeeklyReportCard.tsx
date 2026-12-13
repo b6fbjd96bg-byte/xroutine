@@ -37,12 +37,12 @@ const WeeklyReportCard = ({ habits, totalXP, currentDay, maxStreak }: WeeklyRepo
 
     let grade: string;
     let message: string;
-    if (percentage >= 95) { grade = "A+"; message = "Absolutely unstoppable!"; }
-    else if (percentage >= 85) { grade = "A"; message = "Crushing it! Keep going!"; }
-    else if (percentage >= 75) { grade = "B+"; message = "Great week! You're building momentum!"; }
-    else if (percentage >= 65) { grade = "B"; message = "Solid effort! Room to grow!"; }
-    else if (percentage >= 50) { grade = "C"; message = "Halfway there! Push harder this week!"; }
-    else { grade = "D"; message = "Fresh start this week! You've got this!"; }
+    if (percentage >= 95) { grade = "A+"; message = "An outstanding week"; }
+    else if (percentage >= 85) { grade = "A"; message = "A strong week. Keep going"; }
+    else if (percentage >= 75) { grade = "B+"; message = "A good week. Momentum is building"; }
+    else if (percentage >= 65) { grade = "B"; message = "Solid effort, with room to grow"; }
+    else if (percentage >= 50) { grade = "C"; message = "Halfway there. Aim a little higher this week"; }
+    else { grade = "D"; message = "A fresh start this week"; }
 
     return { completed, total, percentage, grade, message };
   }, [habits, currentDay, isReportDay]);
@@ -58,7 +58,7 @@ const WeeklyReportCard = ({ habits, totalXP, currentDay, maxStreak }: WeeklyRepo
       } catch {}
     } else {
       await navigator.clipboard.writeText(text);
-      toast({ title: "Copied to clipboard!", description: "Share your progress with friends!" });
+      toast({ title: "Copied to clipboard", description: "Share your progress with friends" });
     }
   };
 

@@ -29,17 +29,17 @@ const MilestoneShare = ({ habits, totalXP, maxStreak, currentDay }: MilestoneSha
     const achieved: Milestone[] = [];
 
     if (maxStreak >= 7 && !dismissed.includes("streak7"))
-      achieved.push({ id: "streak7", emoji: "🔥", title: "7-Day Streak!", description: "One full week of consistency!" });
+      achieved.push({ id: "streak7", emoji: "🔥", title: "7-Day Streak!", description: "One full week of consistency" });
     if (maxStreak >= 30 && !dismissed.includes("streak30"))
-      achieved.push({ id: "streak30", emoji: "💎", title: "30-Day Streak!", description: "A month of dedication!" });
+      achieved.push({ id: "streak30", emoji: "💎", title: "30-Day Streak!", description: "A month of dedication" });
     if (totalCompletions >= 50 && !dismissed.includes("comp50"))
-      achieved.push({ id: "comp50", emoji: "⭐", title: "50 Habits Done!", description: "You're building real momentum!" });
+      achieved.push({ id: "comp50", emoji: "⭐", title: "50 Habits Done!", description: "You're building real momentum" });
     if (totalCompletions >= 100 && !dismissed.includes("comp100"))
-      achieved.push({ id: "comp100", emoji: "🏆", title: "100 Habits Done!", description: "Triple digits! Incredible!" });
+      achieved.push({ id: "comp100", emoji: "🏆", title: "100 Habits Done!", description: "Triple digits" });
     if (totalXP >= 500 && !dismissed.includes("xp500"))
-      achieved.push({ id: "xp500", emoji: "⚡", title: "500 XP Earned!", description: "You're leveling up fast!" });
+      achieved.push({ id: "xp500", emoji: "⚡", title: "500 XP Earned!", description: "You're leveling up fast" });
     if (totalXP >= 1000 && !dismissed.includes("xp1000"))
-      achieved.push({ id: "xp1000", emoji: "🌟", title: "1000 XP Club!", description: "Welcome to the big leagues!" });
+      achieved.push({ id: "xp1000", emoji: "🌟", title: "1000 XP Club!", description: "Welcome to the big leagues" });
 
     return achieved;
   }, [habits, totalXP, maxStreak, dismissed]);
@@ -54,7 +54,7 @@ const MilestoneShare = ({ habits, totalXP, maxStreak, currentDay }: MilestoneSha
       try { await navigator.share({ text }); } catch {}
     } else {
       await navigator.clipboard.writeText(text);
-      toast({ title: "Copied!", description: "Share your milestone!" });
+      toast({ title: "Copied", description: "Share your milestone" });
     }
   };
 

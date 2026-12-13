@@ -25,9 +25,8 @@ const Earn = () => {
       </div>
       <main className="px-4 pb-20 max-w-5xl mx-auto space-y-12">
         <section className="glass-card p-6 sm:p-12 text-center relative overflow-hidden">
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
           <div className="relative">
-            <h1 className="text-3xl sm:text-5xl font-bold font-display mb-4">Build habits. <span className="text-gradient">Earn while friends do too.</span></h1>
+            <h1 className="text-3xl sm:text-5xl font-bold font-display mb-4">Build habits. Earn while friends do too</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-6">Share your link. When your friends go Pro, you earn from every payment they make, renewals included. When they invite their friends, you keep earning on three levels.</p>
             <Link to={cta}><Button variant="hero" size="lg">{user ? "Get my invite link" : "Start free trial"}</Button></Link>
           </div>

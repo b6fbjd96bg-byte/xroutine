@@ -49,9 +49,9 @@ const EnhancedProgressChart = ({
   ];
 
   const COLORS = {
-    daily: ["hsl(160, 84%, 39%)", "hsl(230, 40%, 14%)"],
-    weekly: ["hsl(180, 70%, 50%)", "hsl(230, 40%, 14%)"],
-    monthly: ["hsl(262, 83%, 68%)", "hsl(230, 40%, 14%)"],
+    daily: ["hsl(var(--primary))", "hsl(var(--secondary))"],
+    weekly: ["hsl(var(--chart-cyan))", "hsl(var(--secondary))"],
+    monthly: ["hsl(var(--chart-purple))", "hsl(var(--secondary))"],
   };
 
   const viewIcons = {
@@ -80,7 +80,7 @@ const EnhancedProgressChart = ({
                 size="sm"
                 onClick={() => setView(v)}
                 className={cn(
-                  "h-8 px-2 text-xs capitalize transition-all",
+                  "h-8 px-2 text-xs capitalize transition-colors",
                   view === v && "bg-primary text-primary-foreground shadow-sm"
                 )}
               >

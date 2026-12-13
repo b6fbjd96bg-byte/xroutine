@@ -26,7 +26,7 @@ const Contact = () => {
     setLoading(true);
     // Simulate sending
     await new Promise((r) => setTimeout(r, 1200));
-    toast({ title: "Message sent!", description: "We'll get back to you as soon as possible." });
+    toast({ title: "Message sent", description: "We'll get back to you as soon as possible." });
     setName("");
     setEmail("");
     setSubject("");
@@ -62,7 +62,7 @@ const Contact = () => {
             We'd love to hear from you
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-display mb-4">
-            Contact & <span className="text-gradient">Support</span>
+            Contact and support
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
             Have a question, feedback, or need help? Reach out and we'll get back to you as soon as possible.

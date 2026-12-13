@@ -1,88 +1,91 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/brand/Logo";
+import { cn } from "@/lib/utils";
+
+const LINKS: [string, string][] = [
+  ["/features", "Features"],
+  ["/pricing", "Pricing"],
+  ["/ai-coach", "AI Coach"],
+  ["/blog", "Blog"],
+  ["/faq", "FAQ"],
+  ["/earn", "Earn"],
+];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => { const v = window.scrollY > 20; setScrolled((p) => (p === v ? p : v)); };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => { const v = window.scrollY > 8; setScrolled((p) => (p === v ? p : v)); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 px-4 py-4 transition-all duration-300 ${scrolled ? "py-2" : ""}`}
+    <nav
+      aria-label="Main"
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b bg-background/90 backdrop-blur-md transition-colors duration-200",
+        scrolled || mobileOpen ? "border-border" : "border-transparent"
+      )}
     >
-      <div className={`max-w-6xl mx-auto rounded-2xl border border-border/60 bg-background/95 backdrop-blur-md px-4 sm:px-6 py-3 transition-all duration-300 ${scrolled ? "shadow-lg shadow-primary/5" : ""}`}>
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <img src="/logo.png" alt="Superoutine logo" width={32} height={32} className="w-8 h-8 rounded-lg" />
-            <span className="text-xl font-bold font-display">Superoutine</span>
-          </Link>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+        <Link to="/" aria-label="Superoutine home" className="rounded-md">
+          <Logo />
+        </Link>
 
-          <div className="hidden md:flex items-center gap-6">
-            <Link to="/features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Features</Link>
-            <Link to="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</Link>
-            <Link to="/ai-coach" className="text-sm text-muted-foreground hover:text-foreground transition-colors">AI Coach</Link>
-            <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Blog</Link>
-            <Link to="/faq" className="text-sm text-muted-foreground hover:text-foreground transition-colors">FAQ</Link>
-            <Link to="/earn" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Earn</Link>
-          </div>
-
-          {/* Desktop buttons */}
-          <div className="hidden sm:flex items-center gap-3">
-            <Link to="/login">
-              <Button variant="ghost" size="sm">Sign In</Button>
+        <div className="hidden items-center gap-7 md:flex">
+          {LINKS.map(([to, label]) => (
+            <Link key={to} to={to} className="text-[15px] text-muted-foreground transition-colors hover:text-foreground">
+              {label}
             </Link>
-            <Link to="/signup">
-              <Button variant="default" size="sm">Get Started Free</Button>
-            </Link>
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            className="sm:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          ))}
         </div>
 
-        {/* Mobile menu */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="overflow-hidden sm:hidden"
-            >
-              <div className="flex flex-col gap-3 pt-4 pb-2 border-t border-border/30 mt-3">
-                {[["/features", "Features"], ["/pricing", "Pricing"], ["/ai-coach", "AI Coach"], ["/blog", "Blog"], ["/faq", "FAQ"], ["/earn", "Earn"]].map(([to, label]) => (
-                  <Link key={to} to={to} className="text-sm text-muted-foreground hover:text-foreground transition-colors py-2" onClick={() => setMobileOpen(false)}>{label}</Link>
-                ))}
-                <Link to="/login" onClick={() => setMobileOpen(false)}>
-                  <Button variant="ghost" size="sm" className="w-full justify-start">Sign In</Button>
-                </Link>
-                <Link to="/signup" onClick={() => setMobileOpen(false)}>
-                  <Button variant="default" size="sm" className="w-full">Get Started Free</Button>
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div className="hidden items-center gap-5 sm:flex">
+          <Link to="/login" className="text-[15px] font-medium text-foreground/80 transition-colors hover:text-foreground">
+            Sign in
+          </Link>
+          <Button asChild size="sm" className="h-9 px-4">
+            <Link to="/signup">Start free trial</Link>
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          className="-mr-2 rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground sm:hidden"
+          onClick={() => setMobileOpen((o) => !o)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
-    </motion.nav>
+
+      {mobileOpen && (
+        <div className="animate-fade-in border-t border-border px-5 pb-5 pt-2 sm:hidden">
+          <div className="flex flex-col">
+            {LINKS.map(([to, label]) => (
+              <Link key={to} to={to} onClick={() => setMobileOpen(false)} className="py-3 text-[15px] text-foreground/80 hover:text-foreground">
+                {label}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <Button asChild variant="outline">
+              <Link to="/login" onClick={() => setMobileOpen(false)}>Sign in</Link>
+            </Button>
+            <Button asChild>
+              <Link to="/signup" onClick={() => setMobileOpen(false)}>Start free trial</Link>
+            </Button>
+          </div>
+        </div>
+      )}
+    </nav>
   );
 };
 

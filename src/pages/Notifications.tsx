@@ -18,11 +18,11 @@ const Notifications = () => {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
-      <main className="md:ml-20 p-4 sm:p-6 lg:p-10">
+      <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display">Notifications</h1>
+              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Notifications</h1>
               <p className="text-sm text-muted-foreground">{unread ? `${unread} unread` : "You're all caught up."}</p>
             </div>
             {unread > 0 && <Button size="sm" variant="secondary" onClick={() => markRead(items.filter((x) => !x.read).map((x) => x.id))}><CheckCheck className="w-4 h-4 mr-1" />Mark all read</Button>}

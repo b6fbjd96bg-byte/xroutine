@@ -1,155 +1,46 @@
-import { motion } from "framer-motion";
-import { BarChart3, Calendar, CheckCircle2, Flame, PieChart, Target, Zap, Shield, Timer, Trophy, Brain, Sparkles, Bell, Share2 } from "lucide-react";
+import { BarChart3, Bell, Brain, Calendar, Flame, PartyPopper, Quote, Share2, Shield, Timer, Zap } from "lucide-react";
 
 const features = [
-  {
-    icon: Zap,
-    title: "XP & Leveling System",
-    description: "Earn XP and level up as you build consistency.",
-    color: "text-chart-yellow",
-    bg: "bg-chart-yellow/10",
-  },
-  {
-    icon: Shield,
-    title: "'Life Happens' Pass",
-    description: "One emergency skip per month to protect your streak.",
-    color: "text-chart-blue",
-    bg: "bg-chart-blue/10",
-  },
-  {
-    icon: Timer,
-    title: "Focus Mode Timer",
-    description: "Minimalist deep work countdown for habits.",
-    color: "text-chart-pink",
-    bg: "bg-chart-pink/10",
-  },
-  {
-    icon: BarChart3,
-    title: "Smart Analytics",
-    description: "Trends and AI insights into your patterns.",
-    color: "text-chart-purple",
-    bg: "bg-chart-purple/10",
-  },
-  {
-    icon: Brain,
-    title: "Habit Stacking",
-    description: "Link new habits to existing routines.",
-    color: "text-primary",
-    bg: "bg-primary/10",
-  },
-  {
-    icon: Trophy,
-    title: "Celebrations & Rewards",
-    description: "Confetti and badges for every win.",
-    color: "text-chart-green",
-    bg: "bg-chart-green/10",
-  },
-  {
-    icon: Calendar,
-    title: "Heatmap Calendar",
-    description: "Color-coded view of your whole month.",
-    color: "text-chart-cyan",
-    bg: "bg-chart-cyan/10",
-  },
-  {
-    icon: Flame,
-    title: "Streak Tracking",
-    description: "Watch your flame grow day by day.",
-    color: "text-chart-yellow",
-    bg: "bg-chart-yellow/10",
-  },
-  {
-    icon: Sparkles,
-    title: "Daily Motivation",
-    description: "Fresh science-backed quotes every day.",
-    color: "text-chart-pink",
-    bg: "bg-chart-pink/10",
-  },
-  {
-    icon: Bell,
-    title: "Smart Reminders",
-    description: "Personalized nudges that match your routine.",
-    color: "text-chart-blue",
-    bg: "bg-chart-blue/10",
-  },
-  {
-    icon: Share2,
-    title: "Social Sharing",
-    description: "Share milestones with friends.",
-    color: "text-primary",
-    bg: "bg-primary/10",
-  },
+  { icon: Zap, title: "XP and levels", description: "Earn XP for every tick and level up as you stay consistent" },
+  { icon: Shield, title: "Life Happens pass", description: "Skip a rough day without losing your streak, up to three times a month" },
+  { icon: Timer, title: "Focus timer", description: "A Pomodoro-style countdown for deep-work habits like reading or study" },
+  { icon: BarChart3, title: "Smart analytics", description: "Trends, best days and AI insights into your patterns" },
+  { icon: Brain, title: "Habit stacking", description: "Link a new habit to one you already do, like flashcards after coffee" },
+  { icon: PartyPopper, title: "Celebrations and badges", description: "Confetti for a perfect day and badges for the milestones that matter" },
+  { icon: Calendar, title: "Heatmap calendar", description: "Your whole month at a glance, shaded by how much you got done" },
+  { icon: Flame, title: "Streak tracking", description: "Watch the flame grow with every day you show up" },
+  { icon: Quote, title: "Daily motivation", description: "A fresh quote each day to start on" },
+  { icon: Bell, title: "Smart reminders", description: "Personal nudges that fit around your routine" },
+  { icon: Share2, title: "Share milestones", description: "Share a streak or milestone with the friends keeping you honest" },
 ];
 
-const Features = () => {
-  return (
-    <section id="features" aria-label="Features" className="py-24 px-4 relative">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
-            <Zap className="w-4 h-4" />
-            Why Superoutine?
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display mb-4">
-            Not just tracking.{" "}
-            <span className="text-gradient">Behavioral change.</span>
-          </h2>
-          <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto px-2">
-            Every feature is designed based on habit psychology — from gamification that motivates to analytics that educate.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ scale: 1.02, y: -4 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.07 }}
-              className="glass-card p-6 hover:border-primary/30 transition-all duration-300 group"
-            >
-              <div className={`w-12 h-12 rounded-xl ${feature.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                <feature.icon className={`w-6 h-6 ${feature.color}`} />
-              </div>
-              <h3 className="text-xl font-semibold font-display mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
-              {feature.title === "Social Sharing" && (
-                <div className="mt-4">
-                  <button
-                    onClick={async () => {
-                      const shareText = `I'm using Superoutine — ${feature.title}: ${feature.description}`;
-                      try {
-                        if (navigator.share) {
-                          await navigator.share({ title: 'Superoutine', text: shareText });
-                        } else {
-                          await navigator.clipboard.writeText(shareText);
-                          // use a simple alert fallback for older browsers
-                          alert('Share text copied to clipboard');
-                        }
-                      } catch (e) {
-                        // ignore
-                      }
-                    }}
-                    className="mt-3 inline-flex items-center gap-2 px-3 py-2 rounded-md bg-primary text-primary-foreground text-sm"
-                  >
-                    Share
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
+const Features = () => (
+  <section id="features" aria-label="Features" className="border-t border-border px-5 py-24 sm:px-8 sm:py-28">
+    <div className="mx-auto max-w-6xl">
+      <div className="max-w-2xl">
+        <h2 className="font-display text-[32px] font-medium leading-[1.1] tracking-[-0.02em] sm:text-[44px]">
+          Small rewards for showing up every day
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          Every feature is built on habit psychology, from XP that keeps you motivated to analytics that show you your patterns.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <ul className="mt-14 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map(({ icon: Icon, title, description }) => (
+          <li key={title} className="flex gap-4 border-t border-border py-6">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground/70">
+              <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-base font-semibold leading-snug">{title}</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default Features;

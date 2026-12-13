@@ -1,7 +1,6 @@
-import { EmojiIcon } from "@/components/ui/emoji-icon";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Plus, ChevronUp } from "lucide-react";
+import { Check, Plus, ChevronUp, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,21 +32,8 @@ interface WeeklyHabitsProps {
   onDeleteHabit: (id: string) => void;
 }
 
-const weekColors = [
-  "bg-chart-pink",
-  "bg-chart-purple",
-  "bg-chart-blue",
-  "bg-chart-yellow",
-  "bg-primary",
-];
-
-const weekBorderColors = [
-  "border-chart-pink",
-  "border-chart-purple",
-  "border-chart-blue",
-  "border-chart-yellow",
-  "border-primary",
-];
+// Same habit colors as the daily grid: a color only ever means "this habit"
+const habitColors = ["bg-chart-pink", "bg-chart-purple", "bg-chart-blue", "bg-chart-yellow", "bg-chart-cyan", "bg-primary"];
 
 const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditHabit, onDeleteHabit }: WeeklyHabitsProps) => {
   const [newHabitName, setNewHabitName] = useState("");
@@ -94,9 +80,9 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h2 className="text-xl font-bold font-display">Weekly Habits</h2>
-          <span className="text-sm text-muted-foreground">
-            {habits.length} habits • {numberOfWeeks} weeks
+          <h2 className="text-lg sm:text-xl font-semibold font-display">Weekly habits</h2>
+          <span className="text-[13px] text-muted-foreground tabular-nums">
+            {habits.length} {habits.length === 1 ? "habit" : "habits"}, {numberOfWeeks} weeks
           </span>
         </div>
         <div className="flex items-center gap-3">
@@ -110,13 +96,13 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
             }}>
               <Button variant="default" size="sm">
                 <Plus className="w-4 h-4" />
-                Add Weekly Habit
-                {atLimit && <EmojiIcon e="👑" className="ml-1 h-3 w-3" />}
+                Add weekly habit
+                {atLimit && <Crown className="ml-0.5 h-3.5 w-3.5" />}
               </Button>
             </DialogTrigger>
             <DialogContent className="bg-card border-border">
               <DialogHeader>
-                <DialogTitle className="font-display">Add Weekly Habit</DialogTitle>
+                <DialogTitle className="font-display">Add a weekly habit</DialogTitle>
               </DialogHeader>
               <div className="space-y-4 pt-4">
                 <div className="space-y-2">
@@ -175,11 +161,7 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                     key={week} 
                     className="text-center"
                   >
-                    <div className={cn(
-                      "text-[10px] sm:text-xs font-bold py-1 px-2 rounded-full inline-block whitespace-nowrap",
-                      weekColors[index % weekColors.length],
-                      "text-background"
-                    )}>
+                    <div className="text-[13px] text-muted-foreground whitespace-nowrap tabular-nums">
                       Week {week}
                     </div>
                   </div>
@@ -193,14 +175,12 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                 const percentage = habit.goal > 0 ? Math.round((completedCount / habit.goal) * 100) : 0;
 
                 return (
-                  <motion.div
+                  <div
                     key={habit.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05, duration: 0.3 }}
-                    className="grid grid-cols-[120px_40px_repeat(5,minmax(44px,1fr))_90px] sm:grid-cols-[180px_60px_repeat(5,1fr)_100px] gap-2 sm:gap-3 py-3 border-t border-border/30 items-center group select-none"
+                    className="grid grid-cols-[120px_40px_repeat(5,minmax(44px,1fr))_90px] sm:grid-cols-[180px_60px_repeat(5,1fr)_100px] gap-2 sm:gap-3 py-2.5 border-t border-border/70 items-center group select-none"
                   >
                     <div className="text-sm font-medium truncate flex items-center gap-1 sticky left-0 z-20 bg-card">
+                      <span className={cn("mr-1 h-2 w-2 shrink-0 rounded-full", habitColors[index % habitColors.length])} />
                       <span className="truncate">{habit.name}</span>
                       <HabitActions
                         habitId={habit.id}
@@ -210,8 +190,8 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                         onDelete={onDeleteHabit}
                       />
                     </div>
-                    <div className="text-sm text-muted-foreground text-center">{habit.goal}</div>
-                    {weeks.map((week, weekIndex) => {
+                    <div className="text-sm text-muted-foreground text-center tabular-nums">{habit.goal}</div>
+                    {weeks.map((week) => {
                       const isCompleted = habit.completedWeeks.includes(week);
 
                       return (
@@ -220,45 +200,32 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                             type="button"
                             onClick={(e) => onToggleWeek(habit.id, week, e)}
                             className={cn(
-                              "w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-colors duration-150 touch-manipulation active:scale-95",
-                              isCompleted 
-                                ? `${weekColors[weekIndex % weekColors.length]} shadow-lg`
-                                : `bg-secondary/50 border-2 ${weekBorderColors[weekIndex % weekBorderColors.length]} border-opacity-30 hover:border-opacity-100`
+                              "w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] flex items-center justify-center transition-[background-color,box-shadow,transform] duration-150 ease-out touch-manipulation active:scale-95",
+                              isCompleted
+                                ? cn(habitColors[index % habitColors.length], "text-white dark:text-background")
+                                : "bg-secondary shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.06)] hover:bg-foreground/10"
                             )}
                           >
-                            {isCompleted && (
-                              <motion.div
-                                initial={{ scale: 0, rotate: -180 }}
-                                animate={{ scale: 1, rotate: 0 }}
-                                transition={{ type: "spring", stiffness: 500, damping: 25 }}
-                              >
-                                <Check className="w-5 h-5 text-background" />
-                              </motion.div>
-                            )}
+                            {isCompleted && <Check className="w-5 h-5 animate-scale-in" strokeWidth={2.5} />}
                           </button>
                         </div>
                       );
                     })}
                     <div className="flex items-center justify-center gap-2">
-                      <div className="flex-1 h-2 bg-secondary rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.min(percentage, 100)}%` }}
-                          transition={{ duration: 0.5, delay: index * 0.1 }}
-                          className="h-full bg-gradient-to-r from-primary to-chart-cyan rounded-full"
-                        />
+                      <div className="flex-1 h-1.5 bg-secondary rounded-full overflow-hidden">
+                        <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${Math.min(percentage, 100)}%` }} />
                       </div>
-                      <span className="text-xs font-semibold text-primary w-10 text-right">
+                      <span className="text-[13px] font-medium text-foreground w-10 text-right tabular-nums">
                         {percentage}%
                       </span>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
 
               {habits.length === 0 && (
-                <div className="text-center py-8 text-muted-foreground border-t border-border/30">
-                  <p>No weekly habits yet. Add your first weekly habit!</p>
+                <div className="text-center py-8 text-muted-foreground border-t border-border/70">
+                  <p>No weekly habits yet. Add one, like a gym session or meal prep</p>
                 </div>
               )}
 
@@ -268,14 +235,14 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="grid grid-cols-[120px_40px_repeat(5,minmax(44px,1fr))_90px] sm:grid-cols-[180px_60px_repeat(5,1fr)_100px] gap-2 sm:gap-3 pt-4 mt-4 border-t-2 border-border/50"
+                  className="grid grid-cols-[120px_40px_repeat(5,minmax(44px,1fr))_90px] sm:grid-cols-[180px_60px_repeat(5,1fr)_100px] gap-2 sm:gap-3 pt-4 mt-2 border-t border-border"
                 >
-                  <div className="text-sm font-bold sticky left-0 z-20 bg-card">Weekly Progress</div>
+                  <div className="text-sm font-medium sticky left-0 z-20 bg-card">Weekly progress</div>
                   <div></div>
                   {weeklyProgress.map((wp, index) => (
                     <div key={wp.week} className="text-center">
-                      <div className="text-lg font-bold text-foreground">{wp.percentage}%</div>
-                      <div className="text-xs text-muted-foreground">{wp.completed}/{wp.goal}</div>
+                      <div className="font-display text-lg font-semibold text-foreground tabular-nums">{wp.percentage}%</div>
+                      <div className="text-xs text-muted-foreground tabular-nums">{wp.completed}/{wp.goal}</div>
                     </div>
                   ))}
                   <div></div>

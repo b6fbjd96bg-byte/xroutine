@@ -1,5 +1,4 @@
-import { EmojiIcon } from "@/components/ui/emoji-icon";
-import { BarChart3, CheckCircle2, TrendingUp, CalendarDays, Target, Flame, type LucideIcon } from "lucide-react";
+import { BarChart3, CalendarDays, Settings as SettingsIcon, ChevronRight } from "lucide-react";
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -162,7 +161,7 @@ const Dashboard = () => {
   useEffect(() => {
     if (habits.length > 0 && completedToday === habits.length && prevCompletedToday.current < habits.length) {
       triggerConfetti();
-      toast({ title: "Perfect Day!", description: "You completed all your habits! Amazing work!" });
+      toast({ title: "Perfect day", description: "Every habit ticked today. See you tomorrow." });
     }
     prevCompletedToday.current = completedToday;
   }, [completedToday, habits.length, triggerConfetti, toast]);
@@ -173,13 +172,13 @@ const Dashboard = () => {
     }
     if (user) localStorage.setItem(`onboarding_done_${user.id}`, "1");
     setShowOnboarding(false);
-    toast({ title: "Dashboard ready!", description: `${selectedHabits.length} habits loaded. Start checking them off!` });
+    toast({ title: "Your habits are ready", description: `${selectedHabits.length} habits added. Tick each one when it's done.` });
   }, [addHabit, toast]);
 
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-pulse text-primary font-display text-xl">Loading your habits...</div>
+        <div className="flex items-center gap-3 text-muted-foreground"><span className="h-5 w-5 rounded-full border-2 border-primary border-t-transparent animate-spin" />Loading your habits</div>
       </div>
     );
   }
@@ -192,6 +191,7 @@ const Dashboard = () => {
 
 
   const engaged = monthlyCompleted > 0 || weeklyHabits.some(h => h.completedWeeks.length > 0);
+  const todayLabel = today.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
   const userName = user?.user_metadata?.display_name || "there";
 
   const handleToggleDay = async (habitId: string, day: number, event?: React.MouseEvent) => {
@@ -214,7 +214,7 @@ const Dashboard = () => {
       <ConfettiCelebration trigger={showConfetti} onComplete={resetConfetti} />
       <DashboardSidebar />
 
-      <main className="md:ml-20 min-w-0 p-3 sm:p-5 lg:p-6 relative">
+      <main className="md:ml-20 lg:ml-60 min-w-0 p-3 sm:p-5 lg:p-6 relative">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} className="max-w-[1400px] min-w-0 mx-auto space-y-4 sm:space-y-5">
           {/* Daily Login Reward */}
           <DailyLoginReward
@@ -227,15 +227,15 @@ const Dashboard = () => {
           <TrialNudge />
 
           {/* Header */}
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col justify-between gap-4 pt-1 sm:flex-row sm:items-end">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display mb-2">
-                <span className="text-gradient">{habits.length === 0 ? `Hey ${userName}!` : "Habit Tracker"}</span>
+              <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] sm:text-[32px]">
+                {habits.length === 0 ? "Your habits" : "Habits"}
               </h1>
-              <p className="text-muted-foreground">{habits.length === 0 ? "Add your first habit to get started" : "Track your daily habits and build better routines"}</p>
+              <p className="mt-1 text-[15px] text-muted-foreground">{habits.length === 0 ? `Welcome, ${userName}. Add your first habit to get started` : todayLabel}</p>
             </div>
             <MonthSelector currentMonth={currentMonth} onChange={(d) => { setCurrentMonth(d); setSelectedDate(null); }} onPrevMonth={() => { setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1)); setSelectedDate(null); }} onNextMonth={() => { setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1)); setSelectedDate(null); }} />
-          </motion.div>
+          </div>
 
           {/* Push Notification Prompt */}
           {engaged && <PushNotificationPrompt canPrompt={canPrompt} onAccept={requestPermission} onDismiss={dismissPrompt} />}
@@ -249,13 +249,13 @@ const Dashboard = () => {
             {engaged && <div className="lg:col-span-12"><QuickStats totalHabits={habits.length} completedToday={completedToday} currentStreak={maxStreak} weeklyProgress={avgWeeklyProgress} monthlyProgress={monthlyProgress} bestDay={bestDay} /></div>}
 
             {<>
-              <div className="lg:col-span-12"><SectionTitle icon={Target} title="Today's Plan & Focus — daily completion" colorClass="from-chart-blue to-primary" /></div>
+              <div className="lg:col-span-12"><SectionTitle title="Today" /></div>
               <div className="lg:col-span-4"><TodaysFocus habits={habits} currentDay={currentDay} onToggleDay={handleToggleDay} tasksCompleted={taskStats.completed} tasksTotal={taskStats.total} /></div>
               <div className="lg:col-span-4"><DailyPlanner onStatsChange={handleTaskStats} onTaskCompleted={addDailyXP} /></div>
               <div className="lg:col-span-4 space-y-4"><DashboardFocusTimer habits={habits} /><DailyJournal /></div>
             </>}
 
-            <div className="lg:col-span-12"><SectionTitle icon={CalendarDays} title="Weekly Plans & Habits" colorClass="from-chart-yellow to-chart-pink" /></div>
+            <div className="lg:col-span-12"><SectionTitle title="This week" /></div>
             <div id="tour-weekly" className="lg:col-span-8">
               <WeeklyHabits habits={weeklyHabits} numberOfWeeks={numberOfWeeks} onToggleWeek={handleToggleWeek} onAddHabit={addWeeklyHabit} onEditHabit={editWeeklyHabit} onDeleteHabit={deleteWeeklyHabit} />
             </div>
@@ -265,7 +265,7 @@ const Dashboard = () => {
             </div>
 
             {engaged && <>
-              <div className="lg:col-span-12"><StreakDivider /></div>
+              <div className="lg:col-span-12"><SectionTitle title="Streaks" /></div>
               {habits.length > 0 && <div className="lg:col-span-7"><HabitStreaksCalendar habits={habits} currentDay={currentDay} /></div>}
               <div className={habits.length > 0 ? "lg:col-span-5" : "lg:col-span-12"}><MilestoneShare habits={habits} totalXP={totalXP} maxStreak={maxStreak} currentDay={currentDay} /></div>
             </>}
@@ -278,7 +278,7 @@ const Dashboard = () => {
               onClick={() => setShowAdvanced(!showAdvanced)}
               className="w-full flex items-center justify-between text-muted-foreground hover:text-foreground transition-colors"
             >
-              <span className="font-display font-semibold text-sm">More Insights & Gamification</span>
+              <span className="text-[15px] font-medium">More insights and rewards</span>
               <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${showAdvanced ? "rotate-180" : ""}`} />
             </button>
             <AnimatePresence>
@@ -308,23 +308,22 @@ const Dashboard = () => {
             </AnimatePresence>
           </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Link to="/dashboard/calendar" className="glass-card p-4 text-center hover:scale-[1.02] transition-transform group">
-              <div className="mb-2 flex justify-center"><EmojiIcon e="📅" className="h-8 w-8" /></div>
-              <h3 className="font-bold font-display group-hover:text-primary transition-colors">Calendar</h3>
-              <p className="text-sm text-muted-foreground">View history</p>
-            </Link>
-            <Link to="/dashboard/analytics" className="glass-card p-4 text-center hover:scale-[1.02] transition-transform group">
-              <div className="mb-2 flex justify-center"><EmojiIcon e="📊" className="h-8 w-8" /></div>
-              <h3 className="font-bold font-display group-hover:text-primary transition-colors">Analytics</h3>
-              <p className="text-sm text-muted-foreground">Deep insights</p>
-            </Link>
-            <Link to="/dashboard/settings" className="glass-card p-4 text-center hover:scale-[1.02] transition-transform group">
-              <div className="mb-2 flex justify-center"><EmojiIcon e="⚙️" className="h-8 w-8" /></div>
-              <h3 className="font-bold font-display group-hover:text-primary transition-colors">Settings</h3>
-              <p className="text-sm text-muted-foreground">Customize app</p>
-            </Link>
-          </motion.div>
+          <nav aria-label="More" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              { to: "/dashboard/calendar", icon: CalendarDays, title: "Calendar", hint: "Look back at any day" },
+              { to: "/dashboard/analytics", icon: BarChart3, title: "Analytics", hint: "Patterns and best days" },
+              { to: "/dashboard/settings", icon: SettingsIcon, title: "Settings", hint: "Theme, reminders and data" },
+            ].map(({ to, icon: Icon, title, hint }) => (
+              <Link key={to} to={to} className="glass-card group flex items-center gap-3 p-4 transition-colors hover:bg-secondary/60">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground/70"><Icon className="h-[18px] w-[18px]" strokeWidth={1.75} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-medium">{title}</span>
+                  <span className="block text-[13px] text-muted-foreground">{hint}</span>
+                </span>
+                <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </nav>
           </>}
         </motion.div>
       </main>
@@ -335,18 +334,10 @@ const Dashboard = () => {
   );
 };
 
-const SectionTitle = ({ icon: Icon, title, colorClass }: { icon: LucideIcon; title: string; colorClass: string }) => (
-  <div className="flex min-w-0 items-center gap-3 pt-2">
-    <span className="w-9 h-9 shrink-0 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center"><Icon className="w-5 h-5 text-primary" strokeWidth={2.25} /></span>
-    <h2 className="min-w-0 text-lg sm:text-xl font-semibold font-display text-foreground">{title}</h2>
-    <div className="flex-1 h-px bg-border" />
-  </div>
-);
-
-const StreakDivider = () => (
-  <div className="flex items-center gap-3 pt-6">
-    <span className="text-sm font-semibold uppercase tracking-[0.3em] text-primary">Streak</span>
-    <div className="flex-1 border-t-2 border-dotted border-primary/40" />
+const SectionTitle = ({ title }: { title: string }) => (
+  <div className="flex min-w-0 items-center gap-4 pt-4">
+    <h2 className="shrink-0 font-display text-lg font-semibold sm:text-xl">{title}</h2>
+    <div className="h-px flex-1 bg-border" />
   </div>
 );
 

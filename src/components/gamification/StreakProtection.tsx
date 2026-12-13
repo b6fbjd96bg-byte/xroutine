@@ -70,7 +70,7 @@ const StreakProtection = ({
               </h3>
               <p className="text-xs text-muted-foreground">
                 {isStreakProtected 
-                  ? "Your streak is safe today!" 
+                  ? "Your streak is safe today" 
                   : `${emergencySkipsRemaining} skip${emergencySkipsRemaining !== 1 ? 's' : ''} available`
                 }
               </p>
