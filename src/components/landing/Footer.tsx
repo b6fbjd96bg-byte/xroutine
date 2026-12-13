@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { Logo } from "@/components/brand/Logo";
+import type { CSSProperties } from "react";
+import { Reveal, useReveal } from "./motion";
 
 const cols: { title: string; links: [string, string][] }[] = [
   { title: "Product", links: [["/features", "Features"], ["/pricing", "Pricing"], ["/ai-coach", "AI Coach"], ["/faq", "FAQ"], ["/signup", "Start free trial"]] },
@@ -17,11 +19,30 @@ const share = async () => {
   } catch { /* dismissed */ }
 };
 
+/** The closing wordmark: letters rise in one after another. */
+const Wordmark = () => {
+  const ref = useReveal<HTMLParagraphElement>();
+  return (
+    <p
+      ref={ref}
+      data-split=""
+      aria-hidden="true"
+      className="mt-16 select-none whitespace-nowrap text-center font-display text-[clamp(56px,17vw,250px)] font-semibold leading-[0.9] tracking-[-0.05em] text-primary [&_.split-word]:-mb-[0.28em] [&_.split-word]:pb-[0.28em]"
+    >
+      {"Superoutine".split("").map((ch, i) => (
+        <span key={i} className="split-word" style={{ "--w": i } as CSSProperties}>
+          <span>{ch}</span>
+        </span>
+      ))}
+    </p>
+  );
+};
+
 const Footer = () => (
-  <footer className="border-t border-border bg-secondary/40 px-5 pb-10 pt-16 sm:px-8">
+  <footer className="overflow-hidden border-t border-border bg-secondary/40 px-5 pb-12 pt-16 sm:px-8">
     <div className="mx-auto max-w-6xl">
       <div className="mb-14 grid grid-cols-2 gap-10 md:grid-cols-6">
-        <div className="col-span-2">
+        <Reveal className="col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Superoutine is an AI habit tracker and routine planner with XP, streaks and an AI coach. From $4.99 a month after a free trial.
@@ -29,21 +50,22 @@ const Footer = () => (
           <button type="button" onClick={share} className="mt-4 text-sm font-medium text-primary underline-offset-4 hover:underline">
             Share Superoutine
           </button>
-        </div>
-        {cols.map((c) => (
-          <nav key={c.title} aria-label={c.title}>
+        </Reveal>
+        {cols.map((c, i) => (
+          <Reveal as="nav" index={i + 1} key={c.title} aria-label={c.title}>
             <h2 className="mb-4 font-sans text-sm font-semibold">{c.title}</h2>
             <ul className="space-y-2.5">
               {c.links.map(([to, label]) => (
-                <li key={to}><Link to={to} className="text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</Link></li>
+                <li key={to}><Link to={to} className="inline-block text-sm text-muted-foreground transition-[color,transform] duration-300 hover:translate-x-1 hover:text-foreground">{label}</Link></li>
               ))}
             </ul>
-          </nav>
+          </Reveal>
         ))}
       </div>
       <div className="border-t border-border pt-8">
         <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Superoutine. All rights reserved.</p>
       </div>
+      <Wordmark />
     </div>
   </footer>
 );

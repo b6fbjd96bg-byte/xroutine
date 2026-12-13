@@ -241,7 +241,7 @@ const Dashboard = () => {
           {engaged && <PushNotificationPrompt canPrompt={canPrompt} onAccept={requestPermission} onDismiss={dismissPrompt} />}
 
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 [&>div]:min-w-0">
+          <div className="stagger-in grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 [&>div]:min-w-0">
             <div id="tour-daily" className="lg:col-span-12">
               <HabitGrid habits={habits} daysInMonth={daysInMonth} currentDay={currentDay} onToggleDay={handleToggleDay} onAddHabit={addHabit} onEditHabit={editHabit} onDeleteHabit={deleteHabit} />
             </div>
