@@ -64,7 +64,7 @@ const ReferEarn = () => {
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
-        <div className="max-w-5xl mx-auto space-y-6">
+        <div className="stagger-in max-w-5xl mx-auto space-y-6">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-6 sm:p-10 relative overflow-hidden">
             <div className="relative">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-4"><HeartHandshake className="w-4 h-4" /> Grow together</div>

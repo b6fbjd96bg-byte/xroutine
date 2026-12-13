@@ -73,6 +73,8 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
   const [focusTimerHabit, setFocusTimerHabit] = useState<Habit | null>(null);
   const { limits } = useSubscription();
   const [showUpgrade, setShowUpgrade] = useState(false);
+  // Only the cell the user just ticked celebrates, so the page stays calm on load
+  const [justTicked, setJustTicked] = useState<string | null>(null);
   const atLimit = habits.length >= limits.maxDailyHabits;
 
   const days = Array.from({ length: daysInMonth }, (_, i) => i + 1);
@@ -220,7 +222,8 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                 return (
                 <div
                   key={habit.id}
-                  className="grid grid-cols-[150px_60px_repeat(31,32px)] gap-1 py-1.5 border-t border-border/70 group select-none [-webkit-tap-highlight-color:transparent]"
+                  className="grid grid-cols-[150px_60px_repeat(31,32px)] gap-1 py-1.5 border-t border-border/70 group select-none row-in [-webkit-tap-highlight-color:transparent]"
+                  style={{ "--i": Math.min(index, 12) } as React.CSSProperties}
                 >
                   <div className="text-sm truncate flex items-center gap-1 sticky left-0 z-20 bg-card -ml-6 pl-6 -my-1.5 py-1.5 shadow-[1px_0_0_hsl(var(--border))]">
                     <div className="flex flex-col flex-1 min-w-0">
@@ -269,6 +272,7 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                     const isPast = day < currentDay;
                     const isToday = day === currentDay;
                     const isFuture = false; // every day of the month can be ticked
+                    const fresh = isCompleted && justTicked === `${habit.id}-${day}`;
 
                     return (
                       <button
@@ -276,10 +280,16 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                         key={day}
                         aria-label={`${habit.name}, day ${day}`}
                         aria-pressed={isCompleted}
-                        onClick={(e) => !isFuture && onToggleDay(habit.id, day, e)}
+                        onClick={(e) => {
+                          if (isFuture) return;
+                          setJustTicked(isCompleted ? null : `${habit.id}-${day}`);
+                          onToggleDay(habit.id, day, e);
+                        }}
                         disabled={isFuture}
                         className={cn(
-                          "w-7 h-7 rounded-[7px] flex items-center justify-center transition-[background-color,box-shadow,transform] duration-150 ease-out touch-manipulation select-none active:scale-90 [-webkit-tap-highlight-color:transparent]",
+                          "relative w-7 h-7 rounded-[7px] flex items-center justify-center transition-[background-color,box-shadow,transform] duration-200 ease-out touch-manipulation select-none active:scale-90 [@media(hover:hover)]:hover:scale-110 [-webkit-tap-highlight-color:transparent]",
+                          fresh && "tick-pop",
+                          !isCompleted && isToday && "today-pulse",
                           isCompleted && cn(color.bg, "text-white dark:text-background"),
                           !isCompleted && (isPast || day > currentDay) && "bg-secondary shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.06)] hover:bg-foreground/10",
                           !isCompleted && isToday && "bg-secondary shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.3)] hover:bg-primary/15",
@@ -287,8 +297,9 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                         )}
                       >
                         {isCompleted && (
-                          <Check className="w-4 h-4 animate-scale-in" strokeWidth={2.5} />
+                          <Check className={cn("w-4 h-4", fresh && "tick-draw")} strokeWidth={2.5} />
                         )}
+                        {fresh && <span className={cn("burst", color.text)} />}
                       </button>
                     );
                   })}
@@ -318,7 +329,7 @@ const HabitGrid = ({ habits, daysInMonth, currentDay, onToggleDay, onAddHabit, o
                         <XAxis dataKey="day" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickLine={false} axisLine={false} interval={daysInMonth > 20 ? 1 : 0} />
                         <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={(v: number) => `${v}%`} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickLine={false} axisLine={false} />
                         <RTooltip cursor={{ stroke: "hsl(var(--foreground) / 0.15)" }} contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 10, fontSize: 13 }} labelFormatter={(d) => `Day ${d}`} formatter={(v: number) => [`${v}%`, "Completed"]} />
-                        <Area type="monotone" dataKey="pct" stroke="hsl(var(--primary))" strokeWidth={2} fill="hsl(var(--primary))" fillOpacity={0.08} dot={false} activeDot={{ r: 4, strokeWidth: 0, fill: "hsl(var(--primary))" }} isAnimationActive={false} />
+                        <Area type="monotone" dataKey="pct" stroke="hsl(var(--primary))" strokeWidth={2} fill="hsl(var(--primary))" fillOpacity={0.08} dot={false} activeDot={{ r: 4, strokeWidth: 0, fill: "hsl(var(--primary))" }} isAnimationActive animationDuration={600} animationEasing="ease-out" />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

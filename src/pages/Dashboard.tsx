@@ -229,10 +229,10 @@ const Dashboard = () => {
           {/* Header */}
           <div className="flex flex-col justify-between gap-4 pt-1 sm:flex-row sm:items-end">
             <div>
-              <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] sm:text-[32px]">
+              <h1 className="rise-load font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] sm:text-[32px]">
                 {habits.length === 0 ? "Your habits" : "Habits"}
               </h1>
-              <p className="mt-1 text-[15px] text-muted-foreground">{habits.length === 0 ? `Welcome, ${userName}. Add your first habit to get started` : todayLabel}</p>
+              <p className="rise-load mt-1 text-[15px] text-muted-foreground" style={{ "--d": "90ms" } as React.CSSProperties}>{habits.length === 0 ? `Welcome, ${userName}. Add your first habit to get started` : todayLabel}</p>
             </div>
             <MonthSelector currentMonth={currentMonth} onChange={(d) => { setCurrentMonth(d); setSelectedDate(null); }} onPrevMonth={() => { setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1)); setSelectedDate(null); }} onNextMonth={() => { setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1)); setSelectedDate(null); }} />
           </div>
@@ -314,7 +314,7 @@ const Dashboard = () => {
               { to: "/dashboard/analytics", icon: BarChart3, title: "Analytics", hint: "Patterns and best days" },
               { to: "/dashboard/settings", icon: SettingsIcon, title: "Settings", hint: "Theme, reminders and data" },
             ].map(({ to, icon: Icon, title, hint }) => (
-              <Link key={to} to={to} className="glass-card group flex items-center gap-3 p-4 transition-colors hover:bg-secondary/60">
+              <Link key={to} to={to} className="glass-card lift-hover group flex items-center gap-3 p-4 hover:bg-secondary/60">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground/70"><Icon className="h-[18px] w-[18px]" strokeWidth={1.75} /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium">{title}</span>
@@ -337,7 +337,7 @@ const Dashboard = () => {
 const SectionTitle = ({ title }: { title: string }) => (
   <div className="flex min-w-0 items-center gap-4 pt-4">
     <h2 className="shrink-0 font-display text-lg font-semibold sm:text-xl">{title}</h2>
-    <div className="h-px flex-1 bg-border" />
+    <div className="line-grow h-px flex-1 bg-border" />
   </div>
 );
 

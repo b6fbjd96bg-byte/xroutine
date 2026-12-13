@@ -19,7 +19,7 @@ const Notifications = () => {
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
-        <div className="max-w-3xl mx-auto space-y-6">
+        <div className="stagger-in max-w-3xl mx-auto space-y-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Notifications</h1>

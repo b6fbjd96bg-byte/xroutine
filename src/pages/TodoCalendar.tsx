@@ -49,7 +49,7 @@ const TodoList = () => {
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
-        <div className="max-w-2xl mx-auto space-y-6">
+        <div className="stagger-in max-w-2xl mx-auto space-y-6">
           <div>
             <h1 className="text-[28px] sm:text-[32px] font-semibold font-display leading-tight">To-Do</h1>
             <p className="text-muted-foreground">{done}/{todos.length} done today.</p>

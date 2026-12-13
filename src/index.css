@@ -213,6 +213,11 @@
     transition-duration: 150ms;
     transition-timing-function: var(--ease);
   }
+
+  /* Soft press feedback on every button; utilities and inline transforms still win */
+  :where(button:not(:disabled), .btn):active {
+    transform: scale(0.97);
+  }
 }
 
 @keyframes shimmer {
@@ -447,4 +452,21 @@
   .float-loop, .ring-run, .travel, .wiggle-loop, .cell-wave, .caret::after { animation: none !important; }
   .toast-loop { animation: none !important; opacity: 1; }
   .stage-item { transition: none !important; }
+}
+
+/* App polish: tracker ticks, rows, cards and headings */
+.row-in { animation: rise-soft 0.5s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 45ms + 120ms); }
+.tick-pop { animation: tick-pop 0.45s var(--ease); }
+.tick-draw path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 0.35s var(--ease) 0.08s forwards; }
+.line-grow { transform-origin: left; animation: grow-x 0.9s var(--ease) backwards; animation-delay: 0.2s; }
+.today-pulse::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid hsl(var(--primary)); opacity: 0; pointer-events: none; animation: today-pulse 2.6s var(--ease) infinite; }
+@keyframes tick-pop { 0% { transform: scale(0.7); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes today-pulse { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(1.45); opacity: 0; } }
+@media (hover: hover) {
+  .glass-card { transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease); }
+  .glass-card:hover { border-color: hsl(var(--primary) / 0.22); }
+  .lift-hover:hover { transform: translate3d(0, -3px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-pulse::after { display: none; }
 }

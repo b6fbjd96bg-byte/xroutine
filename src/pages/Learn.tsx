@@ -38,7 +38,7 @@ const Learn = () => {
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div className="stagger-in max-w-4xl mx-auto space-y-6">
           {open ? (
             <article className="glass-card p-5 sm:p-8">
               <Button variant="ghost" size="sm" className="mb-4 -ml-2" onClick={() => setOpen(null)}><ArrowLeft className="w-4 h-4 mr-1" />All guides</Button>

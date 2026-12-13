@@ -85,7 +85,7 @@ const Routines = () => {
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
-        <div className="max-w-5xl mx-auto space-y-6">
+        <div className="stagger-in max-w-5xl mx-auto space-y-6">
           <div>
             <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Routines</h1>
             <p className="text-sm text-muted-foreground">Step-by-step routines you tick off each day, plus ready-made packs.</p>

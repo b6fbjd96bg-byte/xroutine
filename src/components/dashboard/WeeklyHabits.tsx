@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AnimatedNumber from "@/components/ui/animated-number";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Plus, ChevronUp, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -42,6 +43,7 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
   const [isExpanded, setIsExpanded] = useState(true);
   const { limits } = useSubscription();
   const [showUpgrade, setShowUpgrade] = useState(false);
+  const [justTicked, setJustTicked] = useState<string | null>(null);
   const atLimit = habits.length >= limits.maxWeeklyHabits;
 
   const weeks = Array.from({ length: numberOfWeeks }, (_, i) => i + 1);
@@ -177,7 +179,8 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                 return (
                   <div
                     key={habit.id}
-                    className="grid grid-cols-[120px_40px_repeat(5,minmax(44px,1fr))_90px] sm:grid-cols-[180px_60px_repeat(5,1fr)_100px] gap-2 sm:gap-3 py-2.5 border-t border-border/70 items-center group select-none"
+                    className="grid grid-cols-[120px_40px_repeat(5,minmax(44px,1fr))_90px] sm:grid-cols-[180px_60px_repeat(5,1fr)_100px] gap-2 sm:gap-3 py-2.5 border-t border-border/70 items-center group select-none row-in"
+                    style={{ "--i": Math.min(index, 12) } as React.CSSProperties}
                   >
                     <div className="text-sm font-medium truncate flex items-center gap-1 sticky left-0 z-20 bg-card">
                       <span className={cn("mr-1 h-2 w-2 shrink-0 rounded-full", habitColors[index % habitColors.length])} />
@@ -193,30 +196,36 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                     <div className="text-sm text-muted-foreground text-center tabular-nums">{habit.goal}</div>
                     {weeks.map((week) => {
                       const isCompleted = habit.completedWeeks.includes(week);
+                      const fresh = isCompleted && justTicked === `${habit.id}-${week}`;
 
                       return (
                         <div key={week} className="flex justify-center">
                           <button
                             type="button"
-                            onClick={(e) => onToggleWeek(habit.id, week, e)}
+                            onClick={(e) => {
+                              setJustTicked(isCompleted ? null : `${habit.id}-${week}`);
+                              onToggleWeek(habit.id, week, e);
+                            }}
                             className={cn(
-                              "w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] flex items-center justify-center transition-[background-color,box-shadow,transform] duration-150 ease-out touch-manipulation active:scale-95",
+                              "relative w-9 h-9 sm:w-10 sm:h-10 rounded-[10px] flex items-center justify-center transition-[background-color,box-shadow,transform] duration-200 ease-out touch-manipulation active:scale-90 [@media(hover:hover)]:hover:scale-105",
+                              fresh && "tick-pop",
                               isCompleted
                                 ? cn(habitColors[index % habitColors.length], "text-white dark:text-background")
                                 : "bg-secondary shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.06)] hover:bg-foreground/10"
                             )}
                           >
-                            {isCompleted && <Check className="w-5 h-5 animate-scale-in" strokeWidth={2.5} />}
+                            {isCompleted && <Check className={cn("w-5 h-5", fresh && "tick-draw")} strokeWidth={2.5} />}
+                            {fresh && <span className={cn("burst", habitColors[index % habitColors.length].replace("bg-", "text-"))} />}
                           </button>
                         </div>
                       );
                     })}
                     <div className="flex items-center justify-center gap-2">
                       <div className="flex-1 h-1.5 bg-secondary rounded-full overflow-hidden">
-                        <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${Math.min(percentage, 100)}%` }} />
+                        <div className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out" style={{ width: `${Math.min(percentage, 100)}%` }} />
                       </div>
                       <span className="text-[13px] font-medium text-foreground w-10 text-right tabular-nums">
-                        {percentage}%
+                        <AnimatedNumber value={percentage} suffix="%" />
                       </span>
                     </div>
                   </div>
@@ -241,7 +250,7 @@ const WeeklyHabits = ({ habits, numberOfWeeks, onToggleWeek, onAddHabit, onEditH
                   <div></div>
                   {weeklyProgress.map((wp, index) => (
                     <div key={wp.week} className="text-center">
-                      <div className="font-display text-lg font-semibold text-foreground tabular-nums">{wp.percentage}%</div>
+                      <div className="font-display text-lg font-semibold text-foreground tabular-nums"><AnimatedNumber value={wp.percentage} suffix="%" /></div>
                       <div className="text-xs text-muted-foreground tabular-nums">{wp.completed}/{wp.goal}</div>
                     </div>
                   ))}
