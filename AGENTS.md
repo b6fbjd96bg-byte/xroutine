@@ -9,3 +9,5 @@
 - Public marketing routes are prerendered to static HTML by the prerender plugin in vite.config.ts (src/seo/prerender.tsx + MarketingRoutes.tsx, list in src/seo/routes.ts), which also writes sitemap.xml; page content lives in src/content/*; per-page head via react-helmet-async `Seo`. Why: crawlers and AI search see full content without running JS.
 - Daily habit cells scroll inside a bounded table viewport; their live completion graph stays outside that scroll area and replaces the duplicate dashboard trend. Why: ticks and graph stay aligned without stretching the browser or duplicating content.
 - Cloudflare hosts the Vite `dist` output as static assets with SPA fallback, not a server entrypoint; keep Node at least 22.12 and dependency locks synchronized. Why: Workers/Pages must serve direct app links and install the same dependencies as development.
+
+- Keep app motion in shared CSS helpers and the AnimatedNumber UI primitive; animate only freshly completed tracker cells and honor reduced motion. Why: consistent polish without replaying celebrations on load or slowing down input.

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Polish text, cards, number updates and daily/weekly habit animations; signed-in daily tick flow verified on desktop and phones, with no page overflow or runtime errors; 5 smoke tests pass.
+
 - [x] Fix Cloudflare dependency installation and static deployment configuration; npm/Bun installation checks, 9 tests, browser routes, and Wrangler configuration dry-run pass. Actual Cloudflare deployment awaits the user's retry.
 - [x] Address supplied Wrangler log: bypass automatic Vite rewriting, match existing `xroutine` Worker, and build assets before the deploy-only command; custom-build hook dry-run passes with a temporary fixture.
 
