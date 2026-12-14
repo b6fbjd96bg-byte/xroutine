@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { Sparkles, BookOpen, ArrowLeft, Loader2, RefreshCw } from "lucide-react";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { supabase } from "@/integrations/supabase/client";
@@ -48,9 +49,12 @@ const Learn = () => {
             </article>
           ) : (
             <>
-              <div>
-                <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Learn</h1>
-                <p className="text-sm text-muted-foreground">A fresh AI lesson every day, plus guides on building habits that last.</p>
+              <div className="flex items-center gap-3.5">
+                <PageIcon name="learn" />
+                <div>
+                  <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Learn</h1>
+                  <p className="text-sm text-muted-foreground">A fresh AI lesson every day, plus guides on building habits that last.</p>
+                </div>
               </div>
 
               <div className="glass-card p-5 sm:p-6 relative overflow-hidden">

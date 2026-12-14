@@ -1,37 +1,111 @@
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/landing/motion";
+import { sceneFor } from "@/components/scenes";
 import Seo, { SITE_URL, faqLd, softwareAppLd, type Crumb } from "@/seo/Seo";
-import type { ContentPageData } from "@/content/types";
+import { PLANS, TRIAL_DAYS } from "@/lib/plans";
+import { cn } from "@/lib/utils";
+import type { ContentPageData, QA } from "@/content/types";
+import { Breadcrumbs, HeroActions, PageHero, ReadingProgress, TickList, Toc, slug } from "./PageHero";
+
+export { Breadcrumbs };
 
 const fmt = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-export const MarketingShell = ({ children }: { children: React.ReactNode }) => (
-  <div className="min-h-screen bg-background">
+export const readMinutes = (p: ContentPageData) => {
+  const text = [p.intro, ...p.sections.flatMap((s) => [s.answer, ...(s.body ?? []), ...(s.bullets ?? []), ...(s.subs ?? []).map((x) => x.body)])].join(" ");
+  return Math.max(1, Math.round(text.split(/\s+/).length / 220));
+};
+
+export const MarketingShell = ({ children, progress = false }: { children: ReactNode; progress?: boolean }) => (
+  <div className="min-h-screen overflow-x-clip bg-background">
+    {progress && <ReadingProgress />}
     <Navbar />
-    <main className="pt-28 pb-16 px-4">{children}</main>
+    <main className="px-5 pb-20 pt-28 sm:px-8 sm:pt-32">{children}</main>
     <Footer />
   </div>
 );
 
-export const Breadcrumbs = ({ crumbs }: { crumbs: Crumb[] }) => (
-  <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground mb-6">
-    <ol className="flex flex-wrap items-center gap-1">
-      <li><Link to="/" className="hover:text-foreground">Home</Link></li>
-      {crumbs.map((c, i) => (
-        <li key={c.path} className="flex items-center gap-1">
-          <ChevronRight className="w-3 h-3" />
-          {i === crumbs.length - 1 ? <span aria-current="page" className="text-foreground">{c.name}</span> : <Link to={c.path} className="hover:text-foreground">{c.name}</Link>}
-        </li>
+/** A small field of tick cells with a slow wave, drawn in the browser only. */
+const TickWave = () => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  if (!ready) return null;
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_70%_90%_at_85%_50%,#000_10%,transparent_75%)]">
+      <div className="absolute -right-6 top-1/2 grid -translate-y-1/2 grid-cols-[repeat(12,28px)] gap-1.5">
+        {Array.from({ length: 12 * 9 }, (_, i) => (
+          <span key={i} className="cell-wave h-7 w-7 rounded-lg bg-primary" style={{ "--x": i % 12, "--y": Math.floor(i / 12) } as CSSProperties} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/** The closing call to action every content page shares. */
+export const StartCard = ({ title = "Start your climb today" }: { title?: string }) => (
+  <Reveal className="dark relative isolate my-16 overflow-hidden rounded-[28px] bg-background p-8 text-foreground sm:p-10">
+    <TickWave />
+    <div className="relative max-w-md">
+      <h2 className="font-display text-[28px] font-medium leading-tight tracking-[-0.02em] sm:text-[34px]">{title}</h2>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        Every feature free for {TRIAL_DAYS} days. Then ${PLANS.monthly.price}/month, ${PLANS.yearly.price}/year or ${PLANS.lifetime.price} lifetime.
+      </p>
+      <Button asChild size="lg" className="btn-shine btn-shine-auto group mt-6 rounded-full px-6">
+        <Link to="/signup">Start free trial<ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+      </Button>
+    </div>
+  </Reveal>
+);
+
+/** Questions as an accordion; the answers stay in the HTML for search engines. */
+export const FaqList = ({ items, level = 3 }: { items: QA[]; level?: 2 | 3 }) => {
+  const Q = level === 2 ? "h2" : "h3";
+  return (
+    <div className="border-t border-border">
+      {items.map((f, i) => (
+        <Reveal key={f.q} index={Math.min(i, 6)} className="border-b border-border">
+          <details open={i === 0} className="faq group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left [&::-webkit-details-marker]:hidden">
+            <Q className="font-display text-[17px] font-medium leading-snug sm:text-lg">{f.q}</Q>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-[transform,background-color,color] duration-300 group-open:rotate-45 group-open:bg-primary group-open:text-primary-foreground group-hover:text-foreground">
+              <Plus className="h-4 w-4" />
+            </span>
+          </summary>
+          <div className="faq-body pb-5 pr-12">
+            <p className="leading-relaxed text-foreground">{f.a}</p>
+            {f.more && <p className="mt-1.5 leading-relaxed text-muted-foreground">{f.more}</p>}
+          </div>
+          </details>
+        </Reveal>
       ))}
-    </ol>
+    </div>
+  );
+};
+
+export const RelatedLinks = ({ items }: { items: { to: string; label: string }[] }) => (
+  <nav aria-label="Related pages">
+    <h2 className="mb-4 font-display text-lg font-medium">Keep reading</h2>
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {items.map((r, i) => (
+        <Reveal as="li" key={r.to} index={i}>
+          <Link to={r.to} className="group flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 text-[15px] font-medium transition-colors hover:border-primary/40">
+            {r.label}
+            <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
+      ))}
+    </ul>
   </nav>
 );
 
-/** lead: an optional interactive block shown right under the intro (e.g. setup steps). */
-const ContentPage = ({ page, parent, lead }: { page: ContentPageData; parent?: Crumb; lead?: React.ReactNode }) => {
+/** lead: an optional interactive block shown first in the body (e.g. setup steps). */
+const ContentPage = ({ page, parent, lead }: { page: ContentPageData; parent?: Crumb; lead?: ReactNode }) => {
   const crumbs: Crumb[] = [...(parent ? [parent] : []), { name: page.crumb, path: page.path }];
   const ld: object[] = [];
   if (page.software) ld.push(softwareAppLd);
@@ -44,82 +118,94 @@ const ContentPage = ({ page, parent, lead }: { page: ContentPageData; parent?: C
     });
   }
 
+  const toc = page.sections.map((s) => ({ id: slug(s.h2), label: s.h2 }));
+  if (page.faq?.length && page.sections.length) toc.push({ id: "questions", label: "Questions" });
+  const withToc = toc.length >= 3;
+  const versus = page.path.startsWith("/compare/") ? page.crumb.replace(/^Superoutine vs /, "") : undefined;
+
   return (
-    <MarketingShell>
+    <MarketingShell progress={!!page.article}>
       <Seo title={page.title} description={page.description} path={page.path} type={page.article ? "article" : "website"} crumbs={crumbs} jsonLd={ld} />
-      <article className="max-w-3xl mx-auto">
-        <Breadcrumbs crumbs={crumbs} />
-        <h1 className="text-3xl sm:text-5xl font-bold font-display mb-4 leading-tight">{page.h1}</h1>
-        {page.article && (
-          <p className="text-sm text-muted-foreground mb-4">
-            By {page.article.author} · Published <time dateTime={page.article.published}>{fmt(page.article.published)}</time> · Last updated <time dateTime={page.article.updated}>{fmt(page.article.updated)}</time>
-          </p>
+      <PageHero
+        crumbs={crumbs}
+        title={page.h1}
+        intro={page.intro}
+        scene={sceneFor(page.path)}
+        sceneLabel={versus}
+        meta={page.article && (
+          <>By {page.article.author} · Updated <time dateTime={page.article.updated}>{fmt(page.article.updated)}</time> · {readMinutes(page)} min read</>
         )}
-        <p className="text-lg text-muted-foreground leading-relaxed mb-10">{page.intro}</p>
-        {lead && <div className="mb-12">{lead}</div>}
+        actions={!page.article && <HeroActions second={withToc ? { to: `#${toc[0].id}`, label: "Read the details" } : undefined} />}
+      />
 
-        {page.sections.map((s) => (
-          <section key={s.h2} className="mb-10">
-            <h2 className="text-2xl font-bold font-display mb-3">{s.h2}</h2>
-            <p className="text-foreground leading-relaxed mb-3 font-medium">{s.answer}</p>
-            {s.body?.map((b, i) => <p key={i} className="text-muted-foreground leading-relaxed mb-3">{b}</p>)}
-            {s.bullets && (
-              <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground mb-3">
-                {s.bullets.map((b) => <li key={b}>{b}</li>)}
-              </ul>
-            )}
-            {s.table && (
-              <div className="overflow-x-auto glass-card my-4">
-                <table className="w-full text-sm">
-                  <thead><tr className="border-b border-border/50">{s.table.head.map((h, i) => <th key={i} scope="col" className="text-left p-3 font-semibold font-display">{h}</th>)}</tr></thead>
-                  <tbody>{s.table.rows.map((r, i) => (
-                    <tr key={i} className="border-b border-border/30 last:border-0">{r.map((c, j) => j === 0 ? <th key={j} scope="row" className="text-left p-3 font-medium">{c}</th> : <td key={j} className="p-3 text-muted-foreground">{c}</td>)}</tr>
-                  ))}</tbody>
-                </table>
-              </div>
-            )}
-            {s.subs?.map((x) => (
-              <div key={x.h3} className="mt-4">
-                <h3 className="text-lg font-semibold font-display mb-1">{x.h3}</h3>
-                <p className="text-muted-foreground leading-relaxed">{x.body}</p>
-              </div>
-            ))}
-          </section>
-        ))}
+      <div className={cn("mx-auto mt-16 max-w-6xl sm:mt-24", withToc && "lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16")}>
+        {withToc && <Toc items={toc} />}
+        <article className="mx-auto max-w-3xl lg:mx-0">
+          {lead && <Reveal className="mb-16">{lead}</Reveal>}
 
-        {page.faq && page.faq.length > 0 && (
-          <section className="mb-10">
-            {page.sections.length > 0 && <h2 className="text-2xl font-bold font-display mb-4">Frequently asked questions</h2>}
-            <div className="space-y-5">
-              {page.faq.map((f) => (
-                <div key={f.q} className="glass-card p-5">
-                  {page.sections.length > 0 ? <h3 className="font-semibold font-display mb-1">{f.q}</h3> : <h2 className="text-lg font-semibold font-display mb-1">{f.q}</h2>}
-                  <p className="text-foreground leading-relaxed">{f.a}</p>
-                  {f.more && <p className="text-muted-foreground leading-relaxed mt-1">{f.more}</p>}
+          {page.sections.map((s) => (
+            <section key={s.h2} id={slug(s.h2)} className="mb-14 scroll-mt-28">
+              <Reveal>
+                <h2 className="font-display text-[26px] font-medium leading-tight tracking-[-0.015em] sm:text-[30px]">{s.h2}</h2>
+                <p className="mt-3 text-[17px] font-medium leading-relaxed text-foreground">{s.answer}</p>
+              </Reveal>
+              {s.body?.map((b, i) => <Reveal as="p" key={i} delay={80} className="mt-3 leading-relaxed text-muted-foreground">{b}</Reveal>)}
+              {s.bullets && <Reveal className="mt-4"><TickList items={s.bullets} /></Reveal>}
+              {s.table && <Table head={s.table.head} rows={s.table.rows} />}
+              {s.subs && (
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {s.subs.map((x, i) => (
+                    <Reveal key={x.h3} index={i} className="rounded-2xl border border-border bg-card p-5">
+                      <h3 className="font-display text-[17px] font-medium">{x.h3}</h3>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{x.body}</p>
+                    </Reveal>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
+              )}
+            </section>
+          ))}
 
-        <div className="glass-card p-6 text-center mb-10">
-          <p className="font-display font-semibold text-lg mb-1">Try Superoutine free</p>
-          <p className="text-sm text-muted-foreground mb-4">Every feature included. Then $4.99/month, $39/year or $79 lifetime.</p>
-          <Link to="/signup"><Button>Start free trial</Button></Link>
-        </div>
+          {page.faq && page.faq.length > 0 && (
+            <section id="questions" className="mb-10 scroll-mt-28">
+              {page.sections.length > 0 && <Reveal as="h2" className="mb-5 font-display text-[26px] font-medium tracking-[-0.015em] sm:text-[30px]">Frequently asked questions</Reveal>}
+              <FaqList items={page.faq} level={page.sections.length > 0 ? 3 : 2} />
+            </section>
+          )}
 
-        {page.related && (
-          <nav aria-label="Related pages">
-            <h2 className="text-lg font-semibold font-display mb-3">Related</h2>
-            <ul className="grid sm:grid-cols-2 gap-2">
-              {page.related.map((r) => (
-                <li key={r.to}><Link to={r.to} className="block glass-card p-3 text-sm text-primary hover:underline">{r.label}</Link></li>
-              ))}
-            </ul>
-          </nav>
-        )}
-      </article>
+          <StartCard />
+          {page.related && <RelatedLinks items={page.related} />}
+        </article>
+      </div>
     </MarketingShell>
+  );
+};
+
+/** Tables: the Superoutine column is marked, rows rise in one by one. */
+const Table = ({ head, rows }: { head: string[]; rows: string[][] }) => {
+  const mine = head.indexOf("Superoutine");
+  return (
+    <Reveal className="my-5 overflow-x-auto rounded-2xl border border-border bg-card">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-border bg-secondary/50">
+            {head.map((h, i) => <th key={i} scope="col" className={cn("p-3.5 text-left font-semibold", i === mine && "text-primary")}>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="in-row border-b border-border/60 last:border-0" style={d(i * 70 + 150)}>
+              {r.map((c, j) => (
+                <Fragment key={j}>
+                  {j === 0
+                    ? <th scope="row" className="p-3.5 text-left font-medium">{c}</th>
+                    : <td className={cn("p-3.5 text-muted-foreground", j === mine && "bg-primary/[0.04] text-foreground")}>{c}</td>}
+                </Fragment>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Reveal>
   );
 };
 

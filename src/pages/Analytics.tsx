@@ -1,4 +1,5 @@
 import { useHabits } from "@/hooks/useHabits";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import MonthSelector from "@/components/dashboard/MonthSelector";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -242,9 +243,12 @@ const Analytics = () => {
         <motion.div className="max-w-[1400px] mx-auto space-y-4 sm:space-y-6" variants={containerVariants} initial="hidden" animate="visible">
           {/* Header */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Analytics</h1>
-              <p className="mt-1 text-[15px] text-muted-foreground">Patterns, best days and how your habits are trending</p>
+            <div className="flex items-center gap-3.5">
+              <PageIcon name="analytics" />
+              <div>
+                <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Analytics</h1>
+                <p className="mt-1 text-[15px] text-muted-foreground">Patterns, best days and how your habits are trending</p>
+              </div>
             </div>
             <MonthSelector currentMonth={month} onChange={setMonth} onPrevMonth={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))} onNextMonth={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))} />
             <DropdownMenu>

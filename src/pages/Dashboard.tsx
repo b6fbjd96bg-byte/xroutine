@@ -1,4 +1,5 @@
 import { BarChart3, CalendarDays, Settings as SettingsIcon, ChevronRight } from "lucide-react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -228,11 +229,14 @@ const Dashboard = () => {
 
           {/* Header */}
           <div className="flex flex-col justify-between gap-4 pt-1 sm:flex-row sm:items-end">
-            <div>
-              <h1 className="rise-load font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] sm:text-[32px]">
-                {habits.length === 0 ? "Your habits" : "Habits"}
-              </h1>
-              <p className="rise-load mt-1 text-[15px] text-muted-foreground" style={{ "--d": "90ms" } as React.CSSProperties}>{habits.length === 0 ? `Welcome, ${userName}. Add your first habit to get started` : todayLabel}</p>
+            <div className="flex items-center gap-3.5">
+              <PageIcon name="habits" className="rise-load" />
+              <div>
+                <h1 className="rise-load font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] sm:text-[32px]">
+                  {habits.length === 0 ? "Your habits" : "Habits"}
+                </h1>
+                <p className="rise-load mt-1 text-[15px] text-muted-foreground" style={{ "--d": "90ms" } as React.CSSProperties}>{habits.length === 0 ? `Welcome, ${userName}. Add your first habit to get started` : todayLabel}</p>
+              </div>
             </div>
             <MonthSelector currentMonth={currentMonth} onChange={(d) => { setCurrentMonth(d); setSelectedDate(null); }} onPrevMonth={() => { setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1)); setSelectedDate(null); }} onNextMonth={() => { setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1)); setSelectedDate(null); }} />
           </div>

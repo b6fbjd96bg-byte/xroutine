@@ -1,6 +1,9 @@
 import Seo from "@/seo/Seo";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Users, Percent, Wallet, Repeat, Check } from "lucide-react";
+import { ArrowRight, Percent, Repeat, Users, Wallet, type LucideIcon } from "lucide-react";
+import { MarketingShell } from "@/components/marketing/ContentPage";
+import { PageHero, TickList } from "@/components/marketing/PageHero";
+import { CountUp, Reveal, SectionHead } from "@/components/landing/motion";
 import { Button } from "@/components/ui/button";
 import { PLANS, PRO_FEATURES, type PlanKey } from "@/lib/plans";
 import { useAuth } from "@/contexts/AuthContext";
@@ -18,73 +21,84 @@ const Earn = () => {
   const cta = user ? "/dashboard/refer" : "/signup";
 
   return (
-    <div className="min-h-screen bg-background">
+    <MarketingShell>
       <Seo title="Refer & Earn – Superoutine Referral Program" description="Earn 10% of every payment your invited friends make on Superoutine, plus 2% and 0.5% from the next two levels. Payouts start from just $10 after 30 days." path="/earn" crumbs={[{ name: "Refer & Earn", path: "/earn" }]} />
-      <div className="px-4 py-4 max-w-5xl mx-auto">
-        <Link to="/"><Button variant="ghost" size="sm" className="gap-2"><ArrowLeft className="w-4 h-4" />Back to Home</Button></Link>
-      </div>
-      <main className="px-4 pb-20 max-w-5xl mx-auto space-y-12">
-        <section className="glass-card p-6 sm:p-12 text-center relative overflow-hidden">
-          <div className="relative">
-            <h1 className="text-3xl sm:text-5xl font-bold font-display mb-4">Build habits. Earn while friends do too</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-6">Share your link. When your friends go Pro, you earn from every payment they make, renewals included. When they invite their friends, you keep earning on three levels.</p>
-            <Link to={cta}><Button variant="hero" size="lg">{user ? "Get my invite link" : "Start free trial"}</Button></Link>
+      <PageHero
+        crumbs={[{ name: "Refer & Earn", path: "/earn" }]}
+        title="Build habits. Earn while friends do too"
+        intro="Share your link. When your friends go Pro, you earn from every payment they make, renewals included. When they invite their friends, you keep earning on three levels."
+        actions={
+          <Button asChild size="lg" className="btn-shine group rounded-full px-6">
+            <Link to={cta}>{user ? "Get my invite link" : "Start free trial"}<ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+          </Button>
+        }
+        scene="earn"
+      />
+
+      <div className="mx-auto mt-16 max-w-6xl space-y-16 sm:mt-24">
+        <section>
+          <SectionHead title="Three earning levels" center />
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {LEVELS.map((l, i) => (
+              <Reveal key={l.lvl} index={i} className="group relative overflow-hidden rounded-[24px] border border-border bg-card p-6 text-center">
+                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
+                <div className="text-xs font-semibold text-muted-foreground">{l.lvl}</div>
+                <div className="mt-1 font-display text-5xl font-medium text-primary"><CountUp to={l.pct} decimals={l.pct % 1 ? 1 : 0} suffix="%" /></div>
+                <div className="mt-1 text-sm">{l.who}</div>
+                <div className="mt-3 text-xs text-muted-foreground">${(PLANS.monthly.price * l.pct / 100).toFixed(2)} per monthly payment · ${(PLANS.yearly.price * l.pct / 100).toFixed(2)} per yearly</div>
+              </Reveal>
+            ))}
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-bold font-display mb-4 text-center">Three earning levels</h2>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {LEVELS.map((l) => (
-              <div key={l.lvl} className="glass-card p-6 text-center">
-                <div className="text-xs font-semibold text-muted-foreground mb-1">{l.lvl}</div>
-                <div className="text-4xl font-bold font-display text-primary">{l.pct}%</div>
-                <div className="text-sm mt-1">{l.who}</div>
-                <div className="text-xs text-muted-foreground mt-3">${(PLANS.monthly.price * l.pct / 100).toFixed(2)} per monthly payment · ${(PLANS.yearly.price * l.pct / 100).toFixed(2)} per yearly</div>
+        <Reveal as="section" className="rounded-[28px] border border-border bg-card p-6 sm:p-8">
+          <h2 className="font-display text-xl font-medium">Example</h2>
+          <p className="mt-2 text-sm text-muted-foreground">You invite 10 friends on yearly Pro. Each invites 5 friends, and each of those invites 2 more.</p>
+          <div className="mt-5 grid gap-3 text-sm sm:grid-cols-4">
+            {([["10 friends × 10%", 10 * 3.9], ["50 people × 2%", 50 * 0.78], ["100 people × 0.5%", 100 * 0.195], ["Total per year", 39 + 39 + 19.5]] as [string, number][]).map(([k, v], i) => (
+              <div key={k} className={i === 3 ? "rounded-2xl bg-primary p-4 text-primary-foreground" : "rounded-2xl bg-secondary/60 p-4"}>
+                <div className={i === 3 ? "text-xs text-primary-foreground/80" : "text-xs text-muted-foreground"}>{k}</div>
+                <div className="font-display text-2xl font-medium"><CountUp to={v} decimals={2} prefix="$" /></div>
               </div>
             ))}
           </div>
-        </section>
+        </Reveal>
 
-        <section className="glass-card p-6 sm:p-8">
-          <h2 className="text-xl font-bold font-display mb-4">Example</h2>
-          <p className="text-sm text-muted-foreground mb-4">You invite 10 friends on yearly Pro. Each invites 5 friends, and each of those invites 2 more.</p>
-          <div className="grid sm:grid-cols-4 gap-3 text-sm">
-            {[["10 friends × 10%", 10 * 3.9], ["50 people × 2%", 50 * 0.78], ["100 people × 0.5%", 100 * 0.195], ["Total per year", 39 + 39 + 19.5]].map(([k, v]) => (
-              <div key={k as string} className="rounded-xl bg-secondary/40 p-4"><div className="text-muted-foreground text-xs">{k}</div><div className="text-xl font-bold font-display">${Number(v).toFixed(2)}</div></div>
-            ))}
-          </div>
-        </section>
-
-        <section className="grid sm:grid-cols-4 gap-4">
-          {[
+        <section className="grid gap-4 sm:grid-cols-4">
+          {([
             [Users, "Share your link", "From the Refer & Earn tab in your dashboard."],
             [Percent, "Earn on 3 levels", "10%, 2% and 0.5% of every payment."],
             [Repeat, "Renewals count", "Auto-renew payments earn you money every time."],
             [Wallet, "Cash out", "Earnings unlock after 30 days. Minimum $10 to your bank."],
-          ].map(([Icon, t, d]: any) => (
-            <div key={t} className="glass-card p-5"><Icon className="w-5 h-5 text-primary mb-2" /><div className="font-semibold text-sm">{t}</div><div className="text-xs text-muted-foreground mt-1">{d}</div></div>
+          ] as [LucideIcon, string, string][]).map(([Icon, t, d], i) => (
+            <Reveal key={t} index={i} className="group rounded-[24px] border border-border bg-card p-5">
+              <span className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"><Icon className="h-5 w-5" /></span>
+              <div className="text-sm font-semibold">{t}</div>
+              <div className="mt-1 text-xs text-muted-foreground">{d}</div>
+            </Reveal>
           ))}
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold font-display mb-4 text-center">Pro pricing</h2>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {(Object.keys(PLANS) as PlanKey[]).map((k) => (
-              <div key={k} className="glass-card p-6">
+          <SectionHead title="Pro pricing" center />
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {(Object.keys(PLANS) as PlanKey[]).map((k, i) => (
+              <Reveal key={k} index={i} className="rounded-[24px] border border-border bg-card p-6">
                 <div className="text-sm text-muted-foreground">{PLANS[k].label}</div>
-                <div className="text-3xl font-bold font-display">${PLANS[k].price}<span className="text-sm text-muted-foreground">{PLANS[k].per}</span></div>
-                <div className="text-xs text-muted-foreground mt-1">{k === "lifetime" ? PLANS[k].note : `${PLANS[k].note} · auto-renews, cancel anytime`}</div>
-              </div>
+                <div className="font-display text-3xl font-medium">${PLANS[k].price}<span className="text-sm text-muted-foreground">{PLANS[k].per}</span></div>
+                <div className="mt-1 text-xs text-muted-foreground">{k === "lifetime" ? PLANS[k].note : `${PLANS[k].note} · auto-renews, cancel anytime`}</div>
+              </Reveal>
             ))}
           </div>
-          <ul className="grid sm:grid-cols-3 gap-2 text-sm mt-6">
-            {PRO_FEATURES.map((f) => <li key={f} className="flex gap-2"><Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />{f}</li>)}
-          </ul>
-          <div className="text-center mt-8"><Link to={cta}><Button variant="hero" size="lg">{user ? "Open Refer & Earn" : "Join free"}</Button></Link></div>
+          <Reveal><TickList className="mt-8 grid gap-2 sm:grid-cols-3 sm:space-y-0" items={PRO_FEATURES} /></Reveal>
+          <div className="mt-10 text-center">
+            <Button asChild size="lg" className="btn-shine group rounded-full px-6">
+              <Link to={cta}>{user ? "Open Refer & Earn" : "Join free"}<ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" /></Link>
+            </Button>
+          </div>
         </section>
-      </main>
-    </div>
+      </div>
+    </MarketingShell>
   );
 };
 

@@ -1,4 +1,5 @@
 import { useHabits } from "@/hooks/useHabits";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -143,9 +144,12 @@ const CalendarPage = () => {
         <motion.div className="max-w-[1200px] mx-auto space-y-4 sm:space-y-6" variants={containerVariants} initial="hidden" animate="visible">
           {/* Header */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Calendar</h1>
-              <p className="mt-1 text-[15px] text-muted-foreground">Your habit history, day by day</p>
+            <div className="flex items-center gap-3.5">
+              <PageIcon name="calendar" />
+              <div>
+                <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Calendar</h1>
+                <p className="mt-1 text-[15px] text-muted-foreground">Your habit history, day by day</p>
+              </div>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
               <Button variant="ghost" size="icon" onClick={handlePrevMonth} className="h-8 w-8 sm:h-9 sm:w-9">

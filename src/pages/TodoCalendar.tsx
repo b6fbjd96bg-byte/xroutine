@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, Circle, CheckCircle2 } from "lucide-react";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -50,9 +51,12 @@ const TodoList = () => {
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
         <div className="stagger-in max-w-2xl mx-auto space-y-6">
-          <div>
-            <h1 className="text-[28px] sm:text-[32px] font-semibold font-display leading-tight">To-Do</h1>
-            <p className="text-muted-foreground">{done}/{todos.length} done today.</p>
+          <div className="flex items-center gap-3.5">
+            <PageIcon name="todo" />
+            <div>
+              <h1 className="text-[28px] sm:text-[32px] font-semibold font-display leading-tight">To-Do</h1>
+              <p className="text-muted-foreground">{done}/{todos.length} done today.</p>
+            </div>
           </div>
 
           <div className="glass-card p-4 sm:p-5">

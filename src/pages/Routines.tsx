@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { Plus, Trash2, Sun, Moon, Clock, Check, Package, X, Sunrise, Dumbbell, BookOpen, Brain, type LucideIcon } from "lucide-react";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { supabase } from "@/integrations/supabase/client";
@@ -86,9 +87,12 @@ const Routines = () => {
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10">
         <div className="stagger-in max-w-5xl mx-auto space-y-6">
-          <div>
-            <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Routines</h1>
-            <p className="text-sm text-muted-foreground">Step-by-step routines you tick off each day, plus ready-made packs.</p>
+          <div className="flex items-center gap-3.5">
+            <PageIcon name="routines" />
+            <div>
+              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Routines</h1>
+              <p className="text-sm text-muted-foreground">Step-by-step routines you tick off each day, plus ready-made packs.</p>
+            </div>
           </div>
 
           <div className="glass-card p-4 sm:p-6">

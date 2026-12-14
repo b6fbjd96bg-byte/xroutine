@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { Loader2, Plug, Unplug } from "lucide-react";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import ClaudeSetup from "@/components/claude/ClaudeSetup";
@@ -54,6 +55,7 @@ const ClaudeSettings = () => {
         <div className="stagger-in mx-auto max-w-3xl space-y-6">
           <div>
             <div className="flex flex-wrap items-center gap-3">
+              <PageIcon name="claude" />
               <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Claude</h1>
               <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[12px] font-medium text-primary">Free for everyone right now</span>
             </div>

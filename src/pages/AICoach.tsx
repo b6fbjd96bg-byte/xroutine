@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import ReactMarkdown from "react-markdown";
-import { Bot, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -49,10 +50,7 @@ const AICoach = () => {
       <DashboardSidebar />
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-10"><div className="max-w-3xl mx-auto flex flex-col">
         <div className="flex items-center gap-3 mb-4">
-          <motion.div initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 16 }} className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15">
-            <span className="absolute inset-0 rounded-xl bg-primary/25 animate-ping motion-reduce:hidden" style={{ animationDuration: "2.5s" }} />
-            <motion.div animate={{ y: [0, -3, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}><Bot className="h-5 w-5 text-primary" /></motion.div>
-          </motion.div>
+          <PageIcon name="coach" />
           <div>
             <h1 className="text-xl sm:text-2xl font-bold font-display">AI Coach</h1>
             <p className="text-xs sm:text-sm text-muted-foreground">Knows your habits, streaks and today's tasks.</p>

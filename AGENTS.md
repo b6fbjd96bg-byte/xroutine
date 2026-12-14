@@ -12,3 +12,4 @@
 
 - Keep app motion in shared CSS helpers and the AnimatedNumber UI primitive; animate only freshly completed tracker cells and honor reduced motion. Why: consistent polish without replaying celebrations on load or slowing down input.
 - Claude connector (MCP) is the mcp edge function: OAuth with signed, self-contained codes and tokens (no table), per-user state in auth app_metadata.mcp, consent at /connect/claude, every query scoped to the token's user through the service role; who may use it is ACCESS in supabase/functions/mcp/handler.ts (free for everyone for now). Why: it deploys without a migration, and access moves to a plan by changing one line.
+- Every public, auth and 404 page gets a themed scene from src/components/scenes (sceneFor(path) picks it): decorative, CSS/SVG only, final frame on the server and with reduced motion, paused off screen. Why: pages feel alive without hiding prerendered content or slowing input.

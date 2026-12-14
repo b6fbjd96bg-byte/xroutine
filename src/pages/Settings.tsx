@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageIcon } from "@/components/dashboard/PageIcon";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -195,9 +196,12 @@ const Settings = () => {
       <main className="md:ml-20 lg:ml-60 p-4 sm:p-6 lg:p-8">
         <motion.div className="max-w-[800px] mx-auto space-y-4 sm:space-y-6" variants={containerVariants} initial="hidden" animate="visible">
           {/* Header */}
-          <motion.div variants={itemVariants}>
-            <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Settings</h1>
-            <p className="mt-1 text-[15px] text-muted-foreground">Theme, reminders, account and data</p>
+          <motion.div variants={itemVariants} className="flex items-center gap-3.5">
+            <PageIcon name="settings" />
+            <div>
+              <h1 className="font-display text-[28px] font-semibold leading-tight sm:text-[32px]">Settings</h1>
+              <p className="mt-1 text-[15px] text-muted-foreground">Theme, reminders, account and data</p>
+            </div>
           </motion.div>
 
           {/* Profile */}

@@ -1,8 +1,10 @@
 import Seo from "@/seo/Seo";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Send, Mail, MessageSquare, HelpCircle } from "lucide-react";
+import { Clock, HelpCircle, Mail, Send } from "lucide-react";
+import { MarketingShell } from "@/components/marketing/ContentPage";
+import { PageHero } from "@/components/marketing/PageHero";
+import { Reveal } from "@/components/landing/motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -35,131 +37,61 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <MarketingShell>
       <Seo title="Contact Superoutine – Support & Questions" description="Contact the Superoutine team for help with your account, billing, the AI Coach or feature ideas. Email support@superoutine.pro or send us a message here." path="/contact" crumbs={[{ name: "Contact Superoutine", path: "/contact" }]} />
-      {/* Navigation */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-4 py-4">
-        <div className="max-w-4xl mx-auto">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Button>
-          </Link>
-        </div>
-      </div>
+      <PageHero
+        crumbs={[{ name: "Contact", path: "/contact" }]}
+        title="Contact and support"
+        intro="Have a question, feedback, or need help? Reach out and we'll get back to you as soon as possible."
+        scene="contact"
+      />
 
-      <div className="max-w-4xl mx-auto px-4 pt-24 pb-20">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6">
-            <MessageSquare className="w-4 h-4" />
-            We'd love to hear from you
+      <div className="mx-auto mt-16 grid max-w-6xl gap-6 sm:mt-24 md:grid-cols-3">
+        <div className="space-y-4 md:col-span-1">
+          {[
+            { icon: Mail, tone: "bg-primary/10 text-primary", title: "Email", body: <>support@superoutine.pro</> },
+            { icon: HelpCircle, tone: "bg-chart-purple/15 text-chart-purple", title: "FAQ", body: <>Most answers are in the <Link to="/faq" className="text-primary hover:underline">FAQ</Link>.</> },
+            { icon: Clock, tone: "bg-chart-blue/15 text-chart-blue", title: "Response time", body: <>We usually reply within 24 hours.</> },
+          ].map(({ icon: Icon, tone, title, body }, i) => (
+            <Reveal key={title} index={i} className="group rounded-[24px] border border-border bg-card p-6">
+              <div className={`mb-3 grid h-10 w-10 place-items-center rounded-xl transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${tone}`}><Icon className="h-5 w-5" /></div>
+              <h2 className="font-display font-medium">{title}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{body}</p>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={150} className="md:col-span-2">
+          <div className="rounded-[28px] border border-border bg-card p-6 sm:p-8">
+            <h2 className="mb-6 font-display text-xl font-medium">Send a message</h2>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input id="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="subject">Subject <span className="font-normal text-muted-foreground">(optional)</span></Label>
+                <Input id="subject" placeholder="What's this about?" value={subject} onChange={(e) => setSubject(e.target.value)} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="message">Message</Label>
+                <Textarea id="message" placeholder="Tell us what's on your mind" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} />
+              </div>
+              <Button type="submit" size="lg" className="btn-shine group w-full gap-2 rounded-full" disabled={loading}>
+                <Send className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                {loading ? "Sending" : "Send message"}
+              </Button>
+            </form>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold font-display mb-4">
-            Contact and support
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Have a question, feedback, or need help? Reach out and we'll get back to you as soon as possible.
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Info Cards */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="md:col-span-1 space-y-4"
-          >
-            <div className="glass-card p-6">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
-                <Mail className="w-5 h-5 text-primary" />
-              </div>
-              <h3 className="font-bold font-display mb-1">Email</h3>
-              <p className="text-sm text-muted-foreground">support@superoutine.pro</p>
-            </div>
-            <div className="glass-card p-6">
-              <div className="w-10 h-10 rounded-xl bg-chart-purple/10 flex items-center justify-center mb-3">
-                <HelpCircle className="w-5 h-5 text-chart-purple" />
-              </div>
-              <h3 className="font-bold font-display mb-1">FAQ</h3>
-              <p className="text-sm text-muted-foreground">Check our <Link to="/#faq" className="text-primary hover:underline">FAQ section</Link> for common questions.</p>
-            </div>
-            <div className="glass-card p-6">
-              <div className="w-10 h-10 rounded-xl bg-chart-blue/10 flex items-center justify-center mb-3">
-                <MessageSquare className="w-5 h-5 text-chart-blue" />
-              </div>
-              <h3 className="font-bold font-display mb-1">Response Time</h3>
-              <p className="text-sm text-muted-foreground">We typically respond within 24 hours.</p>
-            </div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="md:col-span-2"
-          >
-            <div className="glass-card p-8">
-              <h2 className="text-xl font-bold font-display mb-6">Send a Message</h2>
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name *</Label>
-                    <Input
-                      id="name"
-                      placeholder="Your name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="subject">Subject</Label>
-                  <Input
-                    id="subject"
-                    placeholder="What's this about?"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message *</Label>
-                  <Textarea
-                    id="message"
-                    placeholder="Tell us what's on your mind..."
-                    rows={5}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                  />
-                </div>
-                <Button type="submit" variant="hero" size="lg" className="w-full gap-2" disabled={loading}>
-                  <Send className="w-4 h-4" />
-                  {loading ? "Sending..." : "Send Message"}
-                </Button>
-              </form>
-            </div>
-          </motion.div>
-        </div>
+        </Reveal>
       </div>
-    </div>
+    </MarketingShell>
   );
 };
 

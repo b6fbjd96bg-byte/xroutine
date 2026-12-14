@@ -1,5 +1,8 @@
 import { Link, useParams } from "react-router-dom";
-import ContentPage, { Breadcrumbs, MarketingShell } from "@/components/marketing/ContentPage";
+import { ArrowRight, Layers, Repeat, Trophy, type LucideIcon } from "lucide-react";
+import ContentPage, { MarketingShell, StartCard, readMinutes } from "@/components/marketing/ContentPage";
+import { PageHero } from "@/components/marketing/PageHero";
+import { Reveal } from "@/components/landing/motion";
 import Seo from "@/seo/Seo";
 import { PAGES } from "@/content/pages";
 import { COMPARE } from "@/content/compare";
@@ -31,6 +34,12 @@ export const BlogPostPage = () => {
   return p ? <ContentPage page={p} parent={{ name: "Blog", path: "/blog" }} /> : <NotFound />;
 };
 
+const POST_ICON: Record<string, { icon: LucideIcon; tone: string }> = {
+  "/blog/how-to-build-a-habit-that-sticks": { icon: Repeat, tone: "bg-primary/10 text-primary" },
+  "/blog/habit-stacking-beginners-guide": { icon: Layers, tone: "bg-chart-purple/15 text-chart-purple" },
+  "/blog/best-habit-trackers-2026": { icon: Trophy, tone: "bg-chart-yellow/15 text-chart-yellow" },
+};
+
 export const BlogIndexPage = () => (
   <MarketingShell>
     <Seo
@@ -39,19 +48,30 @@ export const BlogIndexPage = () => (
       path="/blog"
       crumbs={[{ name: "Blog", path: "/blog" }]}
     />
-    <div className="max-w-3xl mx-auto">
-      <Breadcrumbs crumbs={[{ name: "Blog", path: "/blog" }]} />
-      <h1 className="text-3xl sm:text-5xl font-bold font-display mb-4">Superoutine blog</h1>
-      <p className="text-lg text-muted-foreground mb-10">Practical, honest guides on building habits that last, from the team behind the Superoutine AI habit tracker.</p>
-      <div className="space-y-4">
-        {Object.values(POSTS).map((p) => (
-          <Link key={p.path} to={p.path} className="block glass-card p-6 hover:border-primary/50 transition-colors">
-            <h2 className="text-xl font-bold font-display mb-2">{p.h1}</h2>
-            <p className="text-sm text-muted-foreground mb-2">{p.intro}</p>
-            <p className="text-xs text-muted-foreground">By {p.article?.author} · <time dateTime={p.article?.published}>{p.article?.published}</time></p>
-          </Link>
-        ))}
-      </div>
+    <PageHero
+      crumbs={[{ name: "Blog", path: "/blog" }]}
+      title="Superoutine blog"
+      intro="Practical, honest guides on building habits that last, from the team behind the Superoutine AI habit tracker."
+      scene="blog"
+    />
+    <div className="mx-auto mt-16 grid max-w-6xl gap-4 sm:mt-24 md:grid-cols-3">
+      {Object.values(POSTS).map((p, i) => {
+        const { icon: Icon, tone } = POST_ICON[p.path] ?? { icon: Repeat, tone: "bg-primary/10 text-primary" };
+        return (
+          <Reveal key={p.path} index={i}>
+            <Link to={p.path} className="group flex h-full flex-col rounded-[24px] border border-border bg-card p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/40">
+              <span className={`grid h-11 w-11 place-items-center rounded-2xl transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 ${tone}`}><Icon className="h-5 w-5" /></span>
+              <h2 className="mt-5 font-display text-xl font-medium leading-snug">{p.h1}</h2>
+              <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{p.intro}</p>
+              <p className="mt-auto flex items-center justify-between pt-5 text-xs text-muted-foreground">
+                <span><time dateTime={p.article?.published}>{new Date(`${p.article?.published}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time> · {readMinutes(p)} min read</span>
+                <ArrowRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+              </p>
+            </Link>
+          </Reveal>
+        );
+      })}
     </div>
+    <div className="mx-auto max-w-6xl"><StartCard title="Put a guide into practice" /></div>
   </MarketingShell>
 );

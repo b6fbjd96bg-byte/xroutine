@@ -434,7 +434,36 @@
 .spark-ring { transform-box: fill-box; transform-origin: center; animation: burst 0.9s var(--ease) both; }
 .drift { animation: drift var(--dur, 60s) linear infinite; }
 .twinkle { animation: twinkle 3.2s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.hiker.walking.fast .leg-a, .hiker.walking.fast .leg-b, .hiker.walking.fast .arm { animation-duration: 0.24s; }
+.hiker .arm-b { transform: rotate(10deg); }
+.hiker.cheer .arm, .hiker.cheer.walking .arm { animation: none; transform: rotate(165deg); transition: transform 0.6s var(--ease); }
+.hiker.cheer .pole { opacity: 0; }
+.hiker.cheer .hiker-body { animation: cheer-hop 0.9s var(--ease) infinite; }
+.hiker .scarf { transform-box: fill-box; transform-origin: 100% 0; animation: scarf 1.4s ease-in-out infinite; }
+.hiker .speed-lines { transition: opacity 0.5s var(--ease); }
+.firefly { animation: firefly 4.2s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.lantern { transform-box: fill-box; transform-origin: center; animation: lantern 2.6s ease-in-out infinite; }
+.cloud-sway { animation: cloud-sway 14s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.bird { transform-box: fill-box; transform-origin: center; animation: bird-flap 0.7s ease-in-out infinite alternate; animation-delay: var(--d, 0ms); }
+.comeback { opacity: 0; transform: translateY(16px); transition: opacity 0.5s var(--ease), transform 0.8s var(--ease); }
+.comeback.on { opacity: 1; transform: none; }
+.xp-pop { animation: xp-pop 1.6s var(--ease) both; }
+.rain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg stroke='rgba(214,226,255,0.5)' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M10 0l-4 16M50 30l-4 16M80 58l-4 16M30 62l-4 16M66 8l-4 16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 90px 90px; animation: rain 0.55s linear infinite;
+}
+.rain-near { background-size: 150px 150px; opacity: 0.7; animation-duration: 0.38s; }
+.lightning { background: #e9eeff; opacity: 0; animation: lightning 5.5s linear infinite; mix-blend-mode: soft-light; }
 @keyframes hiker-step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes cheer-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } }
+@keyframes scarf { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes firefly { 0%, 100% { opacity: 0.15; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(6px, -8px); } }
+@keyframes lantern { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes cloud-sway { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(28px); } }
+@keyframes bird-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
+@keyframes xp-pop { 0% { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } 70% { opacity: 1; transform: translateY(-10px); } 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes rain { from { background-position: 0 0; } to { background-position: -22px 90px; } }
+@keyframes lightning { 0%, 84%, 100% { opacity: 0; } 85% { opacity: 0.9; } 86% { opacity: 0.15; } 88% { opacity: 0.7; } 91% { opacity: 0; } }
 @keyframes hiker-bob { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
 @keyframes flag-wave { 0%, 100% { transform: skewY(0) scaleX(1); } 50% { transform: skewY(5deg) scaleX(0.92); } }
 @keyframes spark { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(0.3); opacity: 0; } }
@@ -472,6 +501,8 @@
   .toast-loop { animation: none !important; opacity: 1; }
   .stage-item { transition: none !important; }
   .hiker *, .flag-wave, .spark, .drift, .twinkle { animation: none !important; }
+  .firefly, .lantern, .cloud-sway, .bird, .rain, .lightning, .xp-pop { animation: none !important; }
+  .xp-pop { opacity: 0; }
 }
 
 /* App polish: tracker ticks, rows, cards and headings */
@@ -489,4 +520,117 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .today-pulse::after { display: none; }
+}
+
+/* =====================================================================
+   Page scenes: one animated illustration per page (src/components/scenes)
+   They pause off screen and sit still with reduced motion.
+   ===================================================================== */
+.scene { container-type: size; }
+.scene[data-paused] *, .scene[data-paused] *::before, .scene[data-paused] *::after { animation-play-state: paused !important; }
+.sc-spin { animation: sc-spin var(--dur, 40s) linear infinite; }
+.sc-in { animation: sc-in 0.45s var(--ease) both; }
+.sc-dot { animation: sc-dot 1s ease-in-out infinite; }
+.sc-coin { animation: sc-coin 6s ease-in-out infinite; }
+.sc-ripple { animation: sc-ripple 3s var(--ease) infinite; }
+.sc-tick { animation: tick-pop 0.45s var(--ease); }
+.sc-wiggle { animation: sc-wiggle 0.45s ease-in-out infinite alternate; }
+.sc-loop-arc { animation: sc-loop-arc 6s linear infinite; }
+.sc-node { animation: sc-node 6s linear infinite; }
+.sc-rock { animation: sc-rock 5s ease-in-out infinite alternate; }
+.sc-rock-rev { animation: sc-rock 5s ease-in-out infinite alternate-reverse; }
+.sc-jitter { animation: sc-jitter 2.4s ease-in-out infinite; }
+.sc-ring { animation: sc-ring 8s linear infinite; }
+.sc-steam { animation: sc-steam 2.4s ease-in-out infinite; }
+.sc-flip { animation: sc-flip 3.6s var(--ease) infinite; }
+.sc-ecg { animation: sc-ecg 2.6s linear infinite; }
+.sc-lift { animation: sc-lift 1.8s var(--ease) infinite; }
+.sc-arrive { animation: sc-arrive 3.2s var(--ease) infinite; }
+.sc-wave { transform-box: fill-box; transform-origin: center; animation: sc-wave 2.8s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.sc-bob-soft { animation: sc-bob-soft 3s ease-in-out infinite; }
+.sc-look { animation: sc-look 4s steps(1, end) infinite; }
+.sc-sign { animation: sc-sign 3.4s ease-in-out infinite; }
+.sc-compass { animation: sc-compass 5s ease-in-out infinite; }
+.drift-slow { animation: drift-slow 14s ease-in-out infinite alternate; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@keyframes sc-in { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes sc-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes sc-coin { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes sc-ripple { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes sc-wiggle { from { transform: translate(0, 0) rotate(-6deg); } to { transform: translate(6px, -2px) rotate(4deg); } }
+@keyframes sc-loop-arc { from { stroke-dashoffset: 704; } to { stroke-dashoffset: 0; } }
+@keyframes sc-node {
+  0% { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: transparent; transform: scale(1.1); }
+  16%, 100% { background: hsl(var(--card)); color: hsl(var(--foreground)); border-color: hsl(var(--border)); transform: scale(1); }
+}
+@keyframes sc-rock { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes sc-jitter { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(4px, -6px) rotate(8deg); } 50% { transform: translate(-5px, 3px) rotate(-6deg); } 75% { transform: translate(3px, 5px) rotate(4deg); } }
+@keyframes sc-ring { from { stroke-dashoffset: 94.2; } to { stroke-dashoffset: 0; } }
+@keyframes sc-steam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes sc-flip { 0% { opacity: 0; transform: rotateY(0); } 8%, 20% { opacity: 1; transform: rotateY(0); } 62%, 88% { opacity: 1; transform: rotateY(-180deg); } 100% { opacity: 0; transform: rotateY(-180deg); } }
+@keyframes sc-ecg { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -22; } }
+@keyframes sc-lift { 0%, 100% { transform: translateY(18%) rotate(-12deg); } 45%, 60% { transform: translateY(-18%) rotate(0); } }
+@keyframes sc-arrive { 0%, 60% { opacity: 0; transform: scale(0.5); } 66% { opacity: 1; transform: scale(1.12); } 72%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes sc-wave { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.55); } }
+@keyframes sc-bob-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes sc-look { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@keyframes sc-sign { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes sc-compass { 0% { transform: rotate(0); } 20% { transform: rotate(140deg); } 35% { transform: rotate(80deg); } 55% { transform: rotate(260deg); } 72% { transform: rotate(200deg); } 100% { transform: rotate(360deg); } }
+@keyframes drift-slow { from { transform: translateX(0); } to { transform: translateX(40px); } }
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::before, .scene *::after { animation: none !important; transition: none !important; }
+}
+
+/* Content pages: table rows rise in, FAQ answers ease open */
+.js .in-row { opacity: 0; }
+[data-in] .in-row, [data-in].in-row { animation: rise-soft 0.5s var(--ease) both; animation-delay: var(--d, 0ms); }
+.reveal-all .in-row { opacity: 1; }
+details.faq[open] .faq-body { animation: rise-soft 0.35s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .js .in-row { opacity: 1; animation: none !important; } }
+
+/* App page icons (PageIcon): each acts out its page once on open, and again on hover */
+.page-icon { transition: transform 0.3s var(--ease); }
+.pi-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pi-draw 0.6s var(--ease) 0.25s forwards; }
+.pi-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: pi-grow 0.7s var(--ease) 0.2s both; }
+.pi-pop { transform-box: fill-box; transform-origin: center; animation: pi-pop 0.6s var(--ease) 0.3s both; }
+.pi-rise { animation: pi-rise 0.9s var(--ease) 0.15s both; }
+.pi-open { animation: pi-open 0.7s var(--ease) 0.2s both; }
+.pi-ring { transform-origin: 50% 12%; animation: pi-ring 1s ease-in-out 0.25s both; }
+.pi-dot { animation: pi-dot 0.5s ease-in-out 0.3s 3 both; }
+.pi-turn { animation: pi-turn 1s var(--ease) 0.15s both; }
+.pi-hop { animation: pi-hop 0.8s var(--ease) 0.25s both; }
+.pi-plug { animation: pi-plug 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both; }
+.page-icon:hover .pi-draw { animation-name: pi-draw-again; animation-delay: 0s; }
+.page-icon:hover .pi-grow { animation-name: pi-grow-again; }
+.page-icon:hover .pi-pop { animation-name: pi-pop-again; animation-delay: 0s; }
+.page-icon:hover .pi-rise { animation-name: pi-rise-again; animation-delay: 0s; }
+.page-icon:hover .pi-open { animation-name: pi-open-again; animation-delay: 0s; }
+.page-icon:hover .pi-ring { animation-name: pi-ring-again; animation-delay: 0s; }
+.page-icon:hover .pi-dot { animation-name: pi-dot-again; }
+.page-icon:hover .pi-turn { animation-name: pi-turn-again; animation-delay: 0s; }
+.page-icon:hover .pi-hop { animation-name: pi-hop-again; animation-delay: 0s; }
+.page-icon:hover .pi-plug { animation-name: pi-plug-again; animation-delay: 0s; }
+@keyframes pi-draw { to { stroke-dashoffset: 0; } }
+@keyframes pi-draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pi-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pi-grow-again { from { transform: scaleY(0.1); } to { transform: scaleY(1); } }
+@keyframes pi-pop { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pi-pop-again { 0% { transform: scale(0.2); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pi-rise { from { transform: translateY(8px); } to { transform: none; } }
+@keyframes pi-rise-again { from { transform: translateY(7px); } to { transform: none; } }
+@keyframes pi-open { from { transform: scaleX(0.15); } to { transform: none; } }
+@keyframes pi-open-again { from { transform: scaleX(0.2); } to { transform: none; } }
+@keyframes pi-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(18deg); } 35% { transform: rotate(-14deg); } 55% { transform: rotate(9deg); } 75% { transform: rotate(-5deg); } }
+@keyframes pi-ring-again { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(18deg); } 35% { transform: rotate(-14deg); } 55% { transform: rotate(9deg); } 75% { transform: rotate(-5deg); } }
+@keyframes pi-dot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pi-dot-again { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pi-turn { from { transform: rotate(-90deg); } to { transform: rotate(0); } }
+@keyframes pi-turn-again { from { transform: rotate(-90deg); } to { transform: rotate(0); } }
+@keyframes pi-hop { 0%, 100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-5px) rotate(-8deg); } 65% { transform: translateY(0) rotate(4deg); } }
+@keyframes pi-hop-again { 0%, 100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-5px) rotate(-8deg); } 65% { transform: translateY(0) rotate(4deg); } }
+@keyframes pi-plug { from { transform: translate(-7px, 3px) rotate(-20deg); opacity: 0.3; } to { transform: none; opacity: 1; } }
+@keyframes pi-plug-again { from { transform: translate(-6px, 3px) rotate(-20deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-icon *, .page-icon:hover * { animation: none !important; }
+  .pi-draw { stroke-dashoffset: 0; }
 }
