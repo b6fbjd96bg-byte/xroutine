@@ -205,6 +205,56 @@ export const PAGES: Record<string, ContentPageData> = {
     ],
   },
 
+  claude: {
+    path: "/claude",
+    title: "Superoutine for Claude – Plan Your Day with AI",
+    description: "Connect Superoutine to Claude with MCP. Claude reads your habits, streaks and tasks, plans your day and night and ticks things off. Free for everyone.",
+    crumb: "Claude",
+    h1: "Plan your day with Claude",
+    intro: "Superoutine connects to Claude through MCP, the open standard Claude uses for connectors. Once connected, Claude can see your habits, streaks, tasks and routines, build a realistic plan for your day and night, and tick things off when you tell it what you did. It is free for everyone right now.",
+    sections: [
+      {
+        h2: "What can Claude do with Superoutine?",
+        answer: "Claude works with your real Superoutine data, so its plans fit the routine you already have.",
+        bullets: [
+          "Plan your day as time blocks around your habits, tasks and routines, then save the plan to your to-do list",
+          "Close your day: tick what you did, move unfinished tasks to tomorrow and suggest a wind-down",
+          "Tick habits and finish tasks when you tell it what you did, with the same XP as the app",
+          "Review your week: completion rate, the habit that keeps slipping and your best and worst weekday",
+          "Create habits and routines, log your mood and add a journal note",
+        ],
+      },
+      {
+        h2: "How do I connect Superoutine to Claude?",
+        answer: "Add Superoutine as a custom connector in Claude, then sign in and press Allow.",
+        body: [
+          "Copy the connector address above. In Claude, open Settings, then Connectors, choose Add custom connector and paste it. Claude opens Superoutine so you can sign in and approve. In Claude Code, add it with one command and run /mcp to sign in.",
+        ],
+      },
+      {
+        h2: "Is my data safe?",
+        answer: "Claude only gets access after you press Allow, and you can disconnect at any time.",
+        body: [
+          "The connection uses OAuth, the same kind of approval you give when you sign in with Google, so Claude never sees your password. It can only reach your own account. Disconnecting from the Claude page in your Superoutine menu cuts access straight away.",
+        ],
+      },
+      {
+        h2: "How much does it cost?",
+        answer: "Using Superoutine in Claude is free for everyone right now.",
+        body: ["You need a Superoutine account and a Claude plan that supports custom connectors. Superoutine's own habit limits still apply."],
+      },
+    ],
+    faq: [
+      { q: "What is MCP?", a: "MCP, the Model Context Protocol, is an open standard that lets AI assistants like Claude use tools and data from other apps.", more: "Superoutine runs an MCP server, so Claude can read and update your routine when you ask." },
+      { q: "Will Claude change my habits without asking?", a: "No. Claude acts when you ask it to, and it asks before deleting anything." },
+      { q: "Does it work with Claude Code?", a: "Yes. Add it with the claude mcp add command shown above, then run /mcp in Claude Code to sign in." },
+    ],
+    related: [
+      { to: "/ai-coach", label: "The built-in AI Coach" },
+      { to: "/features", label: "All features" },
+    ],
+  },
+
   about: {
     path: "/about",
     title: "About Superoutine – AI Habit Tracker",

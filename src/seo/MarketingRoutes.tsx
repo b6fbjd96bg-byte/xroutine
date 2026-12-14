@@ -6,7 +6,7 @@ import Landing from "@/pages/Landing";
 import Earn from "@/pages/Earn";
 import Contact from "@/pages/Contact";
 import { Terms, Privacy, Shipping, Refunds } from "@/pages/Legal";
-import { PricingPage, FeaturesPage, AICoachPage, AboutPage, FAQPage, BlogIndexPage, BlogPostPage, ComparePage, UseCasePage } from "@/pages/marketing";
+import { PricingPage, FeaturesPage, AICoachPage, ClaudePage, AboutPage, FAQPage, BlogIndexPage, BlogPostPage, ComparePage, UseCasePage } from "@/pages/marketing";
 
 export const MarketingRoutes = () => (
   <AuthProvider>
@@ -16,6 +16,7 @@ export const MarketingRoutes = () => (
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/ai-coach" element={<AICoachPage />} />
+        <Route path="/claude" element={<ClaudePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/blog" element={<BlogIndexPage />} />

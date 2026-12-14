@@ -4,3 +4,5 @@ project_id = "lntjjegjbabnzrscsqfn"
 verify_jwt = false
 [functions.google-auth]
 verify_jwt = false
+[functions.mcp]
+verify_jwt = false

@@ -11,3 +11,4 @@
 - Cloudflare hosts the Vite `dist` output as static assets with SPA fallback, not a server entrypoint; keep Node at least 22.12 and dependency locks synchronized. Why: Workers/Pages must serve direct app links and install the same dependencies as development.
 
 - Keep app motion in shared CSS helpers and the AnimatedNumber UI primitive; animate only freshly completed tracker cells and honor reduced motion. Why: consistent polish without replaying celebrations on load or slowing down input.
+- Claude connector (MCP) is the mcp edge function: OAuth with signed, self-contained codes and tokens (no table), per-user state in auth app_metadata.mcp, consent at /connect/claude, every query scoped to the token's user through the service role; who may use it is ACCESS in supabase/functions/mcp/handler.ts (free for everyone for now). Why: it deploys without a migration, and access moves to a plan by changing one line.

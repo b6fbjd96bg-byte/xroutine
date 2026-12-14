@@ -4,7 +4,7 @@ import { POSTS } from "@/content/blog";
 
 /** Public routes rendered to static HTML at build time. */
 export const PRERENDER_ROUTES = [
-  "/", "/pricing", "/features", "/ai-coach", "/about", "/faq", "/blog",
+  "/", "/pricing", "/features", "/ai-coach", "/claude", "/about", "/faq", "/blog",
   ...Object.values(POSTS).map((p) => p.path),
   ...Object.values(COMPARE).map((p) => p.path),
   ...Object.values(USE_CASES).map((p) => p.path),

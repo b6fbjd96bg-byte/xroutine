@@ -30,7 +30,8 @@ export const Breadcrumbs = ({ crumbs }: { crumbs: Crumb[] }) => (
   </nav>
 );
 
-const ContentPage = ({ page, parent }: { page: ContentPageData; parent?: Crumb }) => {
+/** lead: an optional interactive block shown right under the intro (e.g. setup steps). */
+const ContentPage = ({ page, parent, lead }: { page: ContentPageData; parent?: Crumb; lead?: React.ReactNode }) => {
   const crumbs: Crumb[] = [...(parent ? [parent] : []), { name: page.crumb, path: page.path }];
   const ld: object[] = [];
   if (page.software) ld.push(softwareAppLd);
@@ -55,6 +56,7 @@ const ContentPage = ({ page, parent }: { page: ContentPageData; parent?: Crumb }
           </p>
         )}
         <p className="text-lg text-muted-foreground leading-relaxed mb-10">{page.intro}</p>
+        {lead && <div className="mb-12">{lead}</div>}
 
         {page.sections.map((s) => (
           <section key={s.h2} className="mb-10">

@@ -6,10 +6,12 @@ import { COMPARE } from "@/content/compare";
 import { USE_CASES } from "@/content/useCases";
 import { POSTS } from "@/content/blog";
 import NotFound from "@/pages/NotFound";
+import ClaudeSetup from "@/components/claude/ClaudeSetup";
 
 export const PricingPage = () => <ContentPage page={PAGES.pricing} />;
 export const FeaturesPage = () => <ContentPage page={PAGES.features} />;
 export const AICoachPage = () => <ContentPage page={PAGES["ai-coach"]} />;
+export const ClaudePage = () => <ContentPage page={PAGES.claude} lead={<ClaudeSetup />} />;
 export const AboutPage = () => <ContentPage page={PAGES.about} />;
 export const FAQPage = () => <ContentPage page={PAGES.faq} />;
 

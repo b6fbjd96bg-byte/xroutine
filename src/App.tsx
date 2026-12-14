@@ -26,6 +26,7 @@ const M = () => import("./pages/marketing");
 const PricingPage = lazy(() => M().then((m) => ({ default: m.PricingPage })));
 const FeaturesPage = lazy(() => M().then((m) => ({ default: m.FeaturesPage })));
 const AICoachPage = lazy(() => M().then((m) => ({ default: m.AICoachPage })));
+const ClaudePage = lazy(() => M().then((m) => ({ default: m.ClaudePage })));
 const About = lazy(() => M().then((m) => ({ default: m.AboutPage })));
 const FAQPage = lazy(() => M().then((m) => ({ default: m.FAQPage })));
 const BlogIndexPage = lazy(() => M().then((m) => ({ default: m.BlogIndexPage })));
@@ -38,6 +39,8 @@ const Learn = lazy(() => import("./pages/Learn"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const Earn = lazy(() => import("./pages/Earn"));
 const GoogleCallback = lazy(() => import("./pages/GoogleCallback"));
+const ConnectClaude = lazy(() => import("./pages/ConnectClaude"));
+const ClaudeSettings = lazy(() => import("./pages/ClaudeSettings"));
 import PremiumGate from "./components/premium/PremiumGate";
 const AICoach = lazy(() => import("./pages/AICoach"));
 const Terms = lazy(() => import("./pages/Legal").then((m) => ({ default: m.Terms })));
@@ -53,7 +56,7 @@ const PageLoader = () => (
   </div>
 );
 
-const PRIVATE = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/RajputAdMin", "/auth", "/app"];
+const PRIVATE = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/RajputAdMin", "/auth", "/app", "/connect"];
 const PageTracker = () => {
   usePageTracking();
   const { pathname } = useLocation();
@@ -82,6 +85,8 @@ const App = () => (
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/ai-coach" element={<AICoachPage />} />
+            <Route path="/claude" element={<ClaudePage />} />
+            <Route path="/connect/claude" element={<ConnectClaude />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/blog" element={<BlogIndexPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
@@ -97,6 +102,7 @@ const App = () => (
             <Route path="/dashboard/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
             <Route path="/dashboard/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
             <Route path="/dashboard/coach" element={<ProtectedRoute><PremiumGate paidOnly inline feature="AI Coach is part of Pro. Upgrade to chat with your personal coach." featureLabel="AI Coach"><AICoach /></PremiumGate></ProtectedRoute>} />
+            <Route path="/dashboard/claude" element={<ProtectedRoute allowExpired><ClaudeSettings /></ProtectedRoute>} />
             <Route path="/dashboard/routines" element={<ProtectedRoute><Routines /></ProtectedRoute>} />
             <Route path="/dashboard/learn" element={<ProtectedRoute><Learn /></ProtectedRoute>} />
             <Route path="/dashboard/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />

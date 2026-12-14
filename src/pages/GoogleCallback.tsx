@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { finishGoogleSignIn } from "@/lib/googleAuth";
+import { takeReturnTo } from "@/lib/claude";
 
 const GoogleCallback = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ const GoogleCallback = () => {
       return;
     }
     finishGoogleSignIn(code, q.get("state"))
-      .then(() => navigate("/dashboard", { replace: true }))
+      .then(() => navigate(takeReturnTo() || "/dashboard", { replace: true }))
       .catch((e) => setError(e instanceof Error ? e.message : "Google sign-in failed"));
   }, [navigate]);
 

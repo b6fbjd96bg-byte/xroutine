@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import GoogleButton, { OrDivider } from "@/components/auth/GoogleButton";
 import { Logo } from "@/components/brand/Logo";
+import { takeReturnTo } from "@/lib/claude";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -42,8 +43,9 @@ const Login = () => {
       return;
     }
 
-    toast({ title: "Signed in", description: "Loading your dashboard..." });
-    navigate("/dashboard");
+    const back = takeReturnTo();
+    toast({ title: "Signed in", description: back ? "Taking you back..." : "Loading your dashboard..." });
+    navigate(back || "/dashboard");
   };
 
   return (

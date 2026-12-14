@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { Reveal, useReveal } from "./motion";
 
 const cols: { title: string; links: [string, string][] }[] = [
-  { title: "Product", links: [["/features", "Features"], ["/pricing", "Pricing"], ["/ai-coach", "AI Coach"], ["/faq", "FAQ"], ["/signup", "Start free trial"]] },
+  { title: "Product", links: [["/features", "Features"], ["/pricing", "Pricing"], ["/ai-coach", "AI Coach"], ["/claude", "Use with Claude"], ["/faq", "FAQ"], ["/signup", "Start free trial"]] },
   { title: "Use cases", links: [["/use-cases/adhd-routine-app", "ADHD routines"], ["/use-cases/morning-routine-app", "Morning routine"], ["/use-cases/habit-tracker-for-students", "For students"], ["/use-cases/fitness-habit-tracker", "Fitness habits"]] },
   { title: "Compare", links: [["/compare/superoutine-vs-habitica", "vs Habitica"], ["/compare/superoutine-vs-streaks", "vs Streaks"], ["/compare/superoutine-vs-habitify", "vs Habitify"], ["/compare/superoutine-vs-fabulous", "vs Fabulous"], ["/blog", "Blog"]] },
   { title: "Company", links: [["/about", "About"], ["/contact", "Contact"], ["/earn", "Refer & Earn"], ["/privacy", "Privacy Policy"], ["/terms", "Terms"], ["/refunds", "Cancellation & Refunds"], ["/shipping", "Shipping Policy"]] },

@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogOut, Menu, ListTodo, Gift, Bot, Repeat, BookOpen, Bell } from "lucide-react";
+import { LogOut, Menu, ListTodo, Gift, Bot, Repeat, BookOpen, Bell, Plug } from "lucide-react";
 import { useNotifications } from "@/hooks/useNotifications";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -15,6 +15,7 @@ const navItems = [
   { icon: DashIcon, label: "Dashboard", path: "/dashboard" },
   { icon: ListTodo, label: "To-Do", path: "/dashboard/todos" },
   { icon: Bot, label: "AI Coach", path: "/dashboard/coach" },
+  { icon: Plug, label: "Claude", path: "/dashboard/claude" },
   { icon: Repeat, label: "Routines", path: "/dashboard/routines" },
   { icon: BookOpen, label: "Learn", path: "/dashboard/learn" },
   { icon: Bell, label: "Notifications", path: "/dashboard/notifications" },

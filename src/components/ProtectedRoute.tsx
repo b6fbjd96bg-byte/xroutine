@@ -9,14 +9,15 @@ const Loader = () => (
   </div>
 );
 
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+// allowExpired: pages that stay open after the trial (the Claude connector is free for everyone for now)
+const ProtectedRoute = ({ children, allowExpired = false }: { children: React.ReactNode; allowExpired?: boolean }) => {
   const { user, loading } = useAuth();
   const { trialExpired, loading: subLoading } = useSubscription();
 
   if (loading) return <Loader />;
   if (!user) return <Navigate to="/login" replace />;
   if (subLoading) return <Loader />;
-  if (trialExpired) return <TrialPaywall />;
+  if (trialExpired && !allowExpired) return <TrialPaywall />;
 
   return <>{children}</>;
 };

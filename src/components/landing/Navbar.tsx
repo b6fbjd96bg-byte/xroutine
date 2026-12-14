@@ -10,6 +10,7 @@ const LINKS: [string, string][] = [
   ["/features", "Features"],
   ["/pricing", "Pricing"],
   ["/ai-coach", "AI Coach"],
+  ["/claude", "Claude"],
   ["/blog", "Blog"],
   ["/faq", "FAQ"],
   ["/earn", "Earn"],

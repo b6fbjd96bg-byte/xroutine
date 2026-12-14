@@ -10,6 +10,7 @@ import HabitMarquee from "@/components/landing/HabitMarquee";
 import ScrollStatement from "@/components/landing/ScrollStatement";
 import Journey from "@/components/landing/Journey";
 import DreamBuilder from "@/components/landing/DreamBuilder";
+import ClaudeSection from "@/components/landing/ClaudeSection";
 import { CursorFollower, Reveal } from "@/components/landing/motion";
 import { Link } from "react-router-dom";
 import Seo, { softwareAppLd } from "@/seo/Seo";
@@ -31,6 +32,7 @@ const Landing = () => {
         <ScrollStatement />
         <Journey />
         <DreamBuilder />
+        <ClaudeSection />
         <Features />
         <HowItWorks />
         <Pricing />

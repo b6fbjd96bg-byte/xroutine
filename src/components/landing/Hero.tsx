@@ -2,7 +2,6 @@ import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, Bot, Check, Flame, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TRIAL_DAYS } from "@/lib/plans";
 import LiveDashboardDemo from "./LiveDashboardDemo";
 import { Magnetic, SplitText, useScrollProgress, useTilt } from "./motion";
 import { dayKey, streakOf, useDream } from "./dreamStore";
@@ -84,13 +83,15 @@ const Hero = () => {
               <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
             </a>
           ) : (
-            <p
-              className="rise-load inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-card/80 py-1 pl-1 pr-3 text-[13px] font-medium shadow-sm backdrop-blur"
+            <a
+              href="#claude"
+              className="rise-load group inline-flex max-w-full items-center gap-2 rounded-full border border-foreground/10 bg-card/80 py-1 pl-1 pr-3 text-[13px] font-medium shadow-sm backdrop-blur transition-colors hover:border-primary/40"
               style={v({ "--d": "80ms" })}
             >
-              <span className="rounded-full bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">{TRIAL_DAYS} days free</span>
-              Every feature, no card needed
-            </p>
+              <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-[12px] font-semibold text-primary-foreground">New</span>
+              <span className="truncate">Plan your day with Claude, free for everyone</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </a>
           )}
 
           <SplitText
