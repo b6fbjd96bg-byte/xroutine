@@ -29,7 +29,7 @@ export const generalFaq: QA[] = [
   { q: "Does Superoutine have a to-do list?", a: "Yes. The To-Do tab is a simple daily task list with high, medium and low priorities.", more: "Completed tasks count toward today's progress alongside your habits." },
   { q: "Is my data private?", a: "Yes. Each account can only read its own data, enforced at the database level, and passwords are never stored in readable form.", more: "See the Privacy Policy for full details." },
   { q: "Can I earn money by referring friends?", a: "Yes. Refer & Earn pays 10% of every payment your invited friends make, plus 2% and 0.5% from the next two levels of invites.", more: "Earnings become available 30 days after each payment, with a $10 minimum payout." },
-  { q: "How do I sign up?", a: "Go to the sign-up page and create an account with email or Google. Your free trial starts immediately.", more: "Email accounts need a quick verification click before the first sign-in." },
+  { q: "How do I sign up?", a: "Go to the sign-up page and create an account with email or Google. Your free trial starts immediately." },
 ];
 
 export const PAGES: Record<string, ContentPageData> = {

@@ -36,7 +36,7 @@ const Signup = () => {
     }
 
     setIsLoading(true);
-    const { error } = await signUp(email, password, name.trim());
+    const { error, session } = await signUp(email, password, name.trim());
     setIsLoading(false);
 
     if (error) {
@@ -44,6 +44,14 @@ const Signup = () => {
       return;
     }
 
+    // No email verification: the account is ready, go straight to the app.
+    if (session) {
+      toast({ title: "Welcome to Superoutine", description: "Your free trial has started." });
+      navigate("/dashboard", { replace: true });
+      return;
+    }
+
+    // Fallback while the backend still asks for email confirmation.
     setSentTo(email.trim());
   };
 
